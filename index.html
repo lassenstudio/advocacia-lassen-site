@@ -123,6 +123,7 @@
   .nav-links a:hover::after { width: 100%; }
   .nav-cta { background: var(--gold); color: var(--dark); padding: .65rem 1.6rem; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: all .3s; white-space: nowrap; }
   .nav-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .nav-actions { display: flex; align-items: center; gap: 1rem; }
   .nav-login { position: relative; z-index: 200; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; flex-shrink: 0; border: 1px solid rgba(200,168,75,.35); border-radius: 50%; color: rgba(245,240,232,.85); text-decoration: none; transition: all .3s; }
   .nav-login:hover { border-color: var(--gold); background: rgba(200,168,75,.1); color: var(--gold); }
   .nav-login svg { width: 17px; height: 17px; }
@@ -666,13 +667,15 @@
     <li><a href="#blog" onclick="closeMenu()">Imprensa</a></li>
     <li><a href="#contato" onclick="closeMenu()">Contato</a></li>
   </ul>
-  <a href="/painel" class="nav-login" aria-label="Área restrita — acessar painel" title="Área restrita">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
-  </a>
-  <a href="https://wa.me/5541995826841" target="_blank" class="nav-cta">Agende sua Consulta</a>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <div class="nav-actions">
+    <a href="https://wa.me/5541995826841" target="_blank" class="nav-cta">Agende sua Consulta</a>
+    <a href="/painel" class="nav-login" aria-label="Área restrita — acessar painel" title="Área restrita">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
+    </a>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
