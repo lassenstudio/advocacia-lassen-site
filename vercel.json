@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/painel",
+      "destination": "https://lassen-os.vercel.app/painel"
+    },
+    {
+      "source": "/painel/:path*",
+      "destination": "https://lassen-os.vercel.app/painel/:path*"
+    }
+  ]
+}
