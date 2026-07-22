@@ -1,0 +1,13 @@
+# Workspace interno de marketing (MazyOS) — não é parte do site público e
+# nunca deve ser publicado como arquivo estático pelo Vercel. Sem isso,
+# esses arquivos ficam acessíveis direto pela URL (ex.: /CLAUDE.md).
+.claude/
+_memoria/
+identidade/
+marketing/
+saidas/
+scripts/
+templates/
+dados/
+CLAUDE.md
+README.md
