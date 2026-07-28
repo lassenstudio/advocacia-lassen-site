@@ -3,6 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-K7SS4RGS');</script>
+<!-- End Google Tag Manager -->
+
 <title>Advocacia Lassen</title>
 
 <!-- SEO -->
@@ -28,7 +37,7 @@
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Advocacia Lassen">
-<meta name="twitter:description" content="Assessoria jurídica de excelência em Araucária e Curitiba/PR desde 2014. Direito Penal, Civil, Trabalhista e muito mais.">
+<meta name="twitter:description" content="Assessoria jurídica em Araucária e Curitiba/PR desde 2014. Direito Penal, Civil, Trabalhista e muito mais.">
 <meta name="twitter:image" content="https://www.advocacialassen.com/logo_lassen.png">
 
 <!-- JSON-LD Structured Data -->
@@ -74,8 +83,7 @@
     "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
     "opens": "08:00",
     "closes": "18:00"
-  },
-  "priceRange": "$$"
+  }
 }
 </script>
 
@@ -337,6 +345,28 @@
   .depo-controls { display: flex; gap: 1rem; margin-top: 3rem; }
   .depo-btn { width: 48px; height: 48px; border: 1px solid rgba(200,168,75,.3); background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.2rem; transition: all .3s; }
   .depo-btn:hover { background: var(--gold); color: var(--dark); }
+  .google-review-card { max-width: 620px; margin: 0 auto; background: var(--dark3); border: 1px solid rgba(200,168,75,.15); padding: 3.5rem 3rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .google-review-stars { color: var(--gold); font-size: 1.5rem; letter-spacing: .35rem; margin-bottom: 1.5rem; }
+  .google-review-text { color: rgba(245,240,232,.6); line-height: 1.9; font-weight: 300; font-size: .98rem; margin-bottom: 2.5rem; max-width: 480px; }
+  .google-review-actions { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+  @media(max-width:640px){ .google-review-card { padding: 2.5rem 1.5rem; } .google-review-actions { flex-direction: column; align-items: stretch; width: 100%; } .google-review-actions a { justify-content: center; text-align: center; } }
+
+  /* INSTAGRAM */
+  #instagram { padding: 10rem 4rem; background: var(--dark2); }
+  .insta-head { text-align: center; max-width: 620px; margin: 0 auto 3.5rem; }
+  .insta-handle { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; color: var(--gold); font-size: .95rem; letter-spacing: .05em; text-decoration: none; transition: color .3s; }
+  .insta-handle:hover { color: var(--gold-light); }
+  .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 960px; margin: 0 auto; }
+  .insta-feed-wrap { max-width: 960px; margin: 0 auto; min-height: 200px; }
+  .insta-tile { position: relative; aspect-ratio: 1/1; overflow: hidden; text-decoration: none; background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); display: flex; align-items: center; justify-content: center; }
+  .insta-tile img { width: 100%; height: 100%; object-fit: cover; }
+  .insta-tile-fallback { color: rgba(255,255,255,.85); display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+  .insta-tile-overlay { position: absolute; inset: 0; background: rgba(10,10,10,.55); opacity: 0; display: flex; align-items: center; justify-content: center; gap: .5rem; color: #fff; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transition: opacity .35s; }
+  .insta-tile:hover .insta-tile-overlay { opacity: 1; }
+  .insta-cta { display: flex; justify-content: center; margin-top: 3rem; }
+  .insta-btn { display: inline-flex; align-items: center; gap: .75rem; background: var(--gold); color: var(--dark); padding: 1rem 2.5rem; font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: transform .3s, box-shadow .3s, background .3s; }
+  .insta-btn:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 20px 40px rgba(200,168,75,.3); }
+  @media(max-width:640px){ .insta-grid { grid-template-columns: repeat(2, 1fr); gap: .6rem; } }
 
   /* CONTATO */
   #contato { padding: 10rem 4rem; background: var(--dark); }
@@ -480,6 +510,11 @@
 </style>
 </head>
 <body>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K7SS4RGS"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <div class="noise"></div>
 
@@ -675,12 +710,12 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-content">
-    <div class="hero-tag">Assessoria Jurídica de Excelência</div>
+    <div class="hero-tag">Advocacia Full Service · Atuação em Todo o Território Nacional</div>
     <h1 class="hero-title">
       <span class="line1">ADVOCACIA</span>
       <span class="line2">LASSEN</span>
     </h1>
-    <p class="hero-sub">Excelência, transparência e comprometimento desde 2014. Escritório full service com assessoria jurídica moderna e eficaz para proteger seus direitos em todas as esferas.</p>
+    <p class="hero-sub">Transparência e comprometimento desde 2014. Escritório full service com atuação em diversas áreas do Direito, do planejamento à atuação processual.</p>
     <div class="hero-actions">
       <a href="https://wa.me/5541995826841" target="_blank" class="btn-primary"><span>Agende sua Consulta</span> <span>→</span></a>
       <a href="#areas" class="btn-secondary">Nossas Áreas ↓</a>
@@ -730,12 +765,12 @@
     </div>
     <div class="sobre-text reveal-right">
       <div class="section-tag">Sobre o Escritório</div>
-      <h2 class="section-title">Excelência, <em>Transparência</em> e Comprometimento</h2>
+      <h2 class="section-title">Ética, <em>Transparência</em> e Comprometimento</h2>
       <p style="margin-top:2rem">Desde 2014, a Advocacia Lassen atua com objetividade, modernidade e eficácia para assessorar seus clientes em toda e qualquer demanda de natureza jurídica. Cada caso é tratado com seriedade e dedicação.</p>
-      <p>Nossa abordagem moderna e comprometida garante soluções jurídicas completas, do planejamento estratégico à execução processual, sempre com ética e total transparência.</p>
+      <p>Nossa abordagem moderna e comprometida busca oferecer soluções jurídicas completas, do planejamento estratégico à atuação processual, sempre com ética e total transparência.</p>
       <div class="sobre-qualities">
         <div class="quality-item d1"><div class="quality-icon"></div><div class="quality-text">Atendimento personalizado e direto com o advogado</div></div>
-        <div class="quality-item d2"><div class="quality-icon"></div><div class="quality-text">Abordagem moderna, objetiva e eficaz</div></div>
+        <div class="quality-item d2"><div class="quality-icon"></div><div class="quality-text">Abordagem moderna, objetiva e técnica</div></div>
         <div class="quality-item d3"><div class="quality-icon"></div><div class="quality-text">Transparência total no andamento do processo</div></div>
         <div class="quality-item d4"><div class="quality-icon"></div><div class="quality-text">Atuação em todo território nacional</div></div>
       </div>
@@ -769,7 +804,7 @@
 <section id="areas">
   <div class="areas-header">
     <div class="reveal">
-      <div class="section-tag">Especialidades</div>
+      <div class="section-tag">Áreas do Direito</div>
       <h2 class="section-title">Nossas Áreas de <em>Atuação</em></h2>
     </div>
     <p class="reveal d2" style="max-width:340px;color:rgba(245,240,232,.5);font-size:.9rem;line-height:1.8">Clique em qualquer área para conhecer em detalhes os serviços oferecidos e agendar sua consulta.</p>
@@ -841,7 +876,7 @@
     <div class="stat-item reveal d1"><span class="stat-num" data-target="12">0</span><div class="stat-label">Anos de Experiência</div><div class="stat-line"></div></div>
     <div class="stat-item reveal d2"><span class="stat-num" data-target="1000">0</span><span class="stat-plus">+</span><div class="stat-label">Casos Concluídos</div><div class="stat-line"></div></div>
     <div class="stat-item reveal d3"><span class="stat-num" style="font-size:2.6rem">24H</span><div class="stat-label">Atendimento de Urgência</div><div class="stat-line"></div></div>
-    <div class="stat-item reveal d4"><span class="stat-num" data-target="800">0</span><span class="stat-plus">+</span><div class="stat-label">Clientes Satisfeitos</div><div class="stat-line"></div></div>
+    <div class="stat-item reveal d4"><span class="stat-num" data-target="800">0</span><span class="stat-plus">+</span><div class="stat-label">Clientes Atendidos</div><div class="stat-line"></div></div>
   </div>
 </section>
 
@@ -849,20 +884,20 @@
 <section id="historia">
   <div class="reveal">
     <div class="section-tag">Nossa Trajetória</div>
-    <h2 class="section-title">Uma História de <em>Dedicação</em> e Resultados</h2>
+    <h2 class="section-title">Uma História de <em>Dedicação</em> e Compromisso</h2>
   </div>
   <div class="historia-grid">
     <div class="reveal-left">
-      <p class="historia-intro">Fundada em 2014, a Advocacia Lassen nasceu com o propósito de oferecer assessoria jurídica de alto padrão com uma abordagem humana, moderna e transparente.</p>
+      <p class="historia-intro">Fundada em 2014, a Advocacia Lassen nasceu com o propósito de oferecer assessoria jurídica com uma abordagem humana, moderna e transparente.</p>
       <p class="historia-intro">Ao longo dos anos, construímos uma trajetória sólida marcada por conquistas, crescimento e, acima de tudo, pela confiança de cada cliente que nos confiou sua causa.</p>
-      <p class="historia-intro">Cada marco da nossa história representa o compromisso renovado com a excelência jurídica que norteia cada caso que assumimos.</p>
+      <p class="historia-intro">Cada marco da nossa história representa o compromisso renovado com o rigor técnico que norteia cada caso que assumimos.</p>
     </div>
     <div class="timeline reveal-right">
       <div class="tl-item">
         <div class="tl-dot"></div>
         <div class="tl-year">2014</div>
         <div class="tl-title">Fundação do Escritório</div>
-        <div class="tl-desc">A Advocacia Lassen inicia suas atividades em Araucária com foco em Direito Civil e Penal, comprometida com excelência e transparência.</div>
+        <div class="tl-desc">A Advocacia Lassen inicia suas atividades em Araucária com foco em Direito Civil e Penal, comprometida com ética e transparência.</div>
       </div>
       <div class="tl-item">
         <div class="tl-dot"></div>
@@ -886,7 +921,7 @@
         <div class="tl-dot"></div>
         <div class="tl-year">2025</div>
         <div class="tl-title">1000+ Clientes Atendidos</div>
-        <div class="tl-desc">Superamos a marca de 1000 clientes satisfeitos, reafirmando nosso compromisso com resultados concretos e atendimento humanizado.</div>
+        <div class="tl-desc">Superamos a marca de 1000 clientes atendidos, reafirmando nosso compromisso com um atendimento técnico e humanizado.</div>
       </div>
     </div>
   </div>
@@ -899,7 +934,7 @@
       <div class="section-tag">Nossa Equipe</div>
       <h2 class="section-title">Profissionais <em>Comprometidos</em> com Você</h2>
     </div>
-    <p class="reveal d2" style="max-width:340px;color:rgba(245,240,232,.5);font-size:.9rem;line-height:1.8">Uma equipe multidisciplinar preparada para oferecer a melhor assessoria jurídica em cada área de atuação.</p>
+    <p class="reveal d2" style="max-width:340px;color:rgba(245,240,232,.5);font-size:.9rem;line-height:1.8">Uma equipe multidisciplinar preparada para oferecer assessoria jurídica em cada área de atuação.</p>
   </div>
   <div class="equipe-grid">
 
@@ -997,21 +1032,47 @@
 
 <!-- DEPOIMENTOS -->
 <section id="depoimentos">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem">
-    <div class="reveal"><div class="section-tag">Depoimentos</div><h2 class="section-title">O que dizem <em>nossos clientes</em></h2></div>
-    <div class="depo-controls"><button class="depo-btn" id="depo-prev">←</button><button class="depo-btn" id="depo-next">→</button></div>
+  <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 3.5rem">
+    <div class="section-tag" style="justify-content:center">Avaliações</div>
+    <h2 class="section-title">Avaliações no <em>Google</em></h2>
   </div>
-  <div style="overflow:hidden"><div class="depo-track" id="depo-track">
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">A Lassen Advogados resolveu meu caso trabalhista em tempo recorde. A atenção, o profissionalismo e o resultado superaram todas as minhas expectativas. Recomendo de olhos fechados.</p><div class="depo-author"><div class="depo-avatar">MR</div><div><div class="depo-name">Marcos Rodrigues</div><div class="depo-role">Empresário, Curitiba</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Precisei de ajuda urgente num inventário complicado. O escritório me orientou do início ao fim com clareza e competência. Processo resolvido sem estresse.</p><div class="depo-author"><div class="depo-avatar">AC</div><div><div class="depo-name">Ana Carolina Mendes</div><div class="depo-role">Professora, São José dos Pinhais</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Minha empresa enfrentava uma crise fiscal severa. Graças à estratégia tributária do escritório, economizamos mais de R$ 400 mil. Investimento que se pagou várias vezes.</p><div class="depo-author"><div class="depo-avatar">RF</div><div><div class="depo-name">Ricardo Fontes</div><div class="depo-role">CEO, Indústria Metalúrgica</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Atendimento humano e técnico ao mesmo tempo. Senti que meu caso importava de verdade. O resultado na ação de guarda foi além do que esperava.</p><div class="depo-author"><div class="depo-avatar">JP</div><div><div class="depo-name">Juliana Pires</div><div class="depo-role">Médica, Curitiba</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Fui injustamente acusado e achei que tudo estava perdido. O Dr. Vitor montou uma defesa impecável e conseguiu minha absolvição. Profissionalismo e dedicação do início ao fim.</p><div class="depo-author"><div class="depo-avatar">FS</div><div><div class="depo-name">Fernando Silva</div><div class="depo-role">Técnico, Araucária</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Minha ação trabalhista estava parada há anos com outro advogado. A Advocacia Lassen assumiu, reativou o processo e em poucos meses recebi tudo que tinha direito. Recomendo muito.</p><div class="depo-author"><div class="depo-avatar">CM</div><div><div class="depo-name">Cristiane Moraes</div><div class="depo-role">Operadora de caixa, Araucária</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Precisei de assessoria jurídica para minha clínica médica em questões de responsabilidade civil. O conhecimento técnico do escritório em Direito Médico é realmente diferenciado. Me sinto muito mais seguro hoje.</p><div class="depo-author"><div class="depo-avatar">DR</div><div><div class="depo-name">Dr. Rafael Nogueira</div><div class="depo-role">Médico especialista, Curitiba</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Abri minha empresa com a consultoria deles e evitei uma série de problemas jurídicos que nem sabia que existiam. Contrato claro, atendimento rápido e preço justo. Parceria de longo prazo.</p><div class="depo-author"><div class="depo-avatar">LB</div><div><div class="depo-name">Lucas Braga</div><div class="depo-role">Empreendedor, Fazenda Rio Grande</div></div></div></div>
-    <div class="depo-card"><div class="depo-quote">"</div><p class="depo-text">Perdi meu pai e o inventário parecia um labirinto. O escritório cuidou de absolutamente tudo com muito cuidado e respeito ao momento delicado que vivíamos. Família toda muito grata.</p><div class="depo-author"><div class="depo-avatar">PM</div><div><div class="depo-name">Patricia Melo</div><div class="depo-role">Professora, Contenda</div></div></div></div>
-  </div></div>
+  <div class="reveal google-review-card">
+    <svg width="56" height="56" viewBox="0 0 48 48" aria-hidden="true" style="margin-bottom:1.25rem">
+      <path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/>
+      <path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/>
+      <path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/>
+      <path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
+    </svg>
+    <div class="google-review-stars">★ ★ ★ ★ ★</div>
+    <p class="google-review-text">Veja o que nossos clientes compartilham sobre o atendimento da Advocacia Lassen diretamente no perfil verificado do escritório no Google. Sua opinião também é muito importante para nós.</p>
+    <div class="google-review-actions">
+      <a href="https://www.google.com/maps?cid=5347423888633444923" target="_blank" rel="noopener noreferrer" class="btn-primary"><span>Ver avaliações no Google</span> <span>→</span></a>
+      <a href="https://www.google.com/maps?cid=5347423888633444923" target="_blank" rel="noopener noreferrer" class="btn-secondary">Deixar minha avaliação ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="insta-head reveal">
+    <div class="section-tag" style="justify-content:center">Redes Sociais</div>
+    <h2 class="section-title">Acompanhe o escritório no <em>Instagram</em></h2>
+    <a href="https://www.instagram.com/advlassen/" target="_blank" rel="noopener noreferrer" class="insta-handle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      @advlassen
+    </a>
+  </div>
+  <div class="insta-feed-wrap reveal d1">
+    <!-- Elfsight Instagram Feed | Advocacia Lassen -->
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <div class="elfsight-app-b0582737-fcaf-44d5-bd1c-8893fce22c3e" data-elfsight-app-lazy></div>
+  </div>
+  <div class="insta-cta reveal d2">
+    <a href="https://www.instagram.com/advlassen/" target="_blank" rel="noopener noreferrer" class="insta-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Seguir @advlassen
+    </a>
+  </div>
 </section>
 
 <!-- CONTATO -->
@@ -1020,7 +1081,7 @@
     <div class="reveal-left">
       <div class="section-tag">Fale Conosco</div>
       <h2 class="section-title">Agende sua <em>Consulta</em></h2>
-      <p style="margin-top:1.5rem;color:rgba(245,240,232,.55);line-height:1.9;font-size:.95rem">Conte-nos sua situação e descubra as melhores estratégias jurídicas para o seu caso com total confidencialidade.</p>
+      <p style="margin-top:1.5rem;color:rgba(245,240,232,.55);line-height:1.9;font-size:.95rem">Conte-nos sua situação e conheça as estratégias jurídicas adequadas para o seu caso com total confidencialidade.</p>
       <div class="contato-detail">
         <div class="contato-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div><div class="contato-detail-label">Localização</div><div class="contato-detail-value">Curitiba, Paraná</div></div>
@@ -1080,7 +1141,7 @@
       <div class="footer-logo-wrap">
         <img src="logo_al.png" alt="Advocacia Lassen" class="footer-logo-img">
       </div>
-      <p class="footer-desc">Desde 2014 assessorando com excelência, transparência e comprometimento. Seu parceiro jurídico no Paraná e em todo o Brasil.</p>
+      <p class="footer-desc">Desde 2014 assessorando com ética, transparência e comprometimento. Seu parceiro jurídico no Paraná e em todo o Brasil.</p>
       <div class="footer-socials" style="margin-top:1.5rem;">
         <a href="https://www.facebook.com/advocacialassen" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="Facebook">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
@@ -1120,7 +1181,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">© 2026 Advocacia Lassen. Todos os direitos reservados.</div>
+    <div class="footer-copy">© 2026 Advocacia Lassen · OAB/PR 71.257 · Responsável: Dr. Vitor Lassen. Todos os direitos reservados.</div>
     <div class="footer-legal">
       <button id="openPrivacyBtn" class="footer-legal-link">Política de Privacidade</button>
       <span style="color:rgba(245,240,232,.2);font-size:.75rem">|</span>
@@ -1143,7 +1204,7 @@ const areaData = {
   2: {
     num: '02', name: 'Direito Médico',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
-    desc: 'Atuamos na defesa de médicos, dentistas, enfermeiros e demais profissionais de saúde em processos de responsabilidade civil e ética, garantindo uma defesa técnica especializada nessa área sensível e crescente do direito.',
+    desc: 'Atuamos na defesa de médicos, dentistas, enfermeiros e demais profissionais de saúde em processos de responsabilidade civil e ética, com atuação técnica dedicada nessa área sensível e crescente do direito.',
     services: ['Defesa em processos de responsabilidade civil por erro médico','Ações indenizatórias contra profissionais e instituições de saúde','Processos no Conselho Regional de Medicina (CRM) e Conselho de Odontologia','Litígios contra planos de saúde e operadoras','Defesa em procedimentos administrativos e éticos','Assessoria preventiva a clínicas e hospitais','Danos morais e materiais em contexto de saúde','Questões envolvendo cirurgias, diagnósticos e tratamentos']
   },
   3: {
@@ -1155,7 +1216,7 @@ const areaData = {
   4: {
     num: '04', name: 'Direito Trabalhista',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="2" y1="12" x2="22" y2="12"/></svg>',
-    desc: 'Defendemos empregados e empregadores em toda a esfera trabalhista, com estratégia jurídica focada em resultados eficazes, seja na prevenção de litígios ou na defesa em processos já instaurados.',
+    desc: 'Defendemos empregados e empregadores em toda a esfera trabalhista, com estratégia jurídica técnica e cuidadosa, seja na prevenção de litígios ou na defesa em processos já instaurados.',
     services: ['Defesa e ajuizamento de reclamações trabalhistas','Reconhecimento e negação de vínculo empregatício','Horas extras, adicional noturno e de periculosidade','Assédio moral e sexual no ambiente de trabalho','Rescisão indireta e justa causa','FGTS — multa rescisória e levantamento','Acordo extrajudicial na Justiça do Trabalho','Representação em audiências de conciliação e instrução','Terceirização e pejotização']
   },
   5: {
@@ -1167,7 +1228,7 @@ const areaData = {
   6: {
     num: '06', name: 'Direito de Família',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-    desc: 'Atuamos com sensibilidade e tecnicidade nas questões mais delicadas da vida pessoal e familiar, garantindo a proteção dos direitos de todos os envolvidos com discrição e respeito.',
+    desc: 'Atuamos com sensibilidade e tecnicidade nas questões mais delicadas da vida pessoal e familiar, buscando a proteção dos direitos de todos os envolvidos com discrição e respeito.',
     services: ['Divórcio consensual e litigioso','Guarda de filhos — compartilhada e unilateral','Regulamentação de visitas e convivência','Pensão alimentícia — fixação, revisão e exoneração','Investigação de paternidade','Reconhecimento e dissolução de união estável','Inventário e partilha de bens','Planejamento sucessório e testamentos','Adoção, curatela e tutela']
   },
   7: {
@@ -1179,7 +1240,7 @@ const areaData = {
   8: {
     num: '08', name: 'Direito Previdenciário',
     icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-    desc: 'Atuamos na garantia dos direitos previdenciários dos nossos clientes junto ao INSS e à Justiça Federal, com experiência em concessão e revisão de benefícios de toda natureza.',
+    desc: 'Atuamos na defesa dos direitos previdenciários dos nossos clientes junto ao INSS e à Justiça Federal, com experiência em concessão e revisão de benefícios de toda natureza.',
     services: ['Concessão de aposentadorias — tempo de contribuição, idade e especial','Benefício por incapacidade — auxílio-doença e aposentadoria por invalidez','Revisão de benefícios previdenciários','Pensão por morte e auxílio-reclusão','Auxílio-acidente e salário-maternidade','Recursos administrativos junto ao INSS','Ações previdenciárias na Justiça Federal','Reconhecimento de tempo especial e conversão de tempo','BPC/LOAS para idosos e pessoas com deficiência']
   }
 };
@@ -1409,17 +1470,6 @@ const cObs=new IntersectionObserver(entries=>{
 },{threshold:.3});
 counters.forEach(c=>cObs.observe(c));
 
-// SLIDER
-let depoIdx=0;
-const track=document.getElementById('depo-track');
-const depoCards=track.querySelectorAll('.depo-card');
-function slide(dir){
-  depoIdx=(depoIdx+dir+depoCards.length)%depoCards.length;
-  track.style.transform=`translateX(calc(-${depoIdx}*(50% + 1rem)))`;
-}
-document.getElementById('depo-prev').onclick=()=>slide(-1);
-document.getElementById('depo-next').onclick=()=>slide(1);
-setInterval(()=>slide(1),5000);
 
 // FORMULÁRIO DE CONTATO — grava o lead no painel (Lassen OS) e abre o
 // WhatsApp com a mensagem preenchida. O envio ao painel nunca bloqueia
