@@ -11,3 +11,17 @@ templates/
 dados/
 CLAUDE.md
 README.md
+
+# Segredos e artefatos locais. O Vercel não serve dotfiles como estáticos,
+# mas a exclusão explícita evita depender desse comportamento.
+.env
+.env.*
+.git/
+
+# Imagens da versão anterior do site, hoje sem nenhuma referência no HTML
+# (os retratos e ícones em uso estão em assets/). São ~3,4 MB que não
+# precisam subir. Ficam no repositório para histórico, fora do deploy.
+favicon.png
+foto_jackson.png
+foto_vitor.png
+logo_al.png
