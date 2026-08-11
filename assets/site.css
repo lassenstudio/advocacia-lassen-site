@@ -55,7 +55,11 @@
 
   --nav-h: 76px;
   --bar-h: 62px;
-  --wrap: 1220px;
+  /* Medido na captura da referência, em janela de 1568px: o conteúdo começa
+     em x=188 e a caixa útil tem 1192px. Com 1300 de teto e o respiro de
+     3.5rem, o conteúdo aqui começa em 190 e mede 1188 — é a mesma caixa. Era
+     o que ainda deixava a composição da capa mais apertada que a da demo. */
+  --wrap: 1300px;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
   --radius: 2px;
 }
@@ -457,14 +461,16 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 /* As três linhas do título têm o mesmo corpo, como na composição de capa da
    referência: só mudam o estilo (romano, itálico dourado, itálico vazado).
 
-   Corpo e entrelinha medidos na captura da referência (janela de 1568px):
-   "Advocacia em" ocupa 509px de tinta, o que dá 88px de corpo com o mesmo
-   entreletras daqui, e as linhas se repetem a cada 81,5px — entrelinha .93.
-   O teto continua em 5.5rem; o que mudou foi a inclinação (6.6vw no lugar de
-   5.9vw), para que o título chegue ao corpo cheio já em 1333px em vez de
-   1492px: em tela de notebook era ali que ele aparecia menor que na demo. */
+   Entrelinha medida na captura da referência (janela de 1568px): as linhas se
+   repetem a cada 81,5px sobre um corpo de 88px, ou seja .93.
+
+   O corpo passa do 5.5rem da referência para 5.9rem a pedido: com a caixa de
+   conteúdo agora em 1188px, a coluna do texto tem 648px e a linha mais longa
+   ("Estratégia com") ocupa 606px — sobram 42px, folga suficiente para o
+   título continuar quebrando nas mesmas quatro linhas mesmo onde o Georgia
+   não existir e a substituta for mais larga. Passar disso volta a quebrar. */
 .hero h1 {
-  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  font-size: clamp(2.5rem, 6.6vw, 5.9rem);
   line-height: .93; letter-spacing: -.03em;
   margin-bottom: .35rem;
 }
