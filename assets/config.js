@@ -51,7 +51,7 @@ window.LASSEN = {
       nome: 'Jackson Lassen',
       oab: 'OAB/PR 104.381',
       cargo: 'Advogado',
-      qualificacao: 'Pós-graduado em Direito Constitucional e Direito Processual Penal pela ABDConst'
+      qualificacao: 'Pós-graduado em Direito e Processo Constitucional e Direito e Processo Penal pela ABDConst'
     }
   ],
 
