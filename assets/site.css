@@ -119,6 +119,9 @@ li { margin-bottom: .5rem; }
   *, *::before, *::after {
     animation-duration: .001ms !important;
     animation-iteration-count: 1 !important;
+    /* Sem zerar o atraso, a entrada escalonada da capa deixaria os elementos
+       invisíveis (fill-mode both) até quase um segundo depois da abertura. */
+    animation-delay: 0s !important;
     transition-duration: .001ms !important;
   }
   .reveal, .reveal-up { opacity: 1 !important; transform: none !important; }
@@ -407,33 +410,65 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .hero::after {
   content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: var(--line-soft);
 }
-/* Arcos concêntricos de fundo, puramente decorativos. */
+/* Arcos concêntricos de fundo, puramente decorativos.
+
+   O contêiner só posiciona (e recebe o deslocamento de rolagem em --py, vindo
+   do site.js). Quem gira são os três anéis internos: assim o transform do
+   parallax e o das animações nunca disputam a mesma propriedade. */
 .hero-decor {
-  position: absolute; top: 50%; right: -14%; transform: translateY(-50%);
+  position: absolute; top: 50%; right: -14%;
+  transform: translateY(calc(-50% + var(--py, 0px)));
   width: min(880px, 96vw); aspect-ratio: 1; pointer-events: none;
-  border: 1px solid rgba(205, 168, 81, .13); border-radius: 50%;
 }
-.hero-decor::before, .hero-decor::after {
-  content: ""; position: absolute; border-radius: 50%;
+.hero-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid rgba(205, 168, 81, .13);
+  /* Um trecho mais claro do aro: é ele que torna a rotação perceptível, já que
+     um círculo de cor uniforme giraria sem parecer que gira. */
+  border-top-color: rgba(205, 168, 81, .34);
+  animation: ring-spin 140s linear infinite;
 }
-.hero-decor::before {
-  inset: 14%; border: 1px solid rgba(205, 168, 81, .09);
+/* Cada anel carrega um ponto dourado na própria borda; a rotação do anel é que
+   leva o ponto pela órbita. */
+.hero-ring::after {
+  content: ""; position: absolute; top: -4px; left: 50%;
+  width: 7px; height: 7px; margin-left: -3.5px;
+  border-radius: 50%; background: var(--gold); opacity: .8;
 }
-.hero-decor::after {
-  top: 22%; left: 8%; width: 7px; height: 7px; background: var(--gold); opacity: .8;
+.hero-ring--b {
+  inset: 14%; border-color: rgba(205, 168, 81, .09);
+  border-left-color: rgba(205, 168, 81, .26);
+  animation-duration: 96s; animation-direction: reverse;
 }
+.hero-ring--b::after { width: 5px; height: 5px; margin-left: -2.5px; top: -3px; opacity: .55; }
+.hero-ring--c {
+  inset: 31%; border-color: rgba(205, 168, 81, .07);
+  border-right-color: rgba(205, 168, 81, .2);
+  animation-duration: 188s;
+}
+.hero-ring--c::after { width: 4px; height: 4px; margin-left: -2px; top: -2.5px; opacity: .45; }
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+
 .hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
+  gap: clamp(1.75rem, 3.2vw, 3.25rem); align-items: center;
   position: relative; z-index: 1;
 }
 /* As três linhas do título têm o mesmo corpo, como na composição de capa da
-   referência: só mudam o estilo (romano, itálico dourado, itálico vazado). */
+   referência: só mudam o estilo (romano, itálico dourado, itálico vazado).
+
+   Corpo e entrelinha medidos na captura da referência (janela de 1568px):
+   "Advocacia em" ocupa 509px de tinta, o que dá 88px de corpo com o mesmo
+   entreletras daqui, e as linhas se repetem a cada 81,5px — entrelinha .93.
+   O teto continua em 5.5rem; o que mudou foi a inclinação (6.6vw no lugar de
+   5.9vw), para que o título chegue ao corpo cheio já em 1333px em vez de
+   1492px: em tela de notebook era ali que ele aparecia menor que na demo. */
 .hero h1 {
-  font-size: clamp(2.35rem, 5.9vw, 5.5rem);
-  line-height: .98; letter-spacing: -.03em;
+  font-size: clamp(2.5rem, 6.6vw, 5.5rem);
+  line-height: .93; letter-spacing: -.03em;
   margin-bottom: .35rem;
 }
+.hero .hero-line { display: block; }
 .hero .hero-complement {
   display: block; font-family: var(--serif); font-style: italic;
   font-size: inherit; line-height: inherit;
@@ -454,13 +489,74 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
     text-stroke: 1px var(--stroke-ghost);
   }
 }
+/* Entrelinha medida na referência: 24,5px para um corpo de 16,5px. A daqui
+   estava em 1.85, e era o que mais abria o bloco de texto da capa em relação
+   à composição da demo. */
 .hero p.lead {
-  color: var(--muted); font-size: 1.03rem; line-height: 1.85;
+  color: var(--muted); font-size: 1.03rem; line-height: 1.55;
   max-width: 52ch; margin-bottom: 1.9rem;
 }
 .hero-since {
   margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft);
   font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2);
+}
+
+/* --- Entrada da capa ------------------------------------------------------
+   A capa monta sozinha na abertura: cada elemento sobe e ganha foco em
+   sequência, de cima para baixo, e os retratos entram depois do título.
+
+   O bloco inteiro fica dentro de prefers-reduced-motion: no-preference, e não
+   do @media de "reduce". A diferença importa: como a animação parte de
+   opacity 0, qualquer ambiente onde ela não rodasse deixaria a capa em
+   branco. Escrito assim, só recebe a animação quem declara aceitar
+   movimento — quem pede menos movimento, e também qualquer navegador que não
+   conheça a consulta, cai direto no estado final, visível.
+   -------------------------------------------------------------------------- */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-title {
+  from { opacity: 0; transform: translateY(34px); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes hero-side {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-photo {
+  from { opacity: 0; transform: translateY(40px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-seal {
+  from { opacity: 0; transform: scale(.55) rotate(-20deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow,
+  .hero h1 > span,
+  .hero p.lead,
+  .hero .btn-row,
+  .hero-since,
+  .hero .portrait,
+  .hero .years-badge {
+    animation: hero-rise .85s cubic-bezier(.22, .68, .3, 1) both;
+    animation-delay: var(--in, 0s);
+  }
+  .hero .eyebrow      { animation-name: hero-side;  --in: .06s; }
+  .hero .hero-line    { animation-name: hero-title; --in: .16s; }
+  .hero .hero-complement { animation-name: hero-title; --in: .28s; }
+  .hero .hero-ghost   { animation-name: hero-title; --in: .40s; }
+  .hero p.lead        { --in: .54s; }
+  .hero .btn-row      { --in: .64s; }
+  .hero-since         { --in: .74s; }
+  /* O retrato da direita entra primeiro: é o que está mais alto na composição. */
+  .hero .portrait:nth-child(2) { animation-name: hero-photo; --in: .34s; }
+  .hero .portrait:nth-child(1) { animation-name: hero-photo; --in: .46s; }
+  .hero .years-badge  { animation-name: hero-seal; --in: .88s; animation-duration: .7s; }
+  .hero-decor         { animation: hero-fade 2.2s ease .2s both; }
 }
 
 .portraits-wrap {

@@ -51,6 +51,31 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  /* --- Parallax discreto dos arcos da capa --------------------------------
+     Só desloca os anéis decorativos, em fração da rolagem, para que o fundo
+     da capa continue se movendo enquanto a página desce. Fica fora do celular
+     (onde os arcos quase não aparecem) e é desligado por completo quando o
+     sistema pede menos movimento. O valor sai em --py e o CSS o soma ao
+     translate de centralização; assim o JavaScript nunca escreve transform.
+     ---------------------------------------------------------------------- */
+  var decor = document.querySelector('.hero-decor');
+  var menosMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (decor && !menosMovimento) {
+    var quadro = 0;
+    var aplicarParallax = function () {
+      quadro = 0;
+      if (window.innerWidth < 901) { decor.style.removeProperty('--py'); return; }
+      var y = Math.min(window.scrollY || window.pageYOffset || 0, 900);
+      decor.style.setProperty('--py', (y * 0.11).toFixed(1) + 'px');
+    };
+    var agendarParallax = function () {
+      if (!quadro) quadro = window.requestAnimationFrame(aplicarParallax);
+    };
+    aplicarParallax();
+    window.addEventListener('scroll', agendarParallax, { passive: true });
+    window.addEventListener('resize', agendarParallax);
+  }
+
   function fecharMenu() {
     if (!toggle || !nav) return;
     toggle.setAttribute('aria-expanded', 'false');
