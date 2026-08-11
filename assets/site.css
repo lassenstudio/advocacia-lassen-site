@@ -465,10 +465,10 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
    repetem a cada 81,5px sobre um corpo de 88px, ou seja .93.
 
    O corpo passa do 5.5rem da referência para 5.9rem a pedido: com a caixa de
-   conteúdo agora em 1188px, a coluna do texto tem 648px e a linha mais longa
-   ("Estratégia com") ocupa 606px — sobram 42px, folga suficiente para o
-   título continuar quebrando nas mesmas quatro linhas mesmo onde o Georgia
-   não existir e a substituta for mais larga. Passar disso volta a quebrar. */
+   conteúdo agora em 1188px, a coluna do texto tem 651px e a linha mais longa
+   ("Advocacia em") ocupa 541px — sobram 110px, folga suficiente para o título
+   continuar quebrando nas mesmas quatro linhas mesmo onde o Georgia não
+   existir e a substituta for mais larga. Passar disso volta a quebrar. */
 .hero h1 {
   font-size: clamp(2.5rem, 6.6vw, 5.9rem);
   line-height: .93; letter-spacing: -.03em;
