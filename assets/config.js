@@ -87,9 +87,12 @@ window.LASSEN = {
     }
   ],
 
+  // Perfis públicos do escritório. Os mesmos endereços alimentam o "sameAs"
+  // do JSON-LD da home — ao alterar um, alterar o outro.
   redes: {
     facebook: 'https://www.facebook.com/advocacialassen',
-    instagram: 'https://www.instagram.com/advlassen/'
+    instagram: 'https://www.instagram.com/advlassen/',
+    google: 'https://www.google.com/maps?cid=5347423888633444923'
   },
 
   /* -----------------------------------------------------------------------
@@ -102,7 +105,8 @@ window.LASSEN = {
     criminal: 'Olá! Vim pela página de Advocacia Criminal em Araucária e gostaria de organizar um primeiro contato.',
     familia: 'Olá! Vim pela página de Família e Sucessões em Araucária e gostaria de organizar um primeiro contato.',
     trabalhista: 'Olá! Vim pela página de Direito Trabalhista em Araucária e gostaria de organizar um primeiro contato.',
-    civel: 'Olá! Vim pela página de Direito Cível em Araucária e gostaria de organizar um primeiro contato.'
+    civel: 'Olá! Vim pela página de Direito Cível em Araucária e gostaria de organizar um primeiro contato.',
+    empresarial: 'Olá! Vim pela página de Direito Empresarial em Araucária e gostaria de organizar um primeiro contato.'
   },
 
   /* -----------------------------------------------------------------------
