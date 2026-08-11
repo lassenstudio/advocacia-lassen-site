@@ -309,7 +309,24 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 
-.brand { display: inline-flex; align-items: center; gap: .85rem; text-decoration: none; }
+/* O conjunto marca + nome sai um pouco do eixo do cabeçalho, para a esquerda e
+   para cima, em vez de ficar centrado na barra. É deslocamento visual, por
+   transform: o espaço que o lockup ocupa na linha continua o mesmo, então nem o
+   menu nem o botão saem do lugar. O clamp segura o recuo entre 6px e 24px, de
+   modo que no celular ele nunca invade a margem da página. */
+.brand {
+  display: inline-flex; align-items: center; gap: .85rem; text-decoration: none;
+  transform: translateX(clamp(-1.5rem, -1.2vw, -.4rem));
+  transform-origin: left center;
+}
+/* O nome não quebra. Quebrado, ele empilhava linhas e empurrava a assinatura
+   para fora da faixa de 76px do cabeçalho. */
+.brand-name { white-space: nowrap; }
+/* A subida só vale onde a assinatura cabe em uma linha; nas telas estreitas
+   ela ocupa duas e subir encostaria no topo da barra. */
+@media (min-width: 481px) {
+  .brand { transform: translate(clamp(-1.5rem, -1.2vw, -.4rem), -.35rem); }
+}
 .brand img { width: 42px; height: 42px; }
 .brand-name {
   font-family: var(--sans); font-size: .88rem; font-weight: 700; letter-spacing: .14em;
@@ -319,6 +336,13 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   display: block; font-family: var(--sans); font-size: .58rem; font-weight: 600;
   letter-spacing: .18em; text-transform: uppercase; color: var(--muted-2);
   margin-top: .3rem;
+}
+/* Abaixo de 360px o nome em uma linha só não cabe ao lado do botão do menu.
+   Em vez de deixá-lo quebrar de novo, a marca e o nome encolhem. A assinatura
+   fica como está: ela pode quebrar em duas linhas sem estourar a faixa. */
+@media (max-width: 359px) {
+  .brand img { width: 36px; height: 36px; }
+  .brand-name { font-size: .8rem; letter-spacing: .1em; }
 }
 
 .nav { display: flex; align-items: center; gap: 1.75rem; }
@@ -350,7 +374,12 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
 
-@media (max-width: 1023px) {
+/* O cabeçalho completo — marca, seis itens de menu e botão — precisa de 1053px
+   de conteúdo. Com o wrap em 1220px e o respiro lateral, isso só cabe a partir
+   de ~1145px. Abaixo disso o menu vira painel: antes deste corte o flexbox
+   resolvia o aperto quebrando o nome do escritório em várias linhas, que
+   transbordavam a faixa do cabeçalho. */
+@media (max-width: 1199px) {
   .nav-toggle { display: inline-flex; }
   .nav {
     position: fixed; inset: var(--nav-h) 0 0 0;
@@ -434,7 +463,14 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2);
 }
 
-.portraits-wrap { position: relative; }
+.portraits-wrap {
+  position: relative;
+  /* O recuo do retrato da esquerda abre um vazio no alto da composição, e é
+     nesse vazio que o selo dos anos de atuação se encaixa. As duas medidas
+     andam juntas: mexer em uma sem a outra joga o selo por cima da foto. */
+  --recuo: clamp(2.5rem, 7vw, 6rem);
+  --selo: clamp(96px, 11vw, 124px);
+}
 
 /* Os retratos ficam escalonados, como na composição de capa: o da direita
    sobe, o da esquerda desce. */
@@ -446,10 +482,12 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .portrait figure { margin: 0; overflow: hidden; background: var(--ink-4); }
 .portrait img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%;
-  filter: grayscale(1) contrast(1.04) brightness(.96);
+  /* Retratos em cor. O ajuste fino serve só para casar com o fundo escuro da
+     capa, sem lavar o tom de pele. */
+  filter: contrast(1.03) saturate(1.02);
   transition: filter .45s ease;
 }
-.portrait:hover img { filter: grayscale(.55) contrast(1.02) brightness(1); }
+.portrait:hover img { filter: contrast(1.05) saturate(1.08) brightness(1.03); }
 .portrait figcaption { padding: .95rem 1rem 1.05rem; }
 .portrait .p-name {
   font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; color: var(--ivory);
@@ -460,14 +498,19 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 }
 
 @media (min-width: 901px) {
-  .portrait:first-child { margin-top: clamp(2rem, 5vw, 4.5rem); }
+  .portrait:first-child { margin-top: var(--recuo); }
 }
 
 /* Selo circular com o tempo de atuação. O número vem de "atuação desde 2014"
-   e é atualizado pelo site.js, não fixado no HTML. */
+   e é atualizado pelo site.js, não fixado no HTML.
+
+   Fica no vazio do alto, encostando na quina do retrato da esquerda: ali o
+   único que ele encobre é o topo da foto, acima da cabeça. No rodapé da
+   composição, que é onde ele ficava antes, o selo caía em cima da legenda com
+   o nome e a OAB. */
 .years-badge {
-  position: absolute; left: -1.75rem; bottom: -1.75rem; z-index: 2;
-  width: clamp(96px, 11vw, 124px); aspect-ratio: 1; border-radius: 50%;
+  position: absolute; left: -1.5rem; top: calc(var(--recuo) - var(--selo) + .5rem); z-index: 2;
+  width: var(--selo); aspect-ratio: 1; border-radius: 50%;
   background: var(--gold); color: var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; line-height: 1.05;
@@ -486,7 +529,10 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   .hero-grid { grid-template-columns: 1fr; }
   .hero { padding-top: calc(var(--nav-h) + 2rem); }
   .portraits { max-width: 520px; }
-  .years-badge { left: auto; right: 0; bottom: -1.25rem; }
+  /* Sem o escalonamento não sobra vazio nenhum, e qualquer canto que o selo
+     ocupasse cairia sobre uma legenda ou sobre um rosto. Ele desce para o
+     fluxo, centrado abaixo dos dois retratos. */
+  .years-badge { position: static; margin: 1.1rem auto 0; }
   .hero-decor { right: -40%; opacity: .7; }
 }
 
@@ -526,7 +572,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 /* --- Áreas: lista editorial ----------------------------------------------- */
 
 .area-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
   gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft);
 }
 .area-card {
@@ -616,7 +662,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .explorer .panel { padding: 0 .25rem 1.5rem 3.9rem; color: var(--fg-muted); font-size: .95rem; }
 .explorer .panel ul {
   list-style: none; padding: 0; margin: .9rem 0 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .45rem 1.5rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: .45rem 1.5rem;
 }
 .explorer .panel li { position: relative; padding-left: 1rem; font-size: .9rem; }
 .explorer .panel li::before {
@@ -630,7 +676,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 /* --- Método -------------------------------------------------------------- */
 
 .steps {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 0; border-top: 1px solid var(--hairline-soft);
 }
 .step {
@@ -652,7 +698,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* --- Advogados (perfil completo) ----------------------------------------- */
 
-.lawyers { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
+.lawyers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
 .lawyer {
   border: 1px solid var(--hairline-soft); background: var(--surface);
   display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -660,7 +706,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .lawyer img {
   width: 100%; height: 100%; min-height: 100%;
   aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%;
-  filter: grayscale(1) contrast(1.04) brightness(.98);
+  filter: contrast(1.03) saturate(1.02);
 }
 .lawyer .l-body { padding: clamp(1.4rem, 2.4vw, 2.1rem); }
 .lawyer h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.05; }
@@ -727,7 +773,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* --- Notas jurídicas ----------------------------------------------------- */
 
-.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: clamp(1.25rem, 2.4vw, 1.75rem); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(285px, 100%), 1fr)); gap: clamp(1.25rem, 2.4vw, 1.75rem); }
 .note-card {
   background: var(--surface); border: 1px solid var(--hairline-soft);
   display: flex; flex-direction: column;
@@ -779,7 +825,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* --- Avaliações no Google ------------------------------------------------ */
 
-.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
 .review-card {
   border: 1px solid var(--hairline-soft); background: var(--surface);
   padding: clamp(1.4rem, 2.4vw, 2rem); display: flex; flex-direction: column; gap: .8rem;
@@ -798,7 +844,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* --- Unidades ------------------------------------------------------------ */
 
-.units { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem; }
+.units { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1.25rem; }
 .unit {
   border: 1px solid var(--hairline-soft); background: var(--surface);
   padding: clamp(1.5rem, 2.6vw, 2.2rem); display: flex; flex-direction: column; gap: .55rem;
@@ -905,7 +951,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   text-transform: uppercase; color: var(--accent);
 }
 
-.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .55rem; }
+.opt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: .55rem; }
 .opt { position: relative; display: flex; }
 .opt input {
   position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer;
@@ -1045,7 +1091,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 /* --- Rodapé --------------------------------------------------------------- */
 
 .site-footer { background: var(--ink); border-top: 1px solid var(--line-soft); padding: clamp(3rem, 6vw, 5rem) 0 2rem; }
-.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2.5rem; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 2.5rem; }
 .footer-logo { width: 132px; margin-bottom: 1.25rem; }
 .footer-tagline {
   font-family: var(--serif); font-style: italic;
@@ -1114,7 +1160,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* A barra aparece na mesma largura em que o botão do cabeçalho é recolhido
    pelo menu, para que sempre exista um caminho visível de contato. */
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .action-bar { display: flex; }
   .wa-float { display: none; }
   body { padding-bottom: var(--bar-h); }
@@ -1133,7 +1179,7 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .cookie-banner.is-open { display: block; }
 .cookie-banner p { color: var(--muted); font-size: .86rem; }
 .cookie-banner a { color: var(--gold); }
-@media (max-width: 1023px) { .cookie-banner { bottom: calc(var(--bar-h) + 1rem); } }
+@media (max-width: 1199px) { .cookie-banner { bottom: calc(var(--bar-h) + 1rem); } }
 
 /* --- Revelação suave ------------------------------------------------------ */
 

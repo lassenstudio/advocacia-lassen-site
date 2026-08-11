@@ -72,7 +72,9 @@
       if (e.key === 'Escape') fecharMenu();
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1023) fecharMenu();
+      /* Mesmo corte do CSS: acima dele o menu volta a ser barra e o painel
+         não pode continuar aberto. */
+      if (window.innerWidth > 1199) fecharMenu();
     });
   }
 
