@@ -1,7 +1,8 @@
 /* =========================================================================
    ADVOCACIA LASSEN — comportamento do site
    JavaScript mínimo: navegação, revelação suave, FAQ nativo (details),
-   triagem que apenas monta uma mensagem de WhatsApp e eventos de medição.
+   triagem que apenas monta uma mensagem de WhatsApp, consentimento de
+   cookies e eventos de medição.
    Nenhum dado do visitante é armazenado ou enviado a servidores próprios.
    ========================================================================= */
 (function () {
@@ -9,21 +10,123 @@
 
   var CFG = window.LASSEN || {};
   var CONTATO = CFG.contato || {};
+  var ANALYTICS = CFG.analytics || {};
+  var MENSAGENS = CFG.mensagens || {};
   var WA = CONTATO.whatsapp || '5541995826841';
 
-  /* ---------------------------------------------------------------------
-     Medição — envia para o dataLayer (GTM) e, quando presente, para o gtag.
-     Os IDs ficam em assets/config.js. Nenhum script novo de medição é
-     carregado aqui: GTM e GA4 já estão instalados no <head>.
-     --------------------------------------------------------------------- */
+  /* =======================================================================
+     1. CONSENTIMENTO
+     -----------------------------------------------------------------------
+     Regra: nada de medição antes da manifestação do visitante. Nenhum script
+     externo, nenhuma requisição, nenhum cookie de análise e nenhum evento.
+     A preferência fica apenas no localStorage do próprio navegador — não é
+     transmitida ao escritório.
+     ======================================================================= */
+  var CHAVE = 'lassen_consent';
+  var ACEITO = 'aceito';
+  var REJEITADO = 'rejeitado';
+
+  function lerPreferencia() {
+    try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
+  }
+
+  function gravarPreferencia(valor) {
+    try { localStorage.setItem(CHAVE, valor); } catch (e) {}
+  }
+
+  var preferencia = lerPreferencia();
+  var medicaoAtiva = false;
+
+  // Fila do Consent Mode: precisa existir antes de qualquer tag do Google
+  // para que o contêiner já nasça com o consentimento negado por padrão.
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+
+  function consentPadrao() {
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+  }
+
+  function consentConcedido() {
+    // Só as métricas de audiência. Nada de publicidade: o site não possui
+    // ferramenta de anúncios instalada.
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+  }
+
+  function injetarScript(src) {
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    var primeiro = document.getElementsByTagName('script')[0];
+    if (primeiro && primeiro.parentNode) primeiro.parentNode.insertBefore(s, primeiro);
+    else document.head.appendChild(s);
+  }
+
+  /* Carrega EXATAMENTE UMA arquitetura de medição. Nunca GTM e GA4 direto
+     ao mesmo tempo: isso contabilizaria a mesma visita duas vezes. */
+  function carregarMedicao() {
+    if (medicaoAtiva) return;
+    var modo = ANALYTICS.arquitetura;
+    var id = modo === 'gtm' ? ANALYTICS.gtm : (modo === 'ga4' ? ANALYTICS.ga4 : null);
+    if (!modo || !id) return;                 // ID vazio: não carrega nada
+    medicaoAtiva = true;
+    consentConcedido();
+
+    if (modo === 'gtm') {
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      injetarScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id));
+    } else {
+      injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+    }
+  }
+
+  /* Apaga os cookies que as ferramentas do Google costumam gravar. Usado ao
+     revogar o consentimento, para que a recusa tenha efeito prático e não
+     dependa de o visitante limpar o navegador manualmente. */
+  function limparCookiesDeMedicao() {
+    var alvos = /^(_ga|_gid|_gat|_gcl_)/;
+    var host = window.location.hostname;
+    var dominios = [host, '.' + host];
+    var partes = host.split('.');
+    if (partes.length > 2) dominios.push('.' + partes.slice(-2).join('.'));
+    document.cookie.split(';').forEach(function (bruto) {
+      var nome = bruto.split('=')[0].trim();
+      if (!nome || !alvos.test(nome)) return;
+      dominios.forEach(function (d) {
+        document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + d;
+      });
+      document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+    });
+  }
+
+  consentPadrao();
+  if (preferencia === ACEITO) carregarMedicao();
+  if (preferencia === REJEITADO && ANALYTICS.ga4) {
+    window['ga-disable-' + ANALYTICS.ga4] = true;
+  }
+
+  /* --- Medição ------------------------------------------------------------
+     Só envia quando existe consentimento válido. Sem aceite, a função é um
+     no-op: nada é enfileirado, nada é guardado.
+     ---------------------------------------------------------------------- */
   function track(evento, params) {
+    if (lerPreferencia() !== ACEITO) return;
     var dados = params || {};
     try {
       window.dataLayer = window.dataLayer || [];
       var payload = { event: evento };
       for (var k in dados) { if (Object.prototype.hasOwnProperty.call(dados, k)) payload[k] = dados[k]; }
       window.dataLayer.push(payload);
-      if (typeof window.gtag === 'function') window.gtag('event', evento, dados);
     } catch (e) { /* medição nunca pode quebrar a página */ }
   }
   window.lassenTrack = track;
@@ -38,7 +141,98 @@
     track(alvo.dataset.ev, params);
   });
 
-  /* --- Cabeçalho e menu -------------------------------------------------- */
+  /* =======================================================================
+     2. AVISO DE COOKIES
+     -----------------------------------------------------------------------
+     Faixa discreta no rodapé da janela, não modal: não prende o foco, não
+     escurece a página e não impede a leitura. Aceitar e recusar têm o mesmo
+     peso visual. O link "Preferências de cookies" do rodapé reabre a faixa.
+     ======================================================================= */
+  var banner = document.getElementById('cookie-banner');
+
+  /* O foco só é movido quando o próprio visitante abre o aviso pelo link do
+     rodapé. Na primeira visita o aviso apenas aparece: roubar o foco de quem
+     está lendo seria o comportamento intrusivo que o aviso deve evitar. */
+  function abrirBanner(comFoco) {
+    if (!banner) return;
+    banner.hidden = false;
+    banner.classList.add('is-open');
+    document.body.classList.add('consent-aberto');
+    if (!comFoco) return;
+    var primeiro = banner.querySelector('[data-consent]');
+    if (primeiro) primeiro.focus();
+  }
+
+  function fecharBanner() {
+    if (!banner) return;
+    banner.classList.remove('is-open');
+    banner.hidden = true;
+    document.body.classList.remove('consent-aberto');
+  }
+
+  /* Quando aparecer.
+     No desktop o aviso fica no canto inferior direito, longe do conteúdo da
+     capa, e pode surgir logo. No celular ele ocupa a largura da tela, no mesmo
+     lugar onde estão os botões da capa — então espera a pessoa passar da capa
+     para aparecer, em vez de cobrir "Iniciar uma conversa" e "Ligar em caso de
+     urgência". Nada é medido nesse meio-tempo, e o link do rodapé abre o aviso
+     a qualquer momento. */
+  function agendarBanner() {
+    var barraAtiva = window.matchMedia('(max-width: 1199px)').matches;
+    if (!barraAtiva) {
+      window.setTimeout(function () { abrirBanner(false); }, 800);
+      return;
+    }
+    var hero = document.querySelector('.hero');
+    var limite = hero ? Math.round(hero.offsetHeight * 0.6) : 320;
+    var aoRolar = function () {
+      if (window.scrollY < limite) return;
+      window.removeEventListener('scroll', aoRolar);
+      abrirBanner(false);
+    };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    aoRolar();                                // página aberta já rolada
+  }
+
+  if (banner) {
+    if (!preferencia) agendarBanner();
+
+    banner.addEventListener('click', function (e) {
+      var botao = e.target.closest ? e.target.closest('[data-consent]') : null;
+      if (!botao) return;
+      var valor = botao.dataset.consent;
+      var anterior = lerPreferencia();
+      gravarPreferencia(valor);
+      fecharBanner();
+
+      if (valor === ACEITO) {
+        carregarMedicao();
+        track('cookie_consent', { label: ACEITO });
+        return;
+      }
+
+      // Recusa. Se algo já havia sido carregado nesta visita, a única forma
+      // honesta de interromper é recarregar a página sem a medição.
+      if (ANALYTICS.ga4) window['ga-disable-' + ANALYTICS.ga4] = true;
+      limparCookiesDeMedicao();
+      if (anterior === ACEITO || medicaoAtiva) window.location.reload();
+    });
+
+    banner.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') fecharBanner();
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('[data-cookie-prefs]') : null;
+    if (!link) return;
+    e.preventDefault();
+    abrirBanner(true);
+  });
+
+  /* =======================================================================
+     3. NAVEGAÇÃO
+     ======================================================================= */
   var header = document.querySelector('.site-header');
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav-principal');
@@ -119,34 +313,62 @@
     Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-visible'); });
   }
 
-  /* --- Consentimento de cookies ------------------------------------------ */
-  var banner = document.getElementById('cookie-banner');
-  if (banner) {
-    var consentimento = null;
-    try { consentimento = localStorage.getItem('lassen_consent'); } catch (e) {}
-    if (!consentimento) {
-      window.setTimeout(function () { banner.classList.add('is-open'); }, 900);
-    }
-    banner.addEventListener('click', function (e) {
-      var botao = e.target.closest ? e.target.closest('[data-consent]') : null;
-      if (!botao) return;
-      var valor = botao.dataset.consent;
-      try { localStorage.setItem('lassen_consent', valor); } catch (err) {}
-      banner.classList.remove('is-open');
-      if (valor === 'rejeitado' && CFG.analytics && CFG.analytics.ga4) {
-        window['ga-disable-' + CFG.analytics.ga4] = true;
-      }
-      track('cookie_consent', { label: valor });
-    });
-  }
+  /* =======================================================================
+     4. CAMPANHAS
+     -----------------------------------------------------------------------
+     Quando o visitante chega com parâmetros de campanha, eles são repassados
+     aos links internos para que a origem não se perca na navegação. Nada é
+     gravado: os parâmetros são lidos da própria URL a cada carregamento.
 
-  /* --- Página de área: evento de visualização ---------------------------- */
+     Nos links de WhatsApp só seguem os `utm_*`, que são rótulos definidos pelo
+     próprio escritório. Os identificadores de clique (`gclid`, `fbclid`) ficam
+     restritos à navegação interna: são identificadores de uma pessoa
+     específica e não têm por que ser repassados a terceiros.
+     ======================================================================= */
+  (function propagarCampanha() {
+    var busca = window.location.search;
+    if (!busca || busca.length < 2) return;
+    var origem = new URLSearchParams(busca);
+    var manter = new URLSearchParams();
+    var utms = new URLSearchParams();
+    origem.forEach(function (valor, chave) {
+      if (/^utm_/i.test(chave)) { manter.append(chave, valor); utms.append(chave, valor); return; }
+      if (chave === 'gclid' || chave === 'fbclid') manter.append(chave, valor);
+    });
+    if (!manter.toString()) return;
+
+    Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function (a) {
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      var url;
+      try { url = new URL(href, window.location.href); } catch (e) { return; }
+
+      if (url.origin !== window.location.origin) {
+        /* No WhatsApp o `text` é concatenado como texto, sem reescrever a URL:
+           reserializar transformaria os %20 da mensagem em "+", e a saudação
+           chegaria com sinais de mais no lugar dos espaços. */
+        var sufixo = utms.toString();
+        if (url.hostname !== 'wa.me' || !sufixo) return;
+        if (/[?&]utm_/i.test(href)) return;
+        a.setAttribute('href', href + (href.indexOf('?') === -1 ? '?' : '&') + sufixo);
+        return;
+      }
+
+      manter.forEach(function (valor, chave) {
+        if (!url.searchParams.has(chave)) url.searchParams.append(chave, valor);
+      });
+      a.setAttribute('href', url.pathname + url.search + url.hash);
+    });
+  })();
+
+  /* =======================================================================
+     5. PÁGINAS DE ÁREA E NOTAS
+     ======================================================================= */
   var tipoPagina = document.body.getAttribute('data-pagina');
   if (tipoPagina === 'area') {
     track('area_page_view', { label: document.body.getAttribute('data-area') || '' });
   }
 
-  /* --- Nota jurídica: leitura e compartilhamento ------------------------- */
   var marcoLeitura = document.getElementById('nota-fim');
   if (marcoLeitura && 'IntersectionObserver' in window) {
     var lo = new IntersectionObserver(function (entradas) {
@@ -175,10 +397,12 @@
     });
   }
 
-  /* --- Triagem ------------------------------------------------------------
+  /* =======================================================================
+     6. TRIAGEM
+     -----------------------------------------------------------------------
      Nada é armazenado nem enviado: as escolhas apenas montam o texto inicial
-     da conversa no WhatsApp.
-     ---------------------------------------------------------------------- */
+     da conversa no WhatsApp, que o visitante ainda pode editar ou apagar.
+     ======================================================================= */
   var triagem = document.getElementById('triagem');
   if (triagem) {
     var previa = document.getElementById('triagem-previa');
@@ -191,7 +415,7 @@
     }
 
     function montarMensagem() {
-      var partes = ['Olá! Vim pelo site da Advocacia Lassen e gostaria de conversar.'];
+      var partes = [MENSAGENS.home || 'Olá! Vim pelo site da Advocacia Lassen e gostaria de organizar um primeiro contato.'];
       var area = valorDe('area');
       var momento = valorDe('momento');
       var prazo = valorDe('prazo');
@@ -229,7 +453,7 @@
           unidade: valorDe('unidade')
         });
         track('whatsapp_click', { local: 'triagem' });
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(montarMensagem()), '_blank', 'noopener');
+        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(montarMensagem()), '_blank', 'noopener,noreferrer');
       });
     }
   }
@@ -237,11 +461,4 @@
   /* --- Ano corrente no rodapé -------------------------------------------- */
   var ano = document.getElementById('ano-corrente');
   if (ano) ano.textContent = String(new Date().getFullYear());
-
-  /* --- Selo de tempo de atuação -------------------------------------------
-     Derivado de "atuação desde 2014", que é informação já publicada. Fica no
-     JavaScript para não envelhecer no HTML na virada de cada ano.
-     ---------------------------------------------------------------------- */
-  var anos = document.getElementById('anos-atuacao');
-  if (anos) anos.textContent = String(new Date().getFullYear() - 2014);
 })();

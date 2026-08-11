@@ -1,9 +1,9 @@
 /* =========================================================================
    ADVOCACIA LASSEN — configuração central do site
    -------------------------------------------------------------------------
-   Fonte única de verdade para telefone, unidades, links do Google e IDs de
-   medição. Alterar aqui reflete em toda a parte dinâmica do site (triagem,
-   botões de avaliação, eventos de analytics).
+   Fonte única de verdade para nome institucional, contato, unidades,
+   advogados, mensagens iniciais do WhatsApp e IDs de medição. Alterar aqui
+   reflete em toda a parte dinâmica do site (triagem, botões, eventos).
 
    Os mesmos valores também estão escritos nos links do HTML, para que o site
    continue funcionando sem JavaScript. Ao trocar um dado aqui, procure a
@@ -11,21 +11,49 @@
 
    PENDÊNCIA (analytics): este site é estático e publicado no Vercel sem etapa
    de build, portanto não há substituição de variáveis de ambiente em tempo de
-   compilação. Os IDs abaixo ficam centralizados neste arquivo. Para movê-los
+   compilação. Os IDs abaixo ficam centralizados neste arquivo. São IDs
+   públicos de medição — nenhum segredo é colocado no navegador. Para movê-los
    para variáveis de ambiente é necessário introduzir um passo de build.
    ========================================================================= */
 
 window.LASSEN = {
   site: 'https://advocacialassen.com',
 
+  institucional: {
+    nome: 'ADVOCACIA LASSEN',
+    nomeExibicao: 'Advocacia Lassen',
+    subtitulo: 'ESCRITÓRIO E ASSESSORIA JURÍDICA',
+    subtituloExibicao: 'Escritório e Assessoria Jurídica',
+    desde: 2014
+  },
+
   contato: {
     telefoneExibicao: '(41) 99582-6841',
     telefoneLink: '+5541995826841',
     whatsapp: '5541995826841',
     email: 'advlassen@gmail.com',
-    horario: 'Segunda a sexta-feira, das 09h às 17h',
+    horario: 'Segunda a sexta-feira, das 09h às 17h.',
     urgencia: 'Em caso de urgência, ligue para (41) 99582-6841.'
   },
+
+  // Quadro de advogados. "cargo" e "qualificacao" são os textos exatos
+  // autorizados — não substituir "pós-graduado" por "especialista".
+  advogados: [
+    {
+      id: 'vitor-lassen',
+      nome: 'Vitor Lassen',
+      oab: 'OAB/PR 71.257',
+      cargo: 'Sócio fundador',
+      qualificacao: null
+    },
+    {
+      id: 'jackson-lassen',
+      nome: 'Jackson Lassen',
+      oab: 'OAB/PR 104.381',
+      cargo: 'Advogado',
+      qualificacao: 'Pós-graduado em Direito Constitucional e Direito Processual Penal pela ABDConst'
+    }
+  ],
 
   // A primeira da lista é a sede e é ela que o site coloca em primeiro plano.
   // A ordem aqui espelha a ordem usada no HTML — ao inverter, inverta nos dois.
@@ -51,10 +79,10 @@ window.LASSEN = {
       cidade: 'Araucária',
       estado: 'PR',
       rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR',
-      // PENDENTE: link direto do perfil público desta unidade no Google ainda
-      // não fornecido. Como esta unidade agora fica em segundo plano, o site
-      // não exibe mais botão de perfil para ela — apenas a rota.
-      google: 'https://www.google.com/maps/search/?api=1&query=Advocacia+Lassen+Rua+Avestruz+30+Capela+Velha+Arauc%C3%A1ria+PR',
+      // PENDENTE: o perfil público próprio desta unidade no Google ainda não
+      // foi fornecido. Enquanto "googlePendente" for true o site exibe apenas
+      // "Traçar rota" — nunca o perfil da sede no lugar do desta unidade.
+      google: null,
       googlePendente: true
     }
   ],
@@ -64,11 +92,41 @@ window.LASSEN = {
     instagram: 'https://www.instagram.com/advlassen/'
   },
 
-  // IDs já instalados no site. Não duplicar: antes de adicionar qualquer novo
-  // script de medição, conferir esta lista.
+  /* -----------------------------------------------------------------------
+     Mensagens iniciais do WhatsApp por página. O texto é apenas uma
+     apresentação: não pede relato do caso nem dado sensível. As mesmas
+     strings estão codificadas nos href do HTML para funcionar sem JavaScript.
+     ----------------------------------------------------------------------- */
+  mensagens: {
+    home: 'Olá! Vim pelo site da Advocacia Lassen e gostaria de organizar um primeiro contato.',
+    criminal: 'Olá! Vim pela página de Advocacia Criminal em Araucária e gostaria de organizar um primeiro contato.',
+    familia: 'Olá! Vim pela página de Família e Sucessões em Araucária e gostaria de organizar um primeiro contato.',
+    trabalhista: 'Olá! Vim pela página de Direito Trabalhista em Araucária e gostaria de organizar um primeiro contato.',
+    civel: 'Olá! Vim pela página de Direito Cível em Araucária e gostaria de organizar um primeiro contato.'
+  },
+
+  /* -----------------------------------------------------------------------
+     Medição. Uma arquitetura só, carregada apenas depois do aceite.
+
+     arquitetura: 'gtm'  → carrega somente o contêiner GTM. O GA4 deve estar
+                           configurado DENTRO do contêiner. É o modo atual.
+     arquitetura: 'ga4'  → carrega somente o gtag.js do GA4 e ignora o GTM.
+     arquitetura: null   → não carrega nenhuma medição.
+
+     Nunca as duas ao mesmo tempo: o site.js carrega exatamente uma. Qualquer
+     ferramenta com ID vazio é ignorada.
+
+     PENDÊNCIA (escritório): confirmar dentro do contêiner GTM-K7SS4RGS que
+     existe uma tag do GA4 G-S3Q6B2P3VT disparando em "Initialization — All
+     Pages". Se não existir, criar a tag (recomendado) ou trocar
+     arquitetura para 'ga4' aqui, o que passa a carregar o GA4 direto e
+     dispensa o GTM. Ver README.md.
+     ----------------------------------------------------------------------- */
   analytics: {
+    arquitetura: 'gtm',
     gtm: 'GTM-K7SS4RGS',
     ga4: 'G-S3Q6B2P3VT',
-    metaPixel: null // não instalado
+    metaPixel: null,   // não fornecido
+    googleAds: null    // não fornecido
   }
 };

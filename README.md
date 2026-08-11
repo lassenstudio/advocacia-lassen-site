@@ -1,110 +1,191 @@
-# MazyOS
+# Advocacia Lassen — site institucional
 
-> O sistema operacional do seu negócio dentro do Claude Code.
+Site público do escritório: <https://advocacialassen.com>.
 
-Você acaba de instalar o MazyOS. Em alguns minutos, sua empresa vai
-ter uma memória própria, uma identidade visual aplicada em tudo que
-o sistema gerar, e 15 skills prontas pra fazer marketing, SEO, ads
-e operação rodarem com você dirigindo.
+HTML estático, sem etapa de build. Cada página é um arquivo `.html` na raiz;
+o Vercel serve os arquivos direto e o `vercel.json` cuida das URLs limpas
+(`/advogado-criminal-araucaria`, sem `.html`) e do redirecionamento de
+`www` para o domínio principal.
 
-Bora voar.
+Publicar é `git push` na branch `main` — o Vercel faz o deploy sozinho.
 
 ---
 
-## Ligando o sistema
-
-Dois caminhos. Escolhe o que combina contigo.
-
-### Pelo Claude (mais rápido)
-
-Abre o Claude Code em qualquer pasta e cola:
+## Estrutura
 
 ```
-Clona o https://github.com/mazzeoia/MazyOS.git na pasta atual,
-entra nela e roda o /instalar.
+index.html                                    Home
+advogado-criminal-araucaria.html              Área — Criminal
+advogado-civel-araucaria.html                 Área — Cível
+advogado-familia-araucaria.html               Área — Família e Sucessões
+advogado-trabalhista-araucaria.html           Área — Trabalhista
+notas-juridicas.html                          Listagem das notas
+nota-*.html                                   Notas Jurídicas (3)
+politica-de-privacidade.html                  Política de Privacidade
+assets/config.js                              Dados oficiais (fonte única)
+assets/site.js                                Comportamento + consentimento + eventos
+assets/site.css                               Design system (faixas semânticas)
+sitemap.xml / robots.txt / vercel.json        SEO técnico e configuração de deploy
 ```
 
-Ele clona, entra na pasta nova e dispara a entrevista de setup. Você
-só responde.
+As pastas `_memoria/`, `identidade/`, `marketing/`, `saidas/`, `scripts/`,
+`templates/`, `dados/`, `.claude/` e o `CLAUDE.md` são do workspace interno
+de marketing (MazyOS) que vive na mesma pasta. Não fazem parte do site e
+estão excluídas do deploy pelo `.vercelignore`.
 
-### Pelo terminal (mais previsível)
+---
 
+## Dados oficiais ficam em um lugar só
+
+`assets/config.js` é a fonte única de telefone, WhatsApp, e-mail, horário,
+endereços das duas unidades, OAB dos advogados, mensagens de WhatsApp por
+página e IDs de medição. **Não repetir esses dados manualmente** — mudou o
+telefone, muda ali.
+
+O HTML das páginas ainda traz alguns desses valores escritos por extenso
+(links `tel:`/`wa.me`, endereços no rodapé, dados estruturados JSON-LD),
+porque o site não tem build e não dá para interpolar em tempo de
+publicação. Quando um dado oficial mudar, alterar o `config.js` **e**
+rodar a busca pelo valor antigo no repositório antes de publicar.
+
+### Mensagens de WhatsApp por página
+
+Cada página abre o WhatsApp com um texto próprio, definido em
+`LASSEN.mensagens`. O texto identifica a origem do contato e **não** pede
+que a pessoa descreva o caso — o relato acontece na conversa, não na URL.
+
+---
+
+## Consentimento e medição
+
+A regra é simples: **antes do aceite, nada de medição.**
+
+- Nenhuma tag do Google está embutida no HTML. O contêiner só é injetado
+  por `assets/site.js` depois que o visitante aceita.
+- Enquanto não há resposta ao aviso: nenhum script externo de análise,
+  nenhuma requisição de métricas, nenhum cookie de análise, nenhum evento.
+  A função `track()` é um no-op sem consentimento.
+- O Consent Mode v2 nasce com tudo negado (`consent default`) e só é
+  atualizado no aceite.
+- Ao recusar ou revogar, os cookies `_ga`, `_gid`, `_gat` e `_gcl_*` são
+  apagados — a recusa tem efeito prático, sem exigir limpeza manual do
+  navegador.
+- A preferência fica no `localStorage` (`lassen_consent`) e pode ser
+  trocada pelo link **Preferências de cookies** no rodapé de qualquer
+  página.
+
+### Uma arquitetura por vez
+
+`LASSEN.analytics.arquitetura` aceita três valores:
+
+| valor   | o que carrega                                   |
+|---------|-------------------------------------------------|
+| `'gtm'` | somente o contêiner do Google Tag Manager        |
+| `'ga4'` | somente o `gtag.js` do GA4                       |
+| `null`  | nada                                             |
+
+Hoje está em `'gtm'`. Nunca colocar os dois: a mesma visita seria contada
+duas vezes. Se o GA4 for medido pelo GTM (o caso atual), o `gtag.js`
+direto não pode existir. Ferramenta com ID vazio não carrega.
+
+### Eventos
+
+Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
+
+`whatsapp_click`, `phone_click`, `route_click`, `google_reviews_click`,
+`triage_started`, `triage_completed`, `legal_note_read`,
+`legal_note_share`, `area_page_view`, `unit_selected`.
+
+---
+
+## Regras de conteúdo
+
+Publicidade de advogado tem limite legal (Provimento CFOAB 205/2021 e
+Código de Ética). O que **não** pode voltar ao site:
+
+- Números de casos, clientes atendidos ou desempenho ("1k+ casos",
+  "500 casos", "1000 clientes").
+- Atendimento 24 horas, plantão sete dias por semana ou horário que não
+  seja o real (segunda a sexta, das 09h às 17h).
+- Curitiba como endereço físico do escritório.
+- "Advogado Sênior"; "Especialista" onde o correto é pós-graduado.
+- Estrelas, nota ou quantidade de avaliações que não venham do perfil
+  público do Google.
+- Promessa de resultado, linguagem comercial agressiva, popup de captação
+  ou recomendação para "desconfiar" de outros profissionais.
+
+Fatos que o escritório não confirmou não entram no site — nem datas,
+número de processo, órgão, providências, identidade de pessoa assistida
+ou desfecho de caso.
+
+---
+
+## Testes antes de publicar
+
+Não há framework de teste, lint ou build neste repositório: é HTML
+estático servido direto. A verificação é o script de auditoria
+`scripts/validar.mjs`, que percorre todas as páginas e falha quando
+encontra link quebrado, âncora inexistente, arquivo ausente, JSON-LD
+inválido, `title`/`description`/canonical duplicado, imagem sem `alt`,
+tag de medição embutida no HTML, página fora do sitemap ou conteúdo
+proibido pela lista acima.
+
+```bash
+node scripts/validar.mjs .
 ```
-git clone https://github.com/mazzeoia/MazyOS.git
-cd MazyOS
-code .
-```
 
-Na janela do VS Code que abrir: terminal integrado → `claude` → `/instalar`.
+Além disso, antes de cada publicação:
 
----
-
-Quando o `/instalar` terminar, renomeia a pasta `MazyOS/` pro nome do teu
-negócio (fecha o VS Code, renomeia no Explorer/Finder, abre de novo). A
-pasta não fica como "MazyOS" — ela é o teu negócio agora.
-
-O `/instalar` roda uma vez só. Te entrevista sobre o negócio, monta a
-memória e configura o sistema. Depois disso, é só usar.
+- Abrir o site com a aba **Network** e confirmar que nada de
+  `googletagmanager.com` carrega antes do aceite.
+- Aceitar, recusar e revogar pelo link do rodapé, conferindo o efeito.
+- Percorrer a página inteira só com o teclado (`Tab`), verificando o
+  skip link e o foco visível.
+- Conferir 360, 375, 390, 430, 768, 1024, 1366 e 1440 px, sem rolagem
+  horizontal e com o banner de cookies fora dos CTAs e da barra inferior.
 
 ---
 
-## O sistema
+## Pendências
 
-**Núcleo** — o jeito de operar o dia a dia
-`/abrir` carrega o contexto antes de cada sessão de trabalho · `/salvar`
-faz commit + push no GitHub · `/atualizar` varre o projeto e atualiza
-a memória · `/novo-projeto` cria pasta isolada pra cada cliente ou
-iniciativa · `/mapear-rotinas` descobre o que você repete e transforma
-em skill personalizada.
+Dependem de informação ou acesso do escritório. Enquanto não forem
+resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
-**Conteúdo e SEO** — vitrine pública da empresa
-`/carrossel` cria carrosséis 1080×1350 com identidade da marca (com ou
-sem foto IA) · `/publicar-tema` pega um tema e entrega artigo de blog +
-carrossel + 3 legendas amarradas · `/seo` roda fluxo completo de 8 passos
-(demanda, concorrência, GMB, on-page, conteúdo, ads, monitoramento, GEO)
-· `/responder-avaliacoes` escreve respostas humanas pras reviews do
-Google · `/aprovar-post` publica blog + Instagram + Facebook num comando.
-
-**Anúncios pagos** — onde o dinheiro entra
-`/anuncio-google` monta a campanha inteira em CSV pronto pra importar
-no Google Ads Editor · `/relatorio-ads` lê os exports de Google + Meta
-e devolve relatório semanal com alertas e recomendações.
-
-**Produção** — ferramentas do dia a dia
-`/analisar-dados` lê CSV/XLSX/PDF e gera resumo executivo ·
-`/email-profissional` rascunha email a partir de contexto livre.
-
----
-
-## A tese
-
-IA não é uma ferramenta que sua empresa usa. É o sistema operacional em
-que ela roda.
-
-A diferença não é velocidade. É capacidade nova — uma pessoa com IA
-constrói o que antes exigia time inteiro. Cada processo crítico que hoje
-roda em open loop (decide → executa → não mede → repete cego) vira
-closed loop dentro do MazyOS (decide → executa → captura → realimenta →
-ajusta sozinho).
-
-O sistema não substitui você. Vira parte da sua empresa.
-
----
-
-## Como o MazyOS pensa
-
-`_memoria/` é o cérebro. Tudo que importa do seu negócio mora aqui —
-quem é a empresa, como ela fala, o que tá em foco essa semana. O Claude
-lê isso antes de cada resposta. Quanto melhor a memória, melhor o sistema.
-
-`identidade/` é o rosto. Cores, fontes, logo, padrão visual. Todo
-carrossel, slide, peça que o sistema gera respeita isso.
-
-`marketing/`, `saidas/` e `scripts/` são o resultado. O sistema produz,
-versiona no GitHub, fica tudo seu.
-
----
-
-## Quando precisar
-
-[mazzeoia.com.br](https://mazzeoia.com.br)
+- **Link de avaliação direta no Google (sede).** O botão "Avaliar no
+  Google" hoje abre o perfil da unidade Costeira
+  (`maps?cid=5347423888633444923`), onde a pessoa ainda precisa clicar em
+  "Escrever uma avaliação". O link de um clique tem o formato
+  `https://search.google.com/local/writereview?placeid=<PLACE_ID>` e exige
+  o **Place ID**, que não é derivável do `cid`. Ele aparece no Perfil da
+  Empresa no Google, em "Peça avaliações" → copiar link.
+- **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
+  oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
+  perfil da sede não pode ser usado como se fosse o da Capela Velha.
+- **Confirmar a arquitetura de medição dentro do GTM.** É preciso abrir o
+  contêiner `GTM-K7SS4RGS` e verificar se a tag do GA4 `G-S3Q6B2P3VT`
+  dispara ali. Se disparar, `arquitetura: 'gtm'` está correto. Se o GA4
+  não estiver configurado no contêiner, trocar para `'ga4'` — nunca
+  manter os dois.
+  No teste local com consentimento concedido o contêiner carregou e
+  executou (`gtm.load`), mas nenhum cookie `_ga` foi gravado e nenhuma
+  requisição de GA4 apareceu. Isso é compatível com duas hipóteses: o
+  contêiner não tem tag de GA4, ou os gatilhos não valem em `localhost`.
+  Só a conferência dentro do painel do GTM resolve — e, se o GA4 não
+  estiver mesmo no contêiner, o site hoje aceita consentimento e não mede
+  nada.
+- **IDs de medição ficam visíveis no `config.js`.** Sem etapa de build não
+  existe variável de ambiente no navegador. IDs de GTM/GA4 são públicos
+  por natureza e não são segredo; qualquer credencial de verdade (chave de
+  API, token) **não** pode ser colocada aqui.
+- **Formulário de leads removido.** A versão anterior enviava dados para
+  `https://lassen-os.vercel.app/api/leads/public`. A triagem atual roda só
+  no navegador e não envia nada. Confirmar que essa mudança é definitiva
+  antes de descontinuar o endpoint do outro lado.
+- **Search Console.** Depois de publicar, reenviar o `sitemap.xml` e
+  conferir a cobertura.
+- **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
+  com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
+  elemento da capa; depende de gerar os arquivos.
+- **`www` → domínio principal.** O redirecionamento 301 está no
+  `vercel.json`, mas só funciona se o subdomínio `www.advocacialassen.com`
+  estiver apontado para o projeto no painel do Vercel. Conferir lá.

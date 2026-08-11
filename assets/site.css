@@ -44,11 +44,12 @@
   --accent-strong: var(--gold-light);
   --accent-dim:    var(--gold-dim);
   --accent-wash:   rgba(205, 168, 81, .08);
-  /* Traço do texto vazado. Não é enfeite: a terceira linha do <h1> usa este
-     token, então precisa passar em AA. Com .30 o contorno ficava em 2,4:1
-     sobre o preto e reprovava até no limite de texto grande (3:1); .45 sobe
-     para cerca de 4:1 e mantém o aspecto de contorno fino. */
-  --stroke-ghost:  rgba(240, 238, 232, .45);
+  /* Preenchimento e traço da terceira linha do <h1>. Não é enfeite: os dois
+     tokens formam texto e precisam passar em AA. O preenchimento de .58 rende
+     6.0:1 sobre a tinta e o traço de .78 rende 11.6:1 — a linha fica legível
+     em brilho baixo sem passar à frente das duas primeiras. */
+  --ghost-fill:    rgba(240, 238, 232, .58);
+  --stroke-ghost:  rgba(240, 238, 232, .78);
 
   --serif: Georgia, "Times New Roman", Times, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
@@ -163,7 +164,8 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   --accent-strong: var(--gold-deeper);
   --accent-dim:    rgba(125, 97, 25, .38);
   --accent-wash:   rgba(125, 97, 25, .07);
-  --stroke-ghost:  rgba(11, 11, 11, .50);
+  --ghost-fill:    rgba(11, 11, 11, .62);
+  --stroke-ghost:  rgba(11, 11, 11, .80);
   background: var(--bg); color: var(--fg);
 }
 
@@ -192,7 +194,8 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   --accent-strong: var(--ink);
   --accent-dim:    rgba(11, 11, 11, .38);
   --accent-wash:   rgba(11, 11, 11, .07);
-  --stroke-ghost:  rgba(11, 11, 11, .55);
+  --ghost-fill:    rgba(11, 11, 11, .62);
+  --stroke-ghost:  rgba(11, 11, 11, .80);
   background: var(--bg); color: var(--fg);
 }
 
@@ -480,19 +483,36 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   font-size: inherit; line-height: inherit;
   color: var(--gold-light);
 }
-/* Terceira linha em contorno: preenchimento transparente e traço fino. Onde
-   -webkit-text-stroke não existe, o @supports devolve um texto sólido esmaecido
-   para que a frase continue legível. */
+/* Terceira linha: preenchimento marfim discreto com o contorno por cima, como
+   uma letra gravada. O vazado puro que havia antes rendia só o traço e ficava
+   parcialmente ilegível em monitor de brilho baixo e no celular.
+
+   Contraste sobre a tinta #0b0b0b: o preenchimento de .58 rende 6.0:1 e o
+   traço de .78 rende 11.6:1 — passam em AA com folga, e ainda assim a linha
+   fica abaixo de "Advocacia em" (17.0:1) e de "Araucária." (12.3:1), que
+   continuam sendo o que se lê primeiro. Onde -webkit-text-stroke não existir,
+   sobra o preenchimento sozinho, que já é legível. */
 .hero .hero-ghost {
   display: block; font-family: var(--serif); font-style: italic;
   font-size: inherit; line-height: inherit;
-  color: var(--muted-2); margin-bottom: 1.5rem;
+  color: var(--ghost-fill); margin-bottom: 1.5rem;
 }
 @supports ((-webkit-text-stroke: 1px currentColor) or (text-stroke: 1px currentColor)) {
   .hero .hero-ghost {
-    color: transparent;
     -webkit-text-stroke: 1px var(--stroke-ghost);
     text-stroke: 1px var(--stroke-ghost);
+  }
+}
+/* No celular o corpo do título cai para perto de 2.5rem e o traço de 1px passa
+   a pesar demais sobre a letra. Aqui o preenchimento sobe (8.9:1) e o contorno
+   afina, porque nessa largura o que importa é ler, não o efeito. */
+@media (max-width: 700px) {
+  .hero .hero-ghost { color: rgba(240, 238, 232, .72); }
+  @supports ((-webkit-text-stroke: 1px currentColor) or (text-stroke: 1px currentColor)) {
+    .hero .hero-ghost {
+      -webkit-text-stroke-width: .6px;
+      text-stroke-width: .6px;
+    }
   }
 }
 /* Entrelinha medida na referência: 24,5px para um corpo de 16,5px. A daqui
@@ -621,7 +641,12 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   font-size: .5rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
   opacity: .78;
 }
-.years-badge .yb-num { font-family: var(--serif); font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+/* Quatro dígitos, não dois: a escala fica um pouco abaixo da do número de
+   anos que ficava aqui antes, para "2014" não encostar na borda do círculo. */
+.years-badge .yb-num {
+  font-family: var(--serif); font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  letter-spacing: .01em;
+}
 .years-badge .yb-unit {
   font-size: .52rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
   opacity: .78;
@@ -927,21 +952,31 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 /* --- Avaliações no Google ------------------------------------------------ */
 
-.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.25rem; margin-top: 1.75rem; }
-.review-card {
-  border: 1px solid var(--hairline-soft); background: var(--surface);
-  padding: clamp(1.4rem, 2.4vw, 2rem); display: flex; flex-direction: column; gap: .8rem;
-}
-.review-card h3 { font-size: 1.16rem; }
-.review-card p { color: var(--fg-muted); font-size: .9rem; margin: 0; }
-.review-card .btn-row { margin-top: auto; padding-top: .5rem; }
-/* Cartão do perfil público, em contraste com os dois cartões claros ao lado. */
-.review-card--invert {
-  background: var(--ink); border-color: var(--ink);
+/* Âncora só de compatibilidade: #avaliacoes era uma seção própria e pode
+   existir em links antigos. Não ocupa espaço nem entra na leitura. */
+.anchor-alias { display: block; height: 0; overflow: hidden; }
+
+/* Faixa única embaixo das duas unidades, em contraste com os cartões claros.
+   Deitada no desktop (texto à esquerda, botão à direita) e empilhada no
+   celular, onde o botão passa a ocupar a largura toda. */
+.review-cta {
+  margin-top: 1.25rem; padding: clamp(1.4rem, 2.6vw, 2rem);
+  background: var(--ink); border: 1px solid var(--ink);
   --fg: var(--ivory); --fg-muted: rgba(240, 238, 232, .70);
   --accent: var(--gold); --accent-strong: var(--gold-light);
   --accent-dim: var(--gold-dim); --hairline: rgba(255, 255, 255, .14);
   color: var(--fg);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1rem 1.75rem;
+}
+.review-cta .rc-texto { flex: 1 1 22rem; }
+.review-cta h3 { font-size: 1.16rem; margin-bottom: .35rem; }
+.review-cta p { color: var(--fg-muted); font-size: .9rem; margin: 0; max-width: 48ch; }
+.review-cta .btn-row { margin: 0; }
+
+@media (max-width: 560px) {
+  .review-cta .btn-row { width: 100%; }
+  .review-cta .btn-row .btn { width: 100%; justify-content: center; }
 }
 
 /* --- Unidades ------------------------------------------------------------ */
@@ -1224,9 +1259,20 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: center;
 }
 .footer-bottom p { margin: 0; font-size: .8rem; color: var(--muted-2); }
-.footer-legal { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
-.footer-legal a { color: var(--muted-2); font-size: .8rem; text-decoration: none; }
-.footer-legal a:hover { color: var(--gold-light); }
+.footer-legal { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; }
+.footer-legal a,
+.footer-legal .link-btn { color: var(--muted-2); font-size: .8rem; text-decoration: none; }
+.footer-legal a:hover,
+.footer-legal .link-btn:hover { color: var(--gold-light); }
+
+/* Botão com aparência de link: o controle de preferências de cookies precisa
+   ser botão de verdade (ele não navega), mas pertence visualmente à linha de
+   links legais do rodapé. */
+.link-btn {
+  appearance: none; -webkit-appearance: none;
+  background: none; border: 0; padding: 0; margin: 0;
+  font-family: inherit; line-height: inherit; cursor: pointer;
+}
 
 /* --- Barra de ação mobile + botão flutuante ------------------------------ */
 
@@ -1269,19 +1315,54 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   .site-footer { padding-bottom: 1.5rem; }
 }
 
-/* --- Cookies -------------------------------------------------------------- */
+/* --- Cookies --------------------------------------------------------------
+   Faixa discreta, não modal: não escurece a página, não prende o foco e não
+   impede a leitura. No desktop fica encostada à direita, porque o conteúdo da
+   capa (título, texto e botões) é alinhado à esquerda — ali o aviso não cobre
+   nenhuma chamada. No mobile ocupa a largura útil e sobe acima da barra de
+   ação. Aceitar e recusar usam a mesma classe de botão: nenhum dos dois recebe
+   destaque maior que o outro.
+   -------------------------------------------------------------------------- */
 
 .cookie-banner {
-  position: fixed; left: clamp(1rem, 3vw, 2rem); right: clamp(1rem, 3vw, 2rem);
-  bottom: clamp(1rem, 3vw, 2rem); z-index: 95;
-  max-width: 620px; background: var(--ink-3); border: 1px solid var(--line);
-  padding: 1.4rem 1.6rem; display: none;
+  position: fixed; z-index: 95;
+  left: clamp(.75rem, 3vw, 2rem); right: clamp(.75rem, 3vw, 2rem);
+  bottom: calc(clamp(.75rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px));
+  max-width: 560px;
+  margin-left: auto;
+  display: none; flex-wrap: wrap; align-items: center; gap: .75rem 1.1rem;
+  background: rgba(15, 15, 15, .97); border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .85rem 1rem;
   color: var(--ivory);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
-.cookie-banner.is-open { display: block; }
-.cookie-banner p { color: var(--muted); font-size: .86rem; }
-.cookie-banner a { color: var(--gold); }
-@media (max-width: 1199px) { .cookie-banner { bottom: calc(var(--bar-h) + 1rem); } }
+.cookie-banner.is-open { display: flex; }
+
+/* Enquanto o aviso está aberto, a pílula do WhatsApp sai de cena: as duas
+   coisas ocupam o mesmo canto e o aviso é passageiro. Assim que a escolha é
+   feita, a pílula volta. */
+body.consent-aberto .wa-float { display: none; }
+.cookie-banner p {
+  flex: 1 1 15rem; margin: 0;
+  color: var(--muted); font-size: .8rem; line-height: 1.5;
+}
+.cookie-banner strong { color: var(--ivory); font-weight: 600; }
+.cookie-banner a { color: var(--gold-light); }
+.cookie-acoes { display: flex; flex: 0 0 auto; gap: .5rem; }
+
+/* Acima da barra de ação mobile, com a margem de segurança do aparelho. */
+@media (max-width: 1199px) {
+  .cookie-banner {
+    bottom: calc(var(--bar-h) + .75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 560px) {
+  .cookie-banner { left: .5rem; right: .5rem; padding: .8rem .9rem; }
+  .cookie-acoes { width: 100%; }
+  .cookie-acoes .btn { flex: 1 1 0; justify-content: center; }
+}
 
 /* --- Revelação suave ------------------------------------------------------ */
 
@@ -1328,6 +1409,19 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   .aside-box a,
   .footer-list a,
   .footer-legal a { display: inline-block; padding-block: .7rem; }
+
+  /* Alvos escritos no meio de uma frase — o telefone dentro do texto e o
+     botão de preferências do rodapé. Aqui o preenchimento vertical afastaria
+     as linhas do parágrafo, então a área de toque cresce por uma camada
+     invisível, sem mexer no texto. */
+  p a[href^="tel:"],
+  .panel a[href^="tel:"],
+  .footer-legal .link-btn { position: relative; }
+  p a[href^="tel:"]::after,
+  .panel a[href^="tel:"]::after,
+  .footer-legal .link-btn::after {
+    content: ""; position: absolute; inset: -13px 0;
+  }
 }
 
 @media (max-width: 430px) {
