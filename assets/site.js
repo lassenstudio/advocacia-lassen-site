@@ -210,4 +210,11 @@
   /* --- Ano corrente no rodapé -------------------------------------------- */
   var ano = document.getElementById('ano-corrente');
   if (ano) ano.textContent = String(new Date().getFullYear());
+
+  /* --- Selo de tempo de atuação -------------------------------------------
+     Derivado de "atuação desde 2014", que é informação já publicada. Fica no
+     JavaScript para não envelhecer no HTML na virada de cada ano.
+     ---------------------------------------------------------------------- */
+  var anos = document.getElementById('anos-atuacao');
+  if (anos) anos.textContent = String(new Date().getFullYear() - 2014);
 })();

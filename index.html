@@ -43,6 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:image" content="https://advocacialassen.com/assets/og-advocacia-lassen.jpg">
 
 <meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -212,7 +213,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Advocacia Lassen — página inicial">
-      <img src="assets/favicon-192.png" width="40" height="40" alt="" aria-hidden="true">
+      <img src="assets/marca-al-192.png" width="40" height="40" alt="" aria-hidden="true">
       <span>
         <span class="brand-name">Advocacia Lassen</span>
         <span class="brand-sub">Escritório e Assessoria Jurídica</span>
@@ -242,12 +243,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-titulo">
+    <span class="hero-decor" aria-hidden="true"></span>
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Araucária · Paraná · Brasil</p>
         <h1 id="hero-titulo">
-          Advocacia em Araucária.
-          <span class="hero-complement">Estratégia com presença.</span>
+          Advocacia em
+          <span class="hero-complement">Araucária.</span>
+          <span class="hero-ghost">Estratégia com presença.</span>
         </h1>
         <p class="lead">
           Escritório de advocacia em Araucária, com atuação nas áreas Criminal, Cível, Família,
@@ -263,7 +266,8 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p class="hero-since">Atuação desde 2014 · Duas unidades em Araucária · Atendimento digital em todo o Brasil</p>
       </div>
 
-      <div class="portraits">
+      <div class="portraits-wrap">
+        <div class="portraits">
         <article class="portrait">
           <figure>
             <img src="assets/retrato-vitor-lassen-640.jpg"
@@ -290,6 +294,13 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
             </figcaption>
           </figure>
         </article>
+        </div>
+
+        <p class="years-badge">
+          <span class="yb-label">Atuação jurídica</span>
+          <span class="yb-num" id="anos-atuacao">12</span>
+          <span class="yb-unit">anos</span>
+        </p>
       </div>
     </div>
   </section>
@@ -308,14 +319,15 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </div>
 
   <!-- ================= ÁREAS ================= -->
-  <section id="areas" aria-labelledby="areas-titulo">
+  <section id="areas" class="band-light" aria-labelledby="areas-titulo">
     <div class="wrap">
-      <div class="head-split reveal">
-        <div class="section-head">
-          <p class="eyebrow">Áreas de atuação</p>
-          <h2 id="areas-titulo">Quatro frentes principais e um escritório full-service ao redor delas.</h2>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">01</span>
+          <p class="sec-label">Áreas de atuação</p>
         </div>
-        <p class="aside">Cada frente principal tem uma página própria, com as situações atendidas,
+        <h2 id="areas-titulo" class="sec-title">Quatro frentes principais e um escritório full-service ao redor delas.</h2>
+        <p class="sec-aside">Cada frente principal tem uma página própria, com as situações atendidas,
           os documentos que costumam importar e as dúvidas mais frequentes.</p>
       </div>
 
@@ -349,16 +361,16 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= EXPLORADOR DAS DEMAIS ÁREAS ================= -->
-  <section class="band-2 tight" aria-labelledby="explorador-titulo">
-    <div class="wrap">
+  <section class="band-light tight" aria-labelledby="explorador-titulo">
+    <div class="wrap explorer-split">
       <div class="section-head reveal">
-        <p class="eyebrow">Demais áreas</p>
-        <h2 id="explorador-titulo">O escritório também atua nestas frentes.</h2>
+        <p class="eyebrow">Mapa de atuação</p>
+        <h2 id="explorador-titulo">Explore as demais frentes jurídicas e os serviços relacionados.</h2>
       </div>
 
       <div class="explorer reveal">
         <details>
-          <summary>Direito Médico e da Saúde</summary>
+          <summary data-num="01">Direito Médico e da Saúde</summary>
           <div class="panel">
             <p>Atuação em demandas envolvendo profissionais e instituições de saúde, tanto na defesa quanto na representação de pacientes.</p>
             <ul>
@@ -370,7 +382,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Direito Empresarial</summary>
+          <summary data-num="02">Direito Empresarial</summary>
           <div class="panel">
             <p>Assessoria jurídica para empresas de diferentes portes, do início da atividade à solução de conflitos societários.</p>
             <ul>
@@ -382,7 +394,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Direito Tributário</summary>
+          <summary data-num="03">Direito Tributário</summary>
           <div class="panel">
             <p>Análise da carga tributária, defesa em cobranças e discussão administrativa e judicial de tributos.</p>
             <ul>
@@ -394,7 +406,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Direito Previdenciário</summary>
+          <summary data-num="04">Direito Previdenciário</summary>
           <div class="panel">
             <p>Orientação e atuação em pedidos, revisões e recursos de benefícios junto ao INSS e na Justiça Federal.</p>
             <ul>
@@ -406,7 +418,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Sucessões e Inventários</summary>
+          <summary data-num="05">Sucessões e Inventários</summary>
           <div class="panel">
             <p>Condução de inventários judiciais e extrajudiciais, partilha de bens e regularização de heranças.</p>
             <ul>
@@ -418,7 +430,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Usucapião e questões de imóveis</summary>
+          <summary data-num="06">Usucapião e questões de imóveis</summary>
           <div class="panel">
             <p>Regularização da propriedade e defesa da posse, na via judicial ou extrajudicial.</p>
             <ul>
@@ -430,7 +442,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Contratos</summary>
+          <summary data-num="07">Contratos</summary>
           <div class="panel">
             <p>Elaboração, revisão e discussão de contratos entre pessoas e entre empresas, com foco em reduzir risco antes do conflito.</p>
             <ul>
@@ -442,7 +454,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
           </div>
         </details>
         <details>
-          <summary>Planejamento sucessório</summary>
+          <summary data-num="08">Planejamento sucessório</summary>
           <div class="panel">
             <p>Organização patrimonial em vida, para reduzir conflito familiar e custo no futuro inventário.</p>
             <ul>
@@ -458,11 +470,17 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= MÉTODO ================= -->
-  <section id="metodo" aria-labelledby="metodo-titulo">
+  <section id="metodo" class="band-dark has-watermark" aria-labelledby="metodo-titulo">
+    <span class="watermark" aria-hidden="true">Método</span>
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Método de atuação</p>
-        <h2 id="metodo-titulo">Uma boa estratégia começa com a <em>pergunta certa</em>.</h2>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">02</span>
+          <p class="sec-label">Método de atuação</p>
+        </div>
+        <h2 id="metodo-titulo" class="sec-title">Uma boa estratégia começa com a <em>pergunta certa</em>.</h2>
+        <p class="sec-aside">Jurídico é sobre lei. Mas também é sobre gente, tempo e escolha —
+          e é assim que cada caso é conduzido aqui.</p>
       </div>
       <div class="steps reveal">
         <article class="step">
@@ -484,14 +502,34 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
     </div>
   </section>
 
+  <!-- ================= MARQUISE DE ÁREAS ================= -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        <span>Criminal</span><i>✦</i><span>Família e Sucessões</span><i>✦</i><span>Trabalhista</span><i>✦</i>
+        <span>Cível</span><i>✦</i><span>Empresarial</span><i>✦</i><span>Tributário</span><i>✦</i>
+        <span>Previdenciário</span><i>✦</i><span>Médico e da Saúde</span><i>✦</i><span>Contratos</span><i>✦</i>
+      </div>
+      <div class="marquee__group">
+        <span>Criminal</span><i>✦</i><span>Família e Sucessões</span><i>✦</i><span>Trabalhista</span><i>✦</i>
+        <span>Cível</span><i>✦</i><span>Empresarial</span><i>✦</i><span>Tributário</span><i>✦</i>
+        <span>Previdenciário</span><i>✦</i><span>Médico e da Saúde</span><i>✦</i><span>Contratos</span><i>✦</i>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= ESCRITÓRIO E ADVOGADOS ================= -->
-  <section id="escritorio" class="band-2" aria-labelledby="escritorio-titulo">
+  <section id="escritorio" class="band-paper" aria-labelledby="escritorio-titulo">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">O escritório</p>
-        <h2 id="escritorio-titulo">Dois advogados, uma leitura integrada do caso.</h2>
-        <p>A Advocacia Lassen atua desde 2014 em Araucária. O contato é direto com quem conduz o
-          trabalho, e cada caso é lido considerando as áreas do Direito que efetivamente o alcançam.</p>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">03</span>
+          <p class="sec-label">O escritório</p>
+        </div>
+        <h2 id="escritorio-titulo" class="sec-title">Experiência que escuta. <em>Técnica que se posiciona.</em></h2>
+        <p class="sec-aside">A Advocacia Lassen atua desde 2014 em Araucária. O contato é direto com
+          quem conduz o trabalho, e cada caso é lido considerando as áreas do Direito que
+          efetivamente o alcançam.</p>
       </div>
 
       <div class="lawyers reveal">
@@ -543,11 +581,16 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= HISTÓRIA ================= -->
-  <section id="historia" aria-labelledby="historia-titulo">
+  <section id="historia" class="band-dark" aria-labelledby="historia-titulo">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Trajetória</p>
-        <h2 id="historia-titulo">De duas áreas a uma advocacia full-service.</h2>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">04</span>
+          <p class="sec-label">Trajetória</p>
+        </div>
+        <h2 id="historia-titulo" class="sec-title">De duas áreas a uma advocacia <em>full-service</em>.</h2>
+        <p class="sec-aside">Uma década de atuação contínua em Araucária, contada pelos momentos que
+          mudaram a forma de conduzir os casos.</p>
       </div>
 
       <div class="timeline reveal">
@@ -596,42 +639,52 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= NOTAS JURÍDICAS ================= -->
-  <section id="notas" class="band-2" aria-labelledby="notas-titulo">
+  <section id="notas" class="band-light" aria-labelledby="notas-titulo">
     <div class="wrap">
-      <div class="head-split reveal">
-        <div class="section-head">
-          <p class="eyebrow">Notas Jurídicas</p>
-          <h2 id="notas-titulo">Quando o caso ultrapassa os autos, o silêncio também comunica.</h2>
-          <p>Posicionamentos sobre casos sensíveis e temas de repercussão em que o escritório atua ou
-            se manifesta, sempre dentro dos limites do sigilo profissional.</p>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">05</span>
+          <p class="sec-label">Notas Jurídicas</p>
         </div>
-        <p class="aside"><a class="link-arrow" href="/notas-juridicas">Ver todas as notas</a></p>
+        <h2 id="notas-titulo" class="sec-title">Quando o caso ultrapassa os autos, o silêncio também comunica.</h2>
+        <p class="sec-aside">Posicionamentos sobre casos sensíveis e temas de repercussão em que o
+          escritório atua ou se manifesta, sempre dentro dos limites do sigilo profissional.<br><br>
+          <a class="link-arrow" href="/notas-juridicas">Ver todas as notas</a></p>
       </div>
 
       <div class="notes reveal">
         <a class="note-card" href="/nota-alegacoes-abuso-de-autoridade-araucaria">
-          <span class="note-cat">Caso de repercussão</span>
-          <h3>Alegações de agressão, tortura e abuso de autoridade em Araucária</h3>
-          <p>O escritório acompanha a apuração de fatos ocorridos em Araucária e explica quais
-            caminhos jurídicos existem quando se alega violência praticada por agente público.</p>
-          <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>5 min de leitura</span></span>
-          <span class="a-go">Ler a nota →</span>
+          <div class="note-cover" aria-hidden="true">01</div>
+          <div class="note-body">
+            <span class="note-cat">Caso de repercussão</span>
+            <h3>Alegações de agressão, tortura e abuso de autoridade em Araucária</h3>
+            <p>O escritório acompanha a apuração de fatos ocorridos em Araucária e explica quais
+              caminhos jurídicos existem quando se alega violência praticada por agente público.</p>
+            <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>5 min de leitura</span></span>
+            <span class="a-go">Ler a nota →</span>
+          </span>
         </a>
         <a class="note-card" href="/nota-julgamento-publico-antes-do-processo">
-          <span class="note-cat">Garantias fundamentais</span>
-          <h3>Quando o julgamento público começa antes do processo</h3>
-          <p>Repercussão, redes sociais e presunção de inocência: o que muda para quem é exposto
-            antes de qualquer decisão judicial.</p>
-          <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>4 min de leitura</span></span>
-          <span class="a-go">Ler a nota →</span>
+          <div class="note-cover note-cover--gold" aria-hidden="true">02</div>
+          <div class="note-body">
+            <span class="note-cat">Garantias fundamentais</span>
+            <h3>Quando o julgamento público começa antes do processo</h3>
+            <p>Repercussão, redes sociais e presunção de inocência: o que muda para quem é exposto
+              antes de qualquer decisão judicial.</p>
+            <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>4 min de leitura</span></span>
+            <span class="a-go">Ler a nota →</span>
+          </span>
         </a>
         <a class="note-card" href="/nota-limites-do-poder-publico">
-          <span class="note-cat">Responsabilidade estatal</span>
-          <h3>O poder público também encontra limites na lei</h3>
-          <p>Competência, proporcionalidade e responsabilidade: o que o ordenamento estabelece sobre a
-            atuação de agentes do Estado.</p>
-          <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>4 min de leitura</span></span>
-          <span class="a-go">Ler a nota →</span>
+          <div class="note-cover note-cover--stone" aria-hidden="true">03</div>
+          <div class="note-body">
+            <span class="note-cat">Responsabilidade estatal</span>
+            <h3>O poder público também encontra limites na lei</h3>
+            <p>Competência, proporcionalidade e responsabilidade: o que o ordenamento estabelece sobre a
+              atuação de agentes do Estado.</p>
+            <span class="note-meta"><span>Atualizada em 10/08/2026</span><span>4 min de leitura</span></span>
+            <span class="a-go">Ler a nota →</span>
+          </span>
         </a>
       </div>
     </div>
@@ -640,7 +693,10 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   <!-- ================= PRAZO E PRESERVAÇÃO DE PROVAS ================= -->
   <section class="highlight" aria-labelledby="prazo-titulo">
     <div class="wrap">
-      <p class="eyebrow">Prazo e preservação de provas</p>
+      <div class="alert-head">
+        <span class="badge-alert" aria-hidden="true">!</span>
+        <p class="eyebrow no-dash">Prazo e preservação de provas</p>
+      </div>
       <h2 id="prazo-titulo">Alguns direitos têm prazo. Algumas provas não esperam.</h2>
       <p>Mensagens podem ser apagadas, imagens podem deixar de existir e prazos podem encerrar
         possibilidades. Organizar documentos e compreender o cenário com antecedência ajuda a
@@ -653,17 +709,16 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= AVALIAÇÕES NO GOOGLE ================= -->
-  <section id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+  <section id="avaliacoes" class="band-paper" aria-labelledby="avaliacoes-titulo">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Reputação</p>
-        <h2 id="avaliacoes-titulo">Avaliações no Google.</h2>
-        <p>Consulte a nota, os comentários e as informações atualizadas diretamente no perfil público.</p>
-      </div>
-
-      <div class="btn-row reveal">
-        <a class="btn btn--gold" href="https://www.google.com/maps?cid=5347423888633444923" target="_blank" rel="noopener"
-           data-ev="google_reviews_click" data-ev-local="geral">Consultar avaliações no Google</a>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">06</span>
+          <p class="sec-label">Presença local</p>
+        </div>
+        <h2 id="avaliacoes-titulo" class="sec-title">Endereço, rotas e avaliações consultados diretamente no Google.</h2>
+        <p class="sec-aside">Nada é reproduzido aqui: a nota, os comentários e as informações
+          atualizadas ficam no perfil público, que você abre em um clique.</p>
       </div>
 
       <div class="reviews-grid reveal">
@@ -689,15 +744,24 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
                target="_blank" rel="noopener" data-ev="route_click" data-ev-local="costeira">Traçar rota</a>
           </div>
         </article>
+
+        <article class="review-card review-card--invert">
+          <h3>Perfil no Google</h3>
+          <p>Avaliações refletem experiências individuais e não representam promessa de resultado.</p>
+          <div class="btn-row">
+            <a class="btn btn--gold btn--sm" href="https://www.google.com/maps?cid=5347423888633444923" target="_blank" rel="noopener"
+               data-ev="google_reviews_click" data-ev-local="geral">Consultar avaliações</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ================= UNIDADES ================= -->
-  <section id="unidades" class="band-2" aria-labelledby="unidades-titulo">
+  <section id="unidades" class="band-paper tight" aria-labelledby="unidades-titulo">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Presença local</p>
+        <p class="eyebrow">Onde estamos</p>
         <h2 id="unidades-titulo">Duas unidades em Araucária.</h2>
         <p>O atendimento é o mesmo nas duas unidades. Escolha a mais próxima de você — ou opte pelo
           atendimento digital, disponível para todo o Brasil.</p>
@@ -705,6 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 
       <div class="units reveal">
         <article class="unit">
+          <p class="u-index"><span>Unidade</span><em>01</em></p>
           <h3>Unidade Capela Velha</h3>
           <address>
             Rua Avestruz, 30, Piso Superior<br>
@@ -720,6 +785,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         </article>
 
         <article class="unit">
+          <p class="u-index"><span>Unidade</span><em>02</em></p>
           <h3>Unidade Costeira</h3>
           <address>
             Rua Manoel Ribas, 3416<br>
@@ -738,11 +804,16 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= FAQ ================= -->
-  <section id="faq" aria-labelledby="faq-titulo">
+  <section id="faq" class="band-light" aria-labelledby="faq-titulo">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Perguntas frequentes</p>
-        <h2 id="faq-titulo">Dúvidas que aparecem antes do primeiro contato.</h2>
+      <div class="sec-head reveal">
+        <div class="sec-index">
+          <span class="sec-num">07</span>
+          <p class="sec-label">Perguntas frequentes</p>
+        </div>
+        <h2 id="faq-titulo" class="sec-title">Antes da <em>primeira conversa</em>.</h2>
+        <p class="sec-aside">Dúvidas que aparecem antes do primeiro contato, respondidas sem
+          promessa de resultado.</p>
       </div>
 
       <div class="faq reveal">
@@ -809,13 +880,14 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
   </section>
 
   <!-- ================= CONTATO E TRIAGEM ================= -->
-  <section id="contato" class="band-2" aria-labelledby="contato-titulo">
+  <section id="contato" class="band-dark has-watermark" aria-labelledby="contato-titulo">
+    <span class="watermark" aria-hidden="true">Contato</span>
     <div class="wrap">
       <div class="triage-grid">
         <div class="reveal">
           <p class="eyebrow">Contato</p>
-          <h2 id="contato-titulo">Todo caso começa com uma conversa.</h2>
-          <p style="color:var(--muted);margin-top:1.1rem">Conte brevemente o que está acontecendo. O
+          <h2 id="contato-titulo" class="sec-title">Todo caso começa com uma conversa.</h2>
+          <p style="color:var(--fg-muted);margin-top:1.1rem">Conte brevemente o que está acontecendo. O
             atendimento é pessoal, responsável e confidencial.</p>
 
           <ul class="contact-list">
@@ -858,12 +930,15 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
             </li>
           </ul>
 
-          <p style="color:var(--muted-2);font-size:.88rem;margin-top:1.5rem">Em caso de urgência,
-            ligue para <a href="tel:+5541995826841" style="color:var(--gold)" data-ev="phone_click" data-ev-local="contato">(41) 99582-6841</a>.</p>
+          <p style="color:var(--fg-dim);font-size:.88rem;margin-top:1.5rem">Em caso de urgência,
+            ligue para <a href="tel:+5541995826841" style="color:var(--accent)" data-ev="phone_click" data-ev-local="contato">(41) 99582-6841</a>.</p>
         </div>
 
         <div class="triage reveal" id="triagem">
-          <p class="eyebrow no-dash">Triagem inicial</p>
+          <div class="triage-head">
+            <p class="eyebrow no-dash">Triagem inicial</p>
+            <p>Quatro perguntas rápidas para organizar o primeiro contato.</p>
+          </div>
 
           <fieldset>
             <legend>1. Qual é a área?</legend>
@@ -904,13 +979,15 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
             </div>
           </fieldset>
 
-          <p class="triage-note">Nenhuma informação é armazenada aqui. Suas escolhas apenas preparam
-            uma mensagem inicial para o WhatsApp.</p>
+          <div class="triage-foot">
+            <p class="triage-note">Nenhuma informação é armazenada aqui. Suas escolhas apenas preparam
+              uma mensagem inicial para o WhatsApp.</p>
 
-          <p class="cl-label" style="margin-bottom:.5rem">Mensagem que será aberta</p>
-          <p class="triage-preview" id="triagem-previa"></p>
+            <p class="cl-label">Mensagem que será aberta</p>
+            <p class="triage-preview" id="triagem-previa"></p>
 
-          <button class="btn btn--gold btn--block" type="button" id="triagem-enviar">Abrir conversa no WhatsApp</button>
+            <button class="btn btn--gold btn--block" type="button" id="triagem-enviar">Conversar no WhatsApp</button>
+          </div>
         </div>
       </div>
     </div>
@@ -939,6 +1016,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
       <div>
         <img class="footer-logo" src="logo_lassen_footer.png" width="132" height="132" loading="lazy"
              alt="Advocacia Lassen — Escritório e Assessoria Jurídica">
+        <p class="footer-tagline">Direito com estratégia.<br>Relações com presença.</p>
         <p>Advocacia Lassen — Escritório e Assessoria Jurídica.<br>Atuação desde 2014, em Araucária/PR.</p>
         <div class="footer-socials">
           <a href="https://www.facebook.com/advocacialassen" target="_blank" rel="noopener" aria-label="Facebook da Advocacia Lassen">
@@ -969,11 +1047,11 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <p class="footer-title">Unidades</p>
         <ul class="footer-list">
           <li>
-            <address><strong style="color:var(--ivory)">Unidade Capela Velha</strong><br>
+            <address><strong style="color:var(--fg)">Unidade Capela Velha</strong><br>
               Rua Avestruz, 30, Piso Superior — Araucária/PR</address>
           </li>
           <li>
-            <address><strong style="color:var(--ivory)">Unidade Costeira</strong><br>
+            <address><strong style="color:var(--fg)">Unidade Costeira</strong><br>
               Rua Manoel Ribas, 3416 — Araucária/PR</address>
           </li>
         </ul>
@@ -1011,6 +1089,7 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
 <a class="wa-float" href="https://wa.me/5541995826841" target="_blank" rel="noopener"
    aria-label="Conversar pelo WhatsApp" data-ev="whatsapp_click" data-ev-local="flutuante">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.38-.27.29-1.04 1.01-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.8 11.8 0 0 0-3.48-8.42"/></svg>
+<span>WhatsApp</span>
 </a>
 
 <!-- Barra de ação (mobile) -->
