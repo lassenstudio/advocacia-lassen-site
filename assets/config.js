@@ -27,23 +27,13 @@ window.LASSEN = {
     urgencia: 'Em caso de urgência, ligue para (41) 99582-6841.'
   },
 
+  // A primeira da lista é a sede e é ela que o site coloca em primeiro plano.
+  // A ordem aqui espelha a ordem usada no HTML — ao inverter, inverta nos dois.
   unidades: [
-    {
-      id: 'capela-velha',
-      nome: 'Unidade Capela Velha',
-      endereco: 'Rua Avestruz, 30, Piso Superior',
-      bairro: 'Capela Velha',
-      cidade: 'Araucária',
-      estado: 'PR',
-      rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR',
-      // PENDENTE: link direto do perfil público desta unidade no Google ainda
-      // não fornecido. Enquanto isso, o botão abre uma busca pelo endereço.
-      google: 'https://www.google.com/maps/search/?api=1&query=Advocacia+Lassen+Rua+Avestruz+30+Capela+Velha+Arauc%C3%A1ria+PR',
-      googlePendente: true
-    },
     {
       id: 'costeira',
       nome: 'Unidade Costeira',
+      sede: true,
       endereco: 'Rua Manoel Ribas, 3416',
       bairro: 'Costeira',
       cidade: 'Araucária',
@@ -51,6 +41,21 @@ window.LASSEN = {
       rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Manoel+Ribas%2C+3416+-+Costeira%2C+Arauc%C3%A1ria+-+PR',
       google: 'https://www.google.com/maps?cid=5347423888633444923',
       googlePendente: false
+    },
+    {
+      id: 'capela-velha',
+      nome: 'Unidade Capela Velha',
+      sede: false,
+      endereco: 'Rua Avestruz, 30, Piso Superior',
+      bairro: 'Capela Velha',
+      cidade: 'Araucária',
+      estado: 'PR',
+      rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR',
+      // PENDENTE: link direto do perfil público desta unidade no Google ainda
+      // não fornecido. Como esta unidade agora fica em segundo plano, o site
+      // não exibe mais botão de perfil para ela — apenas a rota.
+      google: 'https://www.google.com/maps/search/?api=1&query=Advocacia+Lassen+Rua+Avestruz+30+Capela+Velha+Arauc%C3%A1ria+PR',
+      googlePendente: true
     }
   ],
 

@@ -814,6 +814,24 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .unit .u-hours { color: var(--fg-dim); font-size: .86rem; }
 .unit .btn-row { margin-top: 1.1rem; }
 
+/* Hierarquia entre a sede e a segunda unidade. A sede fica na coluna maior,
+   com o cartão claro e o filete dourado; a segunda perde o fundo e recua para
+   o papel da faixa — continua acessível, só não disputa a atenção. Abaixo de
+   900px a grade volta a uma coluna e a ordem do HTML, que já traz a sede
+   primeiro, resolve sozinha. */
+@media (min-width: 900px) {
+  .units--sede { grid-template-columns: 1.35fr 1fr; align-items: start; }
+}
+.unit--sede {
+  border-color: var(--accent-dim);
+  padding: clamp(1.7rem, 3vw, 2.6rem);
+}
+.unit--sede h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
+.unit--sede address { font-size: 1.02rem; }
+.unit--apoio { background: transparent; border-color: var(--hairline-soft); }
+.unit--apoio h3 { font-size: 1.12rem; }
+.unit--apoio address, .unit--apoio .u-hours { font-size: .9rem; }
+
 /* --- Faixa de destaque (prazo e provas) ---------------------------------- */
 
 .highlight {
