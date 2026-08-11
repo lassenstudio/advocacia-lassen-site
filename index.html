@@ -745,7 +745,6 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         <article class="review-card">
           <h3>Unidade Capela Velha</h3>
           <p>Rua Avestruz, 30, Piso Superior — Araucária/PR</p>
-          <p class="pending-flag">Perfil público desta unidade: link pendente</p>
           <div class="btn-row">
             <a class="btn btn--line btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR"
                target="_blank" rel="noopener" data-ev="route_click" data-ev-local="capela-velha">Traçar rota</a>
@@ -753,11 +752,24 @@ height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Ma
         </article>
 
         <article class="review-card review-card--invert">
-          <h3>Perfil no Google</h3>
+          <h3>Deixe sua avaliação</h3>
+          <p>Já foi atendido pelo escritório? Seu relato no perfil público ajuda quem procura
+            orientação jurídica em Araucária.</p>
           <p>Avaliações refletem experiências individuais e não representam promessa de resultado.</p>
           <div class="btn-row">
-            <a class="btn btn--gold btn--sm" href="https://www.google.com/maps?cid=5347423888633444923" target="_blank" rel="noopener"
-               data-ev="google_reviews_click" data-ev-local="geral">Consultar avaliações</a>
+            <!-- PENDENTE: trocar por link de avaliação direta do Perfil da Empresa no Google
+                 ("Peça avaliações" → copiar link), no formato
+                 https://search.google.com/local/writereview?placeid=<PLACE_ID>. Esse formato
+                 exige o Place ID, que não é derivável do cid usado no site. Até lá o botão
+                 abre o perfil da sede, onde fica o botão "Escrever uma avaliação". -->
+            <a class="btn btn--gold btn--sm" href="https://www.google.com/maps?cid=5347423888633444923"
+               target="_blank" rel="noopener"
+               aria-label="Avaliar a Advocacia Lassen no Google"
+               data-ev="google_review_click" data-ev-local="deixar-avaliacao">
+              <svg class="ico-star" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42 6.2 20.47l1.11-6.46-4.7-4.58 6.49-.95L12 2.6z"/>
+              </svg>
+              Avaliar no Google</a>
           </div>
         </article>
       </div>
