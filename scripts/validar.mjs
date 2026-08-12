@@ -14,7 +14,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.argv[2] || '.';
-const files = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
+
+/* Arquivos de verificação de propriedade do Google (`google<hash>.html`) não
+   são páginas: têm uma linha de texto, ficam fora do sitemap e não podem ser
+   removidos sob pena de perder a verificação no Search Console. */
+const VERIFICACAO = /^google[0-9a-f]+\.html$/i;
+
+const files = fs.readdirSync(ROOT)
+  .filter(f => f.endsWith('.html') && !VERIFICACAO.test(f));
 
 let erros = 0, avisos = 0;
 const fail = (m) => { erros++; console.log('  ERRO   ' + m); };
