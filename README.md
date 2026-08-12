@@ -99,6 +99,34 @@ Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
 
 ---
 
+## Search Console
+
+Propriedade de **prefixo de URL**: `https://advocacialassen.com/`, criada e
+verificada em 12/08/2026 na conta `iranivitorlassenjunior@gmail.com`. É essa
+conta que passa a receber avisos de cobertura e de ações manuais.
+
+Verificada pelo método **Tag HTML** — a metatag no `<head>` do `index.html`:
+
+```html
+<meta name="google-site-verification" content="IWtv7UftiQMiH0m1oDo5f7IDvi61IxppXZEwuwYHuBU">
+```
+
+Existe também o arquivo `googlef86775a75e3a9f65.html` na raiz, que é o método
+"Arquivo HTML" da mesma propriedade. Ele **não** funciona sozinho: com
+`cleanUrls: true` o Vercel responde 308 de `/googlef86775a75e3a9f65.html` para
+`/googlef86775a75e3a9f65`, e o verificador do Google não segue esse
+redirecionamento de forma confiável. Fica como reserva.
+
+**Nenhum dos dois pode ser removido.** Apagar a metatag ou o arquivo derruba a
+verificação e a propriedade volta a ficar inacessível.
+
+O método "Domínio" exigiria um registro TXT no painel da Wix (ver pendência de
+DNS abaixo). Os métodos "Google Analytics" e "Google Tag Manager" nunca vão
+funcionar aqui: o Google procura a tag no HTML servido, e por decisão de LGPD
+este site não embute nenhuma tag antes do consentimento.
+
+---
+
 ## Regras de conteúdo
 
 Publicidade de advogado tem limite legal (Provimento CFOAB 205/2021 e
@@ -182,23 +210,26 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   `https://lassen-os.vercel.app/api/leads/public`. A triagem atual roda só
   no navegador e não envia nada. Confirmar que essa mudança é definitiva
   antes de descontinuar o endpoint do outro lado.
-- **Search Console.** Depois de publicar, reenviar o `sitemap.xml` e
-  conferir a cobertura. O snippet exibido hoje na busca vem de rastreamento
-  antigo e ainda cita "Araucária e Curitiba/PR" — texto que não existe mais
-  em nenhuma página. Pedir a reindexação da home resolve, e é também
-  correção de conformidade, não só de SEO.
+- **O Google ainda indexa o site antigo, sob `www`.** Na inspeção de
+  12/08/2026 a home apex aparece como "Página alternativa com tag canônica
+  adequada": o último rastreamento foi em **05/08/2026**, quando a página
+  ainda declarava `https://www.advocacialassen.com/` como canonical — ou
+  seja, o site anterior. É por isso que o snippet na busca continua citando
+  "Araucária e Curitiba/PR", texto que não existe mais em nenhuma página.
+  Os dois sinais que corrigem isso já estão publicados: o 308 de `www` para
+  o apex e o canonical próprio em cada página. Falta o Google rastrear de
+  novo — a reindexação foi solicitada em 12/08/2026. Reconferir a inspeção
+  da home dentro de uma ou duas semanas; enquanto o canonical selecionado
+  não virar o apex, o relatório de Desempenho desta propriedade fica vazio,
+  porque as URLs indexadas ainda são as `www`.
+- **Falta pedir indexação de `/politica-de-privacidade`.** Em 12/08/2026 a
+  cota diária de "Solicitar indexação" (algo em torno de 10 a 12 URLs) foi
+  atingida antes dessa página. Ela já está no sitemap e consta como
+  "Detectada, mas não indexada no momento", então será rastreada de
+  qualquer forma — o pedido manual só antecipa.
 - **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
   com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
   elemento da capa; depende de gerar os arquivos.
-- **Search Console: a propriedade não existe.** Em 11/08/2026 o domínio
-  não tinha nenhum registro TXT `google-site-verification`, e a conta
-  Google aberta no navegador (`iranivitorlassenjunior@gmail.com`) não
-  enxerga a propriedade `advocacialassen.com`. Ou ela está em outra conta,
-  ou o site nunca foi cadastrado. Sem propriedade verificada não há como
-  reenviar sitemap nem pedir reindexação — é o primeiro passo.
-  O caminho mais curto é propriedade de **prefixo de URL** verificada por
-  **arquivo HTML**: o token vira um arquivo na raiz do repositório e sobe
-  junto no deploy, sem depender do painel de DNS.
 - **DNS do domínio está na Wix.** Os nameservers são `ns14/ns15.wixdns.net`
   — o apex aponta para o Vercel (`76.76.21.21`) e o `www` para
   `cname.vercel-dns.com`, mas qualquer registro novo (TXT de verificação,
