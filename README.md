@@ -21,7 +21,7 @@ advogado-familia-araucaria.html               Área — Família e Sucessões
 advogado-trabalhista-araucaria.html           Área — Trabalhista
 advogado-empresarial-araucaria.html           Área — Empresarial
 notas-juridicas.html                          Listagem das notas
-nota-*.html                                   Notas Jurídicas (3)
+nota-*.html                                   Notas Jurídicas (5)
 politica-de-privacidade.html                  Política de Privacidade
 assets/config.js                              Dados oficiais (fonte única)
 assets/site.js                                Comportamento + consentimento + eventos
