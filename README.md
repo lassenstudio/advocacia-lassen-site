@@ -19,6 +19,7 @@ advogado-criminal-araucaria.html              Área — Criminal
 advogado-civel-araucaria.html                 Área — Cível
 advogado-familia-araucaria.html               Área — Família e Sucessões
 advogado-trabalhista-araucaria.html           Área — Trabalhista
+advogado-empresarial-araucaria.html           Área — Empresarial
 notas-juridicas.html                          Listagem das notas
 nota-*.html                                   Notas Jurídicas (3)
 politica-de-privacidade.html                  Política de Privacidade
@@ -182,7 +183,10 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   no navegador e não envia nada. Confirmar que essa mudança é definitiva
   antes de descontinuar o endpoint do outro lado.
 - **Search Console.** Depois de publicar, reenviar o `sitemap.xml` e
-  conferir a cobertura.
+  conferir a cobertura. O snippet exibido hoje na busca vem de rastreamento
+  antigo e ainda cita "Araucária e Curitiba/PR" — texto que não existe mais
+  em nenhuma página. Pedir a reindexação da home resolve, e é também
+  correção de conformidade, não só de SEO.
 - **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
   com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
   elemento da capa; depende de gerar os arquivos.
