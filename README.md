@@ -190,6 +190,16 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
 - **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
   com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
   elemento da capa; depende de gerar os arquivos.
-- **`www` → domínio principal.** O redirecionamento 301 está no
-  `vercel.json`, mas só funciona se o subdomínio `www.advocacialassen.com`
-  estiver apontado para o projeto no painel do Vercel. Conferir lá.
+- **Search Console: a propriedade não existe.** Em 11/08/2026 o domínio
+  não tinha nenhum registro TXT `google-site-verification`, e a conta
+  Google aberta no navegador (`iranivitorlassenjunior@gmail.com`) não
+  enxerga a propriedade `advocacialassen.com`. Ou ela está em outra conta,
+  ou o site nunca foi cadastrado. Sem propriedade verificada não há como
+  reenviar sitemap nem pedir reindexação — é o primeiro passo.
+  O caminho mais curto é propriedade de **prefixo de URL** verificada por
+  **arquivo HTML**: o token vira um arquivo na raiz do repositório e sobe
+  junto no deploy, sem depender do painel de DNS.
+- **DNS do domínio está na Wix.** Os nameservers são `ns14/ns15.wixdns.net`
+  — o apex aponta para o Vercel (`76.76.21.21`) e o `www` para
+  `cname.vercel-dns.com`, mas qualquer registro novo (TXT de verificação,
+  e-mail, etc.) se cria no painel da Wix, não no Vercel nem na Hostinger.
