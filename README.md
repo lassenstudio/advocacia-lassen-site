@@ -140,6 +140,13 @@ processamento" — ele leva cerca de um dia a mais que a inspeção individual.
 Solicitar indexação manualmente só faz sentido depois de publicar uma
 alteração de conteúdo, e a cota diária fica em torno de 10 a 12 URLs.
 
+Publicada a revisão de texto de 14/08/2026, foi pedido rastreamento
+prioritário para as 7 URLs de maior peso — a home, as 5 páginas de área e
+`/notas-juridicas` —, todas com a resposta "Indexação solicitada". As 6
+Notas Jurídicas e a Política de Privacidade ficaram de fora de propósito:
+elas são recuperadas pelo `lastmod` do sitemap, e a fila manual não muda a
+posição de nada que já esteja indexado.
+
 ---
 
 ## Regras de conteúdo
