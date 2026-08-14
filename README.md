@@ -248,6 +248,14 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   `https://search.google.com/local/writereview?placeid=<PLACE_ID>` e exige
   o **Place ID**, que não é derivável do `cid`. Ele aparece no Perfil da
   Empresa no Google, em "Peça avaliações" → copiar link.
+
+  Em 14/08/2026 foram testados os dois identificadores que a ficha pública
+  expõe na URL do Maps — o par hexadecimal `0x94dd035b3206066f:0x4a35ddb1e16f3a3b`
+  e o `/g/11kpr30xp_` — e o `writereview` devolveu 404 para os dois. Não
+  adianta repetir a tentativa: só o Place ID em formato `ChIJ…` serve, e ele
+  vem do Perfil da Empresa. A conta `advlassen@gmail.com` não tem acesso a
+  esse perfil (`business.google.com/locations` responde "Você não adicionou
+  nenhuma empresa"), então o link precisa vir de quem administra a ficha.
 - **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
   oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
   perfil da sede não pode ser usado como se fosse o da Capela Velha.
