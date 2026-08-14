@@ -123,6 +123,15 @@
     if (lerPreferencia() !== ACEITO) return;
     var dados = params || {};
     try {
+      /* Cada arquitetura tem a sua sintaxe, e elas não são intercambiáveis.
+         O gtag.js só reconhece comandos na forma gtag('event', nome, params);
+         um objeto {event: nome} solto no dataLayer é sintaxe de GTM e seria
+         silenciosamente ignorado. O contrário também vale: o GTM dispara pelo
+         objeto no dataLayer, não pelo comando. */
+      if (ANALYTICS.arquitetura === 'ga4') {
+        window.gtag('event', evento, dados);
+        return;
+      }
       window.dataLayer = window.dataLayer || [];
       var payload = { event: evento };
       for (var k in dados) { if (Object.prototype.hasOwnProperty.call(dados, k)) payload[k] = dados[k]; }

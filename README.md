@@ -259,34 +259,56 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
 - **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
   oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
   perfil da sede não pode ser usado como se fosse o da Capela Velha.
-- **O contêiner do GTM está vazio: o site não mede nada.** Confirmado em
-  14/08/2026 pelo JavaScript público do próprio contêiner, que qualquer um
-  pode ler sem estar logado:
+- **A propriedade do Analytics precisa passar a ser do escritório.** Em
+  14/08/2026 o contêiner `GTM-K7SS4RGS` foi retirado do site e a
+  `arquitetura` passou de `'gtm'` para `'ga4'`. O motivo não foi só a
+  medição: o contêiner estava vazio *e* não é do escritório.
 
   ```bash
   curl -s "https://www.googletagmanager.com/gtm.js?id=GTM-K7SS4RGS" | grep -o '"tags":\[[^]]*\]'
   ```
 
-  A resposta é `"tags":[]` — o contêiner existe (versão 2), mas não tem
-  nenhuma tag, nem do GA4 `G-S3Q6B2P3VT` nem de qualquer outra coisa. Ou
-  seja: hoje o visitante aceita os cookies, baixa 322 KB de contêiner e
-  nada é registrado. Isso explica o teste local anterior, em que o
-  contêiner carregava (`gtm.load`) sem gravar `_ga` nem chamar o GA4.
+  A resposta era `"tags":[]`. O contêiner existia na versão 2 e não tinha
+  nenhuma tag, nem do GA4 `G-S3Q6B2P3VT` nem de qualquer outra coisa: o
+  visitante aceitava os cookies, baixava 322 KB de contêiner e nada era
+  registrado. Isso explica o teste local anterior, em que o contêiner
+  carregava (`gtm.load`) sem gravar `_ga` nem chamar o GA4.
 
-  O conserto é criar a tag do GA4 dentro do contêiner e publicar a versão.
-  **Não dá para fazer daqui:** a conta do Google usada no navegador — a
-  mesma do Search Console, `iranivitorlassenjunior@gmail.com` — não tem
-  nenhuma conta no Gerenciador de Tags nem nenhuma propriedade no
-  Analytics. Os dois IDs em `config.js` pertencem a outra conta, ou foram
-  criados por terceiros. Primeiro passo do escritório: descobrir quem tem
-  acesso ao contêiner. Se ninguém tiver, criar contêiner e propriedade
-  novos na conta do escritório e trocar os dois IDs em `config.js`.
+  O problema maior é de segurança. Um contêiner do Tag Manager pode
+  publicar tags de HTML personalizado, isto é, JavaScript arbitrário que
+  roda no domínio de quem o carrega. Como o contêiner é de terceiro,
+  manter o site carregando-o significava dar a alguém de fora um ponto de
+  injeção permanente em `advocacialassen.com`, ativado no aceite dos
+  cookies. Estar vazio hoje não impede a versão 3 de não estar. O
+  `gtag.js` do GA4 não tem essa propriedade: ele só envia medição para uma
+  propriedade fixa e não executa código de terceiro.
 
-  Enquanto isso não acontece, `arquitetura` fica em `'gtm'` de propósito:
-  no dia em que a tag for publicada no contêiner, a medição começa a
-  funcionar sem mexer no site. Trocar para `'ga4'` só faz sentido depois
-  de confirmar que a propriedade `G-S3Q6B2P3VT` é mesmo do escritório e
-  está ativa — e aí o GTM sai de cena.
+  A propriedade `G-S3Q6B2P3VT`, essa, está viva e bem configurada. O
+  `gtag.js` dela devolve config real, com medição aprimorada (pageview,
+  scroll, cliques de saída, download e formulário) e Google Signals
+  desativado em todas as regiões. Por isso o site passou a chamá-la
+  diretamente: é melhor do que não medir nada, e a página ficou 322 KB
+  mais leve para quem aceita.
+
+  **O que ainda falta, e depende do escritório.** Nem o contêiner nem a
+  propriedade estão sob a conta do escritório. Verificado em 14/08/2026
+  com `iranivitorlassenjunior@gmail.com`, a mesma conta do Search Console:
+  `tagmanager.google.com` oferece "Criar conta" (nenhuma conta existente)
+  e `analytics.google.com` cai na tela de boas-vindas (nenhuma
+  propriedade). Ou seja, os dados que estão sendo coletados hoje vão para
+  uma propriedade que o escritório não consegue abrir.
+
+  Caminho recomendado: criar uma propriedade GA4 na conta do próprio
+  escritório e trocar `analytics.ga4` em `config.js`. É uma linha. Quem
+  cria precisa aceitar os Termos de Serviço do Google Analytics e o termo
+  de tratamento de dados em nome do escritório, o que é decisão de sócio e
+  não pode ser feito por terceiros. Feito isso, o escritório passa a ser
+  dono do histórico a partir daquela data.
+
+  Não repor `'gtm'` em `arquitetura` enquanto o escritório não controlar um
+  contêiner próprio. Se um dia houver Google Ads e Meta Ads para gerenciar,
+  um contêiner próprio volta a fazer sentido; um contêiner de terceiro,
+  nunca.
 - **IDs de medição ficam visíveis no `config.js`.** Sem etapa de build não
   existe variável de ambiente no navegador. IDs de GTM/GA4 são públicos
   por natureza e não são segredo; qualquer credencial de verdade (chave de

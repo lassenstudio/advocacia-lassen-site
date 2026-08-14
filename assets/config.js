@@ -120,13 +120,21 @@ window.LASSEN = {
      Nunca as duas ao mesmo tempo: o site.js carrega exatamente uma. Qualquer
      ferramenta com ID vazio é ignorada.
 
-     PENDÊNCIA (escritório): o contêiner GTM-K7SS4RGS existe, mas está vazio.
-     Em 14/08/2026 o próprio JavaScript público do contêiner respondia
-     "tags":[] — nenhuma tag, nenhum GA4. Enquanto ficar assim, quem aceita
-     os cookies baixa o contêiner e nada é medido. Ver README.md.
+     Em 14/08/2026 o contêiner GTM-K7SS4RGS saiu do ar do site. Ele existia,
+     mas estava vazio ("tags":[]) e, pior, não é do escritório: a conta do
+     escritório não tem conta alguma no Tag Manager. Um contêiner de terceiro
+     é um ponto de injeção de JavaScript no domínio — quem o controla pode
+     publicar uma tag de HTML personalizado a qualquer momento e rodar código
+     arbitrário em advocacialassen.com. Por isso a arquitetura passou a 'ga4':
+     o gtag.js só envia medição para uma propriedade fixa, não executa código
+     de terceiro.
+
+     O 'gtm' abaixo fica registrado apenas como histórico do ID que foi
+     abandonado. Não repor 'gtm' em "arquitetura" sem que o escritório
+     controle o contêiner. Ver README.md.
      ----------------------------------------------------------------------- */
   analytics: {
-    arquitetura: 'gtm',
+    arquitetura: 'ga4',
     gtm: 'GTM-K7SS4RGS',
     ga4: 'G-S3Q6B2P3VT',
     metaPixel: null,   // não fornecido
