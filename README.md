@@ -57,6 +57,44 @@ que a pessoa descreva o caso — o relato acontece na conversa, não na URL.
 
 ---
 
+## Retratos em três formatos
+
+Os retratos da capa e da seção de advogados são servidos por `<picture>`,
+que oferece AVIF, depois WebP, e cai no JPG em navegador antigo. Cada
+retrato existe nos três formatos e em três larguras (420, 640 e 1000 px),
+todos versionados em `assets/` — não há etapa de build para gerá-los em
+tempo de publicação.
+
+O ganho é grande porque são as imagens mais pesadas do site: os seis JPG
+somam 283 KB, os WebP 114 KB e os AVIF 94 KB. Como o navegador escolhe um
+formato só, e o Chrome, o Firefox e o Safari 16+ aceitam AVIF, na prática
+a capa carrega cerca de um terço do que carregava.
+
+Ao trocar uma fotografia, colocar o JPG novo em `assets/` no padrão
+`retrato-<nome>-<largura>.jpg` e gerar os derivados:
+
+```bash
+node scripts/gerar-retratos.mjs
+```
+
+O script depende do `sharp`, que não é dependência deste repositório (não
+há `package.json` aqui). Sem o pacote instalado, ele aceita como argumento
+o caminho de um `node_modules/sharp` de outro projeto — foi assim que os
+arquivos atuais foram gerados, apontando para o do Lassen Hub:
+
+```bash
+node scripts/gerar-retratos.mjs "../../../lassen-hub/node_modules/sharp"
+```
+
+As qualidades (AVIF 55, WebP 80) estão escolhidas e comentadas dentro do
+script.
+
+O `og-advocacia-lassen.jpg` continua só em JPG de propósito: quem lê a
+imagem de compartilhamento é o robô do WhatsApp, do Facebook e do
+LinkedIn, e nem todos leem AVIF ou WebP.
+
+---
+
 ## Consentimento e medição
 
 A regra é simples: **antes do aceite, nada de medição.**
@@ -176,10 +214,11 @@ ou desfecho de caso.
 Não há framework de teste, lint ou build neste repositório: é HTML
 estático servido direto. A verificação é o script de auditoria
 `scripts/validar.mjs`, que percorre todas as páginas e falha quando
-encontra link quebrado, âncora inexistente, arquivo ausente, JSON-LD
-inválido, `title`/`description`/canonical duplicado, imagem sem `alt`,
-tag de medição embutida no HTML, página fora do sitemap ou conteúdo
-proibido pela lista acima.
+encontra link quebrado, âncora inexistente, arquivo ausente (inclusive
+os caminhos dentro de `srcset`), JSON-LD inválido,
+`title`/`description`/canonical duplicado, imagem sem `alt`, tag de
+medição embutida no HTML, página fora do sitemap ou conteúdo proibido
+pela lista acima.
 
 ```bash
 node scripts/validar.mjs .
@@ -212,18 +251,34 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
 - **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
   oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
   perfil da sede não pode ser usado como se fosse o da Capela Velha.
-- **Confirmar a arquitetura de medição dentro do GTM.** É preciso abrir o
-  contêiner `GTM-K7SS4RGS` e verificar se a tag do GA4 `G-S3Q6B2P3VT`
-  dispara ali. Se disparar, `arquitetura: 'gtm'` está correto. Se o GA4
-  não estiver configurado no contêiner, trocar para `'ga4'` — nunca
-  manter os dois.
-  No teste local com consentimento concedido o contêiner carregou e
-  executou (`gtm.load`), mas nenhum cookie `_ga` foi gravado e nenhuma
-  requisição de GA4 apareceu. Isso é compatível com duas hipóteses: o
-  contêiner não tem tag de GA4, ou os gatilhos não valem em `localhost`.
-  Só a conferência dentro do painel do GTM resolve — e, se o GA4 não
-  estiver mesmo no contêiner, o site hoje aceita consentimento e não mede
-  nada.
+- **O contêiner do GTM está vazio: o site não mede nada.** Confirmado em
+  14/08/2026 pelo JavaScript público do próprio contêiner, que qualquer um
+  pode ler sem estar logado:
+
+  ```bash
+  curl -s "https://www.googletagmanager.com/gtm.js?id=GTM-K7SS4RGS" | grep -o '"tags":\[[^]]*\]'
+  ```
+
+  A resposta é `"tags":[]` — o contêiner existe (versão 2), mas não tem
+  nenhuma tag, nem do GA4 `G-S3Q6B2P3VT` nem de qualquer outra coisa. Ou
+  seja: hoje o visitante aceita os cookies, baixa 322 KB de contêiner e
+  nada é registrado. Isso explica o teste local anterior, em que o
+  contêiner carregava (`gtm.load`) sem gravar `_ga` nem chamar o GA4.
+
+  O conserto é criar a tag do GA4 dentro do contêiner e publicar a versão.
+  **Não dá para fazer daqui:** a conta do Google usada no navegador — a
+  mesma do Search Console, `iranivitorlassenjunior@gmail.com` — não tem
+  nenhuma conta no Gerenciador de Tags nem nenhuma propriedade no
+  Analytics. Os dois IDs em `config.js` pertencem a outra conta, ou foram
+  criados por terceiros. Primeiro passo do escritório: descobrir quem tem
+  acesso ao contêiner. Se ninguém tiver, criar contêiner e propriedade
+  novos na conta do escritório e trocar os dois IDs em `config.js`.
+
+  Enquanto isso não acontece, `arquitetura` fica em `'gtm'` de propósito:
+  no dia em que a tag for publicada no contêiner, a medição começa a
+  funcionar sem mexer no site. Trocar para `'ga4'` só faz sentido depois
+  de confirmar que a propriedade `G-S3Q6B2P3VT` é mesmo do escritório e
+  está ativa — e aí o GTM sai de cena.
 - **IDs de medição ficam visíveis no `config.js`.** Sem etapa de build não
   existe variável de ambiente no navegador. IDs de GTM/GA4 são públicos
   por natureza e não são segredo; qualquer credencial de verdade (chave de
@@ -241,9 +296,6 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   Nada a fazer, e nada que possa ser feito por aqui — a ferramenta de
   Remoções só age dentro da propriedade verificada, e `www` não é (nem pode
   ser, já que o 308 impede servir o token de verificação nesse host).
-- **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
-  com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
-  elemento da capa; depende de gerar os arquivos.
 - **DNS do domínio está na Wix.** Os nameservers são `ns14/ns15.wixdns.net`
   — o apex aponta para o Vercel (`76.76.21.21`) e o `www` para
   `cname.vercel-dns.com`, mas qualquer registro novo (TXT de verificação,

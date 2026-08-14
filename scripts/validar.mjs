@@ -190,6 +190,13 @@ for (const f of files) {
 
   /* --- assets locais --- */
   const srcs = [...html.matchAll(/(?:src|href)="((?:assets\/|\.\/)?[^":]+\.(?:png|jpg|jpeg|webp|avif|svg|css|js|ico))"/g)].map(m => m[1]);
+  /* srcset de <img> e de <source>: cada candidato é "caminho descritor". */
+  for (const [, lista] of html.matchAll(/srcset="([^"]+)"/g)) {
+    for (const item of lista.split(',')) {
+      const caminho = item.trim().split(/\s+/)[0];
+      if (caminho) srcs.push(caminho);
+    }
+  }
   for (const s of srcs) {
     if (/^https?:/.test(s)) continue;
     if (!existe(s)) fail(`arquivo inexistente: ${s}`);

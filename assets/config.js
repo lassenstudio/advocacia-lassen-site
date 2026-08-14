@@ -120,11 +120,10 @@ window.LASSEN = {
      Nunca as duas ao mesmo tempo: o site.js carrega exatamente uma. Qualquer
      ferramenta com ID vazio é ignorada.
 
-     PENDÊNCIA (escritório): confirmar dentro do contêiner GTM-K7SS4RGS que
-     existe uma tag do GA4 G-S3Q6B2P3VT disparando em "Initialization — All
-     Pages". Se não existir, criar a tag (recomendado) ou trocar
-     arquitetura para 'ga4' aqui, o que passa a carregar o GA4 direto e
-     dispensa o GTM. Ver README.md.
+     PENDÊNCIA (escritório): o contêiner GTM-K7SS4RGS existe, mas está vazio.
+     Em 14/08/2026 o próprio JavaScript público do contêiner respondia
+     "tags":[] — nenhuma tag, nenhum GA4. Enquanto ficar assim, quem aceita
+     os cookies baixa o contêiner e nada é medido. Ver README.md.
      ----------------------------------------------------------------------- */
   analytics: {
     arquitetura: 'gtm',
