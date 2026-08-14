@@ -68,7 +68,17 @@ window.LASSEN = {
       estado: 'PR',
       rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Manoel+Ribas%2C+3416+-+Costeira%2C+Arauc%C3%A1ria+-+PR',
       google: 'https://www.google.com/maps?cid=5347423888633444923',
-      googlePendente: false
+      googlePendente: false,
+      // Link de um clique que abre direto o formulário de avaliação. É o
+      // "link de crítica" que o próprio Perfil da Empresa fornece em
+      // "Obtenha mais críticas". Ele redireciona para
+      // search.google.com/local/writereview?placeid=ChIJbwYGMlsD3ZQROzpv4bHdNUo
+      // — esse Place ID não é derivável do cid acima, só sai do painel do
+      // perfil. Preferir a forma curta: se o Place ID mudar, ela continua
+      // valendo. Os dois identificadores são da mesma ficha: o trecho
+      // CTs6b-Gx3TVKEBM é base64url de um protobuf cujo primeiro campo é o
+      // cid 5347423888633444923 em 64 bits little-endian.
+      googleAvaliacao: 'https://g.page/r/CTs6b-Gx3TVKEBM/review'
     },
     {
       id: 'capela-velha',

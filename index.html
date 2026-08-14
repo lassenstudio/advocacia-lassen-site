@@ -792,12 +792,11 @@
             Avaliações refletem experiências individuais e não representam promessa de resultado.</p>
         </div>
         <div class="btn-row">
-          <!-- PENDENTE: trocar por link de avaliação direta do Perfil da Empresa no Google
-               ("Peça avaliações" → copiar link), no formato
-               https://search.google.com/local/writereview?placeid=<PLACE_ID>. Esse formato
-               exige o Place ID, que não é derivável do cid usado no site. Até lá o botão
-               abre o perfil da sede, onde fica o botão "Escrever uma avaliação". -->
-          <a class="btn btn--gold btn--sm" href="https://www.google.com/maps?cid=5347423888633444923"
+          <!-- Link de avaliação direta da sede, fornecido pelo próprio Perfil da Empresa
+               no Google. Abre o formulário em um clique, sem passar pela ficha. Equivale a
+               writereview?placeid=ChIJbwYGMlsD3ZQROzpv4bHdNUo; a forma curta é preferida
+               porque sobrevive a uma troca de Place ID. Ver assets/config.js. -->
+          <a class="btn btn--gold btn--sm" href="https://g.page/r/CTs6b-Gx3TVKEBM/review"
              target="_blank" rel="noopener noreferrer"
              aria-label="Avaliar a Advocacia Lassen no Google"
              data-ev="google_reviews_click" data-ev-local="deixar-avaliacao">

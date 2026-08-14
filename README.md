@@ -99,7 +99,7 @@ LinkedIn, e nem todos leem AVIF ou WebP.
 
 A regra é simples: **antes do aceite, nada de medição.**
 
-- Nenhuma tag do Google está embutida no HTML. O contêiner só é injetado
+- Nenhuma tag do Google está embutida no HTML. A medição só é injetada
   por `assets/site.js` depois que o visitante aceita.
 - Enquanto não há resposta ao aviso: nenhum script externo de análise,
   nenhuma requisição de métricas, nenhum cookie de análise, nenhum evento.
@@ -123,9 +123,13 @@ A regra é simples: **antes do aceite, nada de medição.**
 | `'ga4'` | somente o `gtag.js` do GA4                       |
 | `null`  | nada                                             |
 
-Hoje está em `'gtm'`. Nunca colocar os dois: a mesma visita seria contada
-duas vezes. Se o GA4 for medido pelo GTM (o caso atual), o `gtag.js`
-direto não pode existir. Ferramenta com ID vazio não carrega.
+Hoje está em `'ga4'`, desde 14/08/2026 — antes disso era `'gtm'`, com o
+contêiner vazio, e por isso nada era medido. O motivo da troca e a condição
+para desfazê-la estão na pendência do contêiner, mais abaixo.
+
+Nunca colocar os dois: a mesma visita seria contada duas vezes. Se um dia o
+GA4 voltar a ser medido pelo GTM, o `gtag.js` direto não pode existir junto.
+Ferramenta com ID vazio não carrega.
 
 ### Eventos
 
@@ -187,6 +191,38 @@ posição de nada que já esteja indexado.
 
 ---
 
+## Perfil da Empresa no Google
+
+Fica na conta do escritório — a mesma que tem o Tag Manager e o Analytics,
+**não** a `iranivitorlassenjunior@gmail.com` do Search Console. No navegador
+ela responde em `?authuser=1`. Uma empresa só cadastrada: a sede, validada,
+código de estabelecimento `07385559341019191327`.
+
+A ficha é a origem de três dados usados pelo site:
+
+| dado | valor |
+|------|-------|
+| `cid` (perfil público) | `5347423888633444923` |
+| Place ID | `ChIJbwYGMlsD3ZQROzpv4bHdNUo` |
+| Link de avaliação | `https://g.page/r/CTs6b-Gx3TVKEBM/review` |
+
+Os três descrevem a mesma ficha. O trecho `CTs6b-Gx3TVKEBM` é base64url de
+um protobuf cujo primeiro campo é o `cid` em 64 bits little-endian — dá para
+conferir a transcrição do link sem depender de leitura visual.
+
+O botão "Avaliar no Google" da home usa a forma curta, que abre o formulário
+em um clique. Ela é preferível ao `writereview?placeid=…` porque continua
+valendo se o Place ID mudar. O link sai do próprio painel, em "Obtenha mais
+críticas" → "Link de crítica"; não é derivável do `cid`, e tentar montá-lo
+com o par hexadecimal `0x94dd035b3206066f:0x4a35ddb1e16f3a3b` ou com o
+`/g/11kpr30xp_` devolve 404 (testado em 14/08/2026).
+
+Em 14/08/2026 a ficha marcava 5,0 com 1 comentário e 276 interações. Nada
+disso é reproduzido no site: nota, estrela e contagem só entram se vierem do
+perfil público, e o site opta por não exibi-las.
+
+---
+
 ## Regras de conteúdo
 
 Publicidade de advogado tem limite legal (Provimento CFOAB 205/2021 e
@@ -241,24 +277,21 @@ Além disso, antes de cada publicação:
 Dependem de informação ou acesso do escritório. Enquanto não forem
 resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
-- **Link de avaliação direta no Google (sede).** O botão "Avaliar no
-  Google" hoje abre o perfil da unidade Costeira
-  (`maps?cid=5347423888633444923`), onde a pessoa ainda precisa clicar em
-  "Escrever uma avaliação". O link de um clique tem o formato
-  `https://search.google.com/local/writereview?placeid=<PLACE_ID>` e exige
-  o **Place ID**, que não é derivável do `cid`. Ele aparece no Perfil da
-  Empresa no Google, em "Peça avaliações" → copiar link.
-
-  Em 14/08/2026 foram testados os dois identificadores que a ficha pública
-  expõe na URL do Maps — o par hexadecimal `0x94dd035b3206066f:0x4a35ddb1e16f3a3b`
-  e o `/g/11kpr30xp_` — e o `writereview` devolveu 404 para os dois. Não
-  adianta repetir a tentativa: só o Place ID em formato `ChIJ…` serve, e ele
-  vem do Perfil da Empresa. A conta `advlassen@gmail.com` não tem acesso a
-  esse perfil (`business.google.com/locations` responde "Você não adicionou
-  nenhuma empresa"), então o link precisa vir de quem administra a ficha.
-- **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
-  oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
-  perfil da sede não pode ser usado como se fosse o da Capela Velha.
+- **O horário do Perfil da Empresa não bate com o do site.** Em 14/08/2026 a
+  ficha pública anunciava "Fecha às 18:00", enquanto o site, o `config.js` e
+  o atendimento real são de segunda a sexta, das 09h às 17h. Quem procurar o
+  escritório no Google vê um horário que não é o praticado. A correção é no
+  painel do perfil, não aqui: o site não pode publicar horário que não seja o
+  real, e por isso não vai acompanhar a ficha. Precisa de alguém com acesso à
+  conta do escritório.
+- **Perfil público da Unidade Capela Velha.** O cartão dessa unidade exibe
+  apenas "Traçar rota", e continua assim. Em 14/08/2026 o painel do Perfil
+  da Empresa (`business.google.com/locations`, na conta do escritório) foi
+  aberto e lista **uma empresa só**: a sede, na Rua Manoel Ribas, 3416 -
+  Costeira, validada, código de estabelecimento `07385559341019191327`. Não
+  existe ficha própria da Capela Velha para vincular — não é falta de
+  informação, é ausência do perfil. Enquanto for assim, o perfil da sede não
+  pode ser usado como se fosse o dela.
 - **Existe uma cópia antiga do site no ar em `advocacialassen.netlify.app`.**
   É a pendência mais urgente, e ela só se resolve com acesso ao Netlify.
   Em 14/08/2026 essa URL respondia HTTP 200 com 115 KB de uma versão
