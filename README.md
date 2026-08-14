@@ -125,6 +125,21 @@ DNS abaixo). Os métodos "Google Analytics" e "Google Tag Manager" nunca vão
 funcionar aqui: o Google procura a tag no HTML servido, e por decisão de LGPD
 este site não embute nenhuma tag antes do consentimento.
 
+### Situação em 14/08/2026
+
+A migração de `www` para o apex terminou. Na inspeção da home o Google
+responde "O URL está no Google", com **canônico selecionado igual ao URL
+inspecionado** (`https://advocacialassen.com/`) e último rastreamento em
+**13/08/2026**. A `/politica-de-privacidade` também já consta como indexada,
+sem precisar do pedido manual que tinha ficado de fora da cota diária.
+
+O sitemap foi lido em 13/08/2026, status **Processado**, com as 14 URLs
+encontradas. O relatório de Indexação das páginas ainda mostra "Dados em
+processamento" — ele leva cerca de um dia a mais que a inspeção individual.
+
+Solicitar indexação manualmente só faz sentido depois de publicar uma
+alteração de conteúdo, e a cota diária fica em torno de 10 a 12 URLs.
+
 ---
 
 ## Regras de conteúdo
@@ -210,23 +225,15 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   `https://lassen-os.vercel.app/api/leads/public`. A triagem atual roda só
   no navegador e não envia nada. Confirmar que essa mudança é definitiva
   antes de descontinuar o endpoint do outro lado.
-- **O Google ainda indexa o site antigo, sob `www`.** Na inspeção de
-  12/08/2026 a home apex aparece como "Página alternativa com tag canônica
-  adequada": o último rastreamento foi em **05/08/2026**, quando a página
-  ainda declarava `https://www.advocacialassen.com/` como canonical — ou
-  seja, o site anterior. É por isso que o snippet na busca continua citando
-  "Araucária e Curitiba/PR", texto que não existe mais em nenhuma página.
-  Os dois sinais que corrigem isso já estão publicados: o 308 de `www` para
-  o apex e o canonical próprio em cada página. Falta o Google rastrear de
-  novo — a reindexação foi solicitada em 12/08/2026. Reconferir a inspeção
-  da home dentro de uma ou duas semanas; enquanto o canonical selecionado
-  não virar o apex, o relatório de Desempenho desta propriedade fica vazio,
-  porque as URLs indexadas ainda são as `www`.
-- **Falta pedir indexação de `/politica-de-privacidade`.** Em 12/08/2026 a
-  cota diária de "Solicitar indexação" (algo em torno de 10 a 12 URLs) foi
-  atingida antes dessa página. Ela já está no sitemap e consta como
-  "Detectada, mas não indexada no momento", então será rastreada de
-  qualquer forma — o pedido manual só antecipa.
+- **Ainda há uma entrada `www` residual no índice.** Em 14/08/2026 a busca
+  por `site:advocacialassen.com` traz todos os resultados no domínio apex,
+  com os títulos e descrições atuais. Só ao pedir os resultados omitidos
+  (`&filter=0`) aparece uma linha de `https://www.advocacialassen.com` com
+  o texto do site anterior. É resíduo de índice: o 308 de `www` para o apex
+  já responde, e o Google descarta essa URL sozinho na próxima varredura.
+  Nada a fazer, e nada que possa ser feito por aqui — a ferramenta de
+  Remoções só age dentro da propriedade verificada, e `www` não é (nem pode
+  ser, já que o 308 impede servir o token de verificação nesse host).
 - **Fotografias em WebP/AVIF.** Os retratos estão em JPG (420/640/1000 px)
   com `srcset`. Versões em WebP ou AVIF reduziriam o peso do maior
   elemento da capa; depende de gerar os arquivos.

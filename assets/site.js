@@ -387,7 +387,7 @@
     var url = window.location.href.split('#')[0];
     var titulo = document.title;
     var mapa = {
-      whatsapp: 'https://wa.me/?text=' + encodeURIComponent(titulo + ' — ' + url),
+      whatsapp: 'https://wa.me/?text=' + encodeURIComponent(titulo + '\n' + url),
       linkedin: 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url),
       email: 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(url)
     };
