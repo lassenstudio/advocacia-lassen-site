@@ -259,10 +259,28 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
 - **Perfil público da Unidade Capela Velha.** Enquanto não houver URL
   oficial dessa unidade, o cartão dela exibe apenas "Traçar rota". O
   perfil da sede não pode ser usado como se fosse o da Capela Velha.
-- **A propriedade do Analytics precisa passar a ser do escritório.** Em
-  14/08/2026 o contêiner `GTM-K7SS4RGS` foi retirado do site e a
-  `arquitetura` passou de `'gtm'` para `'ga4'`. O motivo não foi só a
-  medição: o contêiner estava vazio *e* não é do escritório.
+- **Existe uma cópia antiga do site no ar em `advocacialassen.netlify.app`.**
+  É a pendência mais urgente, e ela só se resolve com acesso ao Netlify.
+  Em 14/08/2026 essa URL respondia HTTP 200 com 115 KB de uma versão
+  anterior do site. O `<title>` dela ainda é "Advogado em Araucária e
+  **Curitiba**", cidade que o escritório não usa como endereço físico e que
+  foi removida desta versão de propósito. Ou seja: há conteúdo público
+  desatualizado circulando com o nome do escritório.
+
+  Ela não tem `noindex` e o `/robots.txt` dela dá 404, então é rastreável.
+  O `rel="canonical"` aponta para `https://www.advocacialassen.com`, o que
+  reduz o estrago em busca, mas não impede a página de existir.
+
+  Ela também é a origem dos dados do Analytics. O HTML dela carrega
+  `gtag/js?id=G-S3Q6B2P3VT` direto, e é de lá que vinham os eventos que
+  apareciam na propriedade enquanto o site oficial não media nada.
+
+  O que o escritório precisa fazer: entrar no Netlify, e apagar o site ou
+  no mínimo trocá-lo por um redirecionamento 301 para
+  `https://advocacialassen.com`.
+
+- **O contêiner do GTM está vazio.** Em 14/08/2026 a `arquitetura` passou
+  de `'gtm'` para `'ga4'` por causa disso.
 
   ```bash
   curl -s "https://www.googletagmanager.com/gtm.js?id=GTM-K7SS4RGS" | grep -o '"tags":\[[^]]*\]'
@@ -274,41 +292,24 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   registrado. Isso explica o teste local anterior, em que o contêiner
   carregava (`gtm.load`) sem gravar `_ga` nem chamar o GA4.
 
-  O problema maior é de segurança. Um contêiner do Tag Manager pode
-  publicar tags de HTML personalizado, isto é, JavaScript arbitrário que
-  roda no domínio de quem o carrega. Como o contêiner é de terceiro,
-  manter o site carregando-o significava dar a alguém de fora um ponto de
-  injeção permanente em `advocacialassen.com`, ativado no aceite dos
-  cookies. Estar vazio hoje não impede a versão 3 de não estar. O
-  `gtag.js` do GA4 não tem essa propriedade: ele só envia medição para uma
-  propriedade fixa e não executa código de terceiro.
+  **O contêiner e a propriedade são do escritório.** Ficam na conta
+  "Advocacia Lassen", em uma segunda conta Google logada no navegador, não
+  na `iranivitorlassenjunior@gmail.com` do Search Console. No Tag Manager,
+  o acesso está em `?authuser=1`; a propriedade do Analytics é a
+  `a393757027p536376817`, e o stream `14820788051` é o que carrega o
+  `G-S3Q6B2P3VT`. Vale registrar porque a conta padrão do navegador mostra
+  "Criar conta" nos dois serviços, o que já levou ao diagnóstico errado de
+  que os IDs seriam de terceiros.
 
-  A propriedade `G-S3Q6B2P3VT`, essa, está viva e bem configurada. O
-  `gtag.js` dela devolve config real, com medição aprimorada (pageview,
-  scroll, cliques de saída, download e formulário) e Google Signals
-  desativado em todas as regiões. Por isso o site passou a chamá-la
-  diretamente: é melhor do que não medir nada, e a página ficou 322 KB
-  mais leve para quem aceita.
+  Duas correções pendentes dentro do Analytics: a URL do stream ainda é a
+  do Netlify e deveria ser `https://advocacialassen.com`; e, como as duas
+  hospedagens alimentaram a mesma propriedade, relatórios que cruzem o
+  período precisam separar por `hostname`.
 
-  **O que ainda falta, e depende do escritório.** Nem o contêiner nem a
-  propriedade estão sob a conta do escritório. Verificado em 14/08/2026
-  com `iranivitorlassenjunior@gmail.com`, a mesma conta do Search Console:
-  `tagmanager.google.com` oferece "Criar conta" (nenhuma conta existente)
-  e `analytics.google.com` cai na tela de boas-vindas (nenhuma
-  propriedade). Ou seja, os dados que estão sendo coletados hoje vão para
-  uma propriedade que o escritório não consegue abrir.
-
-  Caminho recomendado: criar uma propriedade GA4 na conta do próprio
-  escritório e trocar `analytics.ga4` em `config.js`. É uma linha. Quem
-  cria precisa aceitar os Termos de Serviço do Google Analytics e o termo
-  de tratamento de dados em nome do escritório, o que é decisão de sócio e
-  não pode ser feito por terceiros. Feito isso, o escritório passa a ser
-  dono do histórico a partir daquela data.
-
-  Não repor `'gtm'` em `arquitetura` enquanto o escritório não controlar um
-  contêiner próprio. Se um dia houver Google Ads e Meta Ads para gerenciar,
-  um contêiner próprio volta a fazer sentido; um contêiner de terceiro,
-  nunca.
+  Repor `'gtm'` em `arquitetura` só junto com uma tag de configuração do
+  GA4 publicada dentro do contêiner. Uma coisa não vale sem a outra: com
+  `'gtm'` e contêiner vazio, o site volta a não medir nada. Faz sentido
+  quando houver Google Ads e Meta Ads para gerenciar em um lugar só.
 - **IDs de medição ficam visíveis no `config.js`.** Sem etapa de build não
   existe variável de ambiente no navegador. IDs de GTM/GA4 são públicos
   por natureza e não são segredo; qualquer credencial de verdade (chave de

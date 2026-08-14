@@ -120,18 +120,16 @@ window.LASSEN = {
      Nunca as duas ao mesmo tempo: o site.js carrega exatamente uma. Qualquer
      ferramenta com ID vazio é ignorada.
 
-     Em 14/08/2026 o contêiner GTM-K7SS4RGS saiu do ar do site. Ele existia,
-     mas estava vazio ("tags":[]) e, pior, não é do escritório: a conta do
-     escritório não tem conta alguma no Tag Manager. Um contêiner de terceiro
-     é um ponto de injeção de JavaScript no domínio — quem o controla pode
-     publicar uma tag de HTML personalizado a qualquer momento e rodar código
-     arbitrário em advocacialassen.com. Por isso a arquitetura passou a 'ga4':
-     o gtag.js só envia medição para uma propriedade fixa, não executa código
-     de terceiro.
+     Em 14/08/2026 a arquitetura passou de 'gtm' para 'ga4'. O contêiner
+     GTM-K7SS4RGS é sim do escritório (conta "Advocacia Lassen" no Tag
+     Manager), mas está vazio: o gtm.js dele responde "tags":[]. Enquanto
+     ficasse assim, quem aceitava os cookies baixava 322 KB de contêiner e
+     nada era medido. O gtag.js chamado direto resolve isso sem depender de
+     ninguém publicar uma versão do contêiner.
 
-     O 'gtm' abaixo fica registrado apenas como histórico do ID que foi
-     abandonado. Não repor 'gtm' em "arquitetura" sem que o escritório
-     controle o contêiner. Ver README.md.
+     Repor 'gtm' aqui só faz sentido junto com uma tag de configuração do
+     GA4 publicada dentro do contêiner. Uma coisa não vale sem a outra: com
+     'gtm' e contêiner vazio, o site volta a não medir nada. Ver README.md.
      ----------------------------------------------------------------------- */
   analytics: {
     arquitetura: 'ga4',
