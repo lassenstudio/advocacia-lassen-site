@@ -217,8 +217,12 @@ atualização no aceite, que é justamente o que permite ao Google modelar parte
 do que não foi observado. Ao comparar com o volume de conversas no WhatsApp,
 contar com essa diferença.
 
-E enquanto a cópia do Netlify estiver no ar, não apontar anúncio nenhum para
-ela, nem vincular a conta do Ads a esse endereço.
+As duas cópias que existiam no Netlify passaram a redirecionar 301 para o
+domínio oficial em 15/08/2026 (ver Pendências), então não há mais endereço
+paralelo capaz de receber anúncio por engano. Ainda assim, anúncio e conta do
+Ads apontam para `https://advocacialassen.com/` — nunca para um
+`*.netlify.app`, que continua sendo redirecionamento e cobraria um salto a
+mais por clique.
 
 ---
 
@@ -390,25 +394,37 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   existe ficha própria da Capela Velha para vincular — não é falta de
   informação, é ausência do perfil. Enquanto for assim, o perfil da sede não
   pode ser usado como se fosse o dela.
-- **Existe uma cópia antiga do site no ar em `advocacialassen.netlify.app`.**
-  É a pendência mais urgente, e ela só se resolve com acesso ao Netlify.
-  Em 14/08/2026 essa URL respondia HTTP 200 com 115 KB de uma versão
-  anterior do site. O `<title>` dela ainda é "Advogado em Araucária e
-  **Curitiba**", cidade que o escritório não usa como endereço físico e que
-  foi removida desta versão de propósito. Ou seja: há conteúdo público
-  desatualizado circulando com o nome do escritório.
+- **As cópias antigas no Netlify: redirecionadas em 15/08/2026.** Eram
+  **duas**, as duas no time `advlassen` da conta `advlassen@gmail.com`
+  (login pelo Google):
 
-  Ela não tem `noindex` e o `/robots.txt` dela dá 404, então é rastreável.
-  O `rel="canonical"` aponta para `https://www.advocacialassen.com`, o que
-  reduz o estrago em busca, mas não impede a página de existir.
+  | projeto | endereço | o que servia |
+  |---------|----------|--------------|
+  | `advocacialassen` | `advocacialassen.netlify.app` | 115 KB da versão anterior, `<title>` citando **Curitiba** |
+  | `glowing-duckanoo-29807b` | `glowing-duckanoo-29807b.netlify.app` | 73 KB de uma versão ainda mais antiga, `<title>` "Lassen Advogados Associados — Assessoria Jurídica de Excelência" |
 
-  Ela também é a origem dos dados do Analytics. O HTML dela carrega
-  `gtag/js?id=G-S3Q6B2P3VT` direto, e é de lá que vinham os eventos que
-  apareciam na propriedade enquanto o site oficial não media nada.
+  Nenhuma das duas tinha `noindex`, e o `/robots.txt` das duas dava 404 —
+  eram rastreáveis. A primeira ainda carregava `gtag/js?id=G-S3Q6B2P3VT`
+  direto, e era de lá que vinham os eventos que apareciam na propriedade
+  enquanto o site oficial não media nada.
 
-  O que o escritório precisa fazer: entrar no Netlify, e apagar o site ou
-  no mínimo trocá-lo por um redirecionamento 301 para
-  `https://advocacialassen.com`.
+  As duas receberam por Netlify Drop um deploy de dois arquivos: um
+  `_redirects` com `/* https://advocacialassen.com/:splat 301!` e um
+  `index.html` de fallback com `noindex` e `canonical` para o apex. Verificado
+  na mesma data: as duas respondem `301` com `Location:
+  https://advocacialassen.com/`. Os deploys antigos continuam no histórico do
+  Netlify, então nada foi perdido; se um dia forem republicados por engano, o
+  conteúdo velho volta ao ar.
+
+  Apagar os dois projetos resolveria em definitivo e é decisão do escritório —
+  em Project configuration → General → Danger zone → Delete project. O
+  redirecionamento já elimina o problema público; a exclusão só encerra o
+  risco de republicação.
+
+  Um resíduo a conhecer: o projeto `advocacialassen` ainda tem
+  `www.advocacialassen.com` cadastrado como domínio próprio no Netlify. Não
+  tem efeito nenhum enquanto o DNS do `www` apontar para
+  `cname.vercel-dns.com`, que é o caso.
 
 - **O contêiner do GTM está vazio.** Em 14/08/2026 a `arquitetura` passou
   de `'gtm'` para `'ga4'` por causa disso.
