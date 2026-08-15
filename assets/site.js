@@ -56,9 +56,19 @@
   }
 
   function consentConcedido() {
-    // Só as métricas de audiência. Nada de publicidade: o site não possui
-    // ferramenta de anúncios instalada.
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    var atualizacao = { analytics_storage: 'granted' };
+    /* Os sinais de publicidade só são concedidos quando existe de fato uma
+       ferramenta de anúncios configurada. Com ANALYTICS.googleAds vazio nada
+       de Ads é carregado e nenhum cookie de publicidade é gravado — conceder
+       esses sinais seria pedir permissão para algo que não acontece. Ao
+       preencher o ID, o aviso de cookies e a política passam a falar de
+       publicidade sozinhos; ver o texto do banner mais abaixo. */
+    if (ANALYTICS.googleAds) {
+      atualizacao.ad_storage = 'granted';
+      atualizacao.ad_user_data = 'granted';
+      atualizacao.ad_personalization = 'granted';
+    }
+    window.gtag('consent', 'update', atualizacao);
   }
 
   function injetarScript(src) {
@@ -87,6 +97,10 @@
       injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
       window.gtag('js', new Date());
       window.gtag('config', id);
+      /* O mesmo gtag.js atende mais de um destino: não é preciso carregar um
+         segundo script para o Google Ads. Sem ID configurado, nada disso roda,
+         e o site continua medindo só a audiência. */
+      if (ANALYTICS.googleAds) window.gtag('config', ANALYTICS.googleAds);
     }
   }
 
@@ -130,6 +144,12 @@
          objeto no dataLayer, não pelo comando. */
       if (ANALYTICS.arquitetura === 'ga4') {
         window.gtag('event', evento, dados);
+        /* Conversão do Google Ads. O evento do GA4 sozinho não chega à
+           campanha: o Ads só aprende com o que recebe como conversão. O
+           rótulo vem do config, no formato AW-XXXXXXXXX/RotuloDaConversao;
+           evento sem rótulo mapeado continua sendo só evento. */
+        var conversao = (ANALYTICS.conversoes || {})[evento];
+        if (conversao) window.gtag('event', 'conversion', { send_to: conversao });
         return;
       }
       window.dataLayer = window.dataLayer || [];
@@ -158,6 +178,25 @@
      peso visual. O link "Preferências de cookies" do rodapé reabre a faixa.
      ======================================================================= */
   var banner = document.getElementById('cookie-banner');
+
+  /* O aviso só chega à tela com JavaScript ligado — no HTML ele nasce oculto.
+     Isso permite que o texto descreva o que está de fato configurado, em vez
+     de uma frase genérica que envelhece. Com anúncios ativos o aceite deixa de
+     ser só audiência: passa a incluir medição de conversão e personalização do
+     Google Ads, e quem decide precisa ler isso antes de clicar. Sem ID de Ads,
+     vale o texto escrito no HTML, que fala apenas de métricas. */
+  if (banner && ANALYTICS.googleAds) {
+    var textoBanner = banner.querySelector('p');
+    if (textoBanner) {
+      textoBanner.innerHTML = 'Este site usa métricas de audiência e medição de anúncios do ' +
+        'Google, carregadas <strong>somente</strong> se você aceitar. Recusar não limita nada ' +
+        'no site. Detalhes na <a href="/politica-de-privacidade">Política de Privacidade</a>.';
+    }
+    var rotulos = { aceito: 'Aceitar', rejeitado: 'Recusar' };
+    Array.prototype.forEach.call(banner.querySelectorAll('[data-consent]'), function (b) {
+      if (rotulos[b.dataset.consent]) b.textContent = rotulos[b.dataset.consent];
+    });
+  }
 
   /* O foco só é movido quando o próprio visitante abre o aviso pelo link do
      rodapé. Na primeira visita o aviso apenas aparece: roubar o foco de quem

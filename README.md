@@ -105,7 +105,13 @@ A regra é simples: **antes do aceite, nada de medição.**
   nenhuma requisição de métricas, nenhum cookie de análise, nenhum evento.
   A função `track()` é um no-op sem consentimento.
 - O Consent Mode v2 nasce com tudo negado (`consent default`) e só é
-  atualizado no aceite.
+  atualizado no aceite. O aceite concede `analytics_storage` sempre, e
+  `ad_storage`, `ad_user_data` e `ad_personalization` **apenas** quando
+  `analytics.googleAds` está preenchido. Sem anúncios configurados o site não
+  pede permissão para publicidade, porque nenhum cookie de publicidade seria
+  gravado. O texto do aviso e os rótulos dos botões acompanham essa diferença
+  sozinhos — o banner só existe via JavaScript, então descreve o que está de
+  fato carregado em vez de uma frase fixa.
 - Ao recusar ou revogar, os cookies `_ga`, `_gid`, `_gat` e `_gcl_*` são
   apagados — a recusa tem efeito prático, sem exigir limpeza manual do
   navegador.
@@ -137,7 +143,66 @@ Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
 
 `whatsapp_click`, `phone_click`, `route_click`, `google_reviews_click`,
 `triage_started`, `triage_completed`, `legal_note_read`,
-`legal_note_share`, `area_page_view`, `unit_selected`.
+`legal_note_share`, `area_page_view`, `unit_selected`, `cookie_consent`.
+
+---
+
+## Google Ads
+
+A conta existe: **890-766-8866**, na `advlassen@gmail.com` (`authuser=1`).
+Ela está como "Configuração em curso" e parou no **passo 4, "Configurar
+faturação"** — precisa de confirmação de dados de pagamento, que só o
+escritório pode fazer. Enquanto isso não acontecer não existe ID de conversão
+`AW-…`, e nada pode ser ligado do lado do site.
+
+Duas observações sobre o cadastro em aberto, antes de concluí-lo:
+
+- Ele é um cadastro de **Campanha Inteligente**. Esse formato não deixa
+  escolher palavra-chave, nem adicionar palavra-chave negativa, nem otimizar
+  por conversão específica. Para advocacia, onde o clique é caro e o termo
+  errado traz quem procura outra coisa, o formato adequado é campanha de
+  Pesquisa comum, criada na interface completa do Ads. Vale concluir a conta
+  e criar a campanha por fora, em vez de seguir no fluxo guiado.
+- A página de destino registrada no cadastro é `https://www.advocacialassen.com/`.
+  O `www` responde 308 para o apex, então o anúncio funcionaria, mas cada
+  clique pagaria um redirecionamento a mais. Corrigir para
+  `https://advocacialassen.com/`.
+
+### Ligar a medição quando a conta estiver ativa
+
+O código já está pronto; não há alteração de lógica a fazer. Em
+`assets/config.js`, dentro de `analytics`:
+
+```js
+googleAds: 'AW-XXXXXXXXX',
+conversoes: {
+  whatsapp_click:   'AW-XXXXXXXXX/RotuloDoWhatsapp',
+  phone_click:      'AW-XXXXXXXXX/RotuloDoTelefone',
+  triage_completed: 'AW-XXXXXXXXX/RotuloDaTriagem'
+}
+```
+
+O ID e cada rótulo saem da ação de conversão criada no Ads. A partir daí, o
+mesmo `gtag.js` passa a configurar os dois destinos, o aceite passa a conceder
+os sinais de publicidade, e todo evento mapeado dispara `conversion` com o
+`send_to` correspondente. Evento fora do mapa continua sendo só evento.
+
+Só entram como conversão os eventos que representam contato real. Contar
+`area_page_view` ou `legal_note_read` como conversão ensina a campanha a
+comprar tráfego que lê e vai embora.
+
+### O que esperar da contagem
+
+A medição só carrega depois do aceite de cookies, então quem recusa ou ignora
+o aviso não é contabilizado. As conversões do Ads vão ficar abaixo do número
+real de contatos, e isso é consequência da decisão de LGPD deste site, não um
+defeito. O Consent Mode v2 já está implementado, com tudo negado por padrão e
+atualização no aceite, que é justamente o que permite ao Google modelar parte
+do que não foi observado. Ao comparar com o volume de conversas no WhatsApp,
+contar com essa diferença.
+
+E enquanto a cópia do Netlify estiver no ar, não apontar anúncio nenhum para
+ela, nem vincular a conta do Ads a esse endereço.
 
 ---
 
@@ -341,8 +406,13 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
   Repor `'gtm'` em `arquitetura` só junto com uma tag de configuração do
   GA4 publicada dentro do contêiner. Uma coisa não vale sem a outra: com
-  `'gtm'` e contêiner vazio, o site volta a não medir nada. Faz sentido
-  quando houver Google Ads e Meta Ads para gerenciar em um lugar só.
+  `'gtm'` e contêiner vazio, o site volta a não medir nada.
+
+  **Google Ads não é motivo para voltar ao GTM.** O mesmo `gtag.js` carrega o
+  GA4 e o Ads em um único script, e o suporte a conversão já está no código
+  (ver a seção Google Ads). O contêiner passa a fazer sentido quando houver
+  ferramenta de terceiro que não seja do Google — o Meta Pixel, por exemplo —
+  ou quando alguém que não mexe no repositório precisar criar tags sozinho.
 - **IDs de medição ficam visíveis no `config.js`.** Sem etapa de build não
   existe variável de ambiente no navegador. IDs de GTM/GA4 são públicos
   por natureza e não são segredo; qualquer credencial de verdade (chave de

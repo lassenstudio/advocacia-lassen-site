@@ -140,12 +140,32 @@ window.LASSEN = {
      Repor 'gtm' aqui só faz sentido junto com uma tag de configuração do
      GA4 publicada dentro do contêiner. Uma coisa não vale sem a outra: com
      'gtm' e contêiner vazio, o site volta a não medir nada. Ver README.md.
+
+     Google Ads não exige o GTM: o mesmo gtag.js carrega o GA4 e o Ads no
+     mesmo script. Basta preencher "googleAds" e mapear em "conversoes" quais
+     eventos do site valem como conversão. Nada além disso precisa mudar no
+     código — e enquanto "googleAds" estiver vazio, nenhum sinal de
+     publicidade é concedido no aceite e nenhum cookie de anúncio é gravado.
      ----------------------------------------------------------------------- */
   analytics: {
     arquitetura: 'ga4',
     gtm: 'GTM-K7SS4RGS',
     ga4: 'G-S3Q6B2P3VT',
     metaPixel: null,   // não fornecido
-    googleAds: null    // não fornecido
+
+    // ID de conversão do Google Ads, no formato 'AW-XXXXXXXXX'. A conta
+    // 890-766-8866 existe mas ainda não foi concluída (falta o faturamento),
+    // e o ID só é emitido depois disso. Ver README.md.
+    googleAds: null,
+
+    /* Eventos do site que valem como conversão no Google Ads. Chave = nome do
+       evento; valor = 'AW-XXXXXXXXX/RotuloDaConversao', copiado da ação de
+       conversão no Ads. Só entram aqui os eventos que representam contato
+       real — contar leitura de página como conversão ensina a campanha a
+       comprar tráfego que não vira cliente.
+
+       Sugestão quando a conta estiver ativa:
+         whatsapp_click, phone_click e triage_completed. */
+    conversoes: {}
   }
 };
