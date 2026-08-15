@@ -191,6 +191,22 @@ Só entram como conversão os eventos que representam contato real. Contar
 `area_page_view` ou `legal_note_read` como conversão ensina a campanha a
 comprar tráfego que lê e vai embora.
 
+### Não importar eventos-chave do GA4 para o Ads
+
+Existem dois caminhos para uma conversão chegar ao Google Ads: direto do site
+pelo `gtag`, como descrito acima, ou marcada como evento-chave no GA4 e depois
+importada no Ads. Este site usa o primeiro. Fazer os dois ao mesmo tempo conta
+o mesmo contato duas vezes, e o lance automático passa a mirar um número
+inflado.
+
+Então, ao criar a ação de conversão no Ads, escolher "Site" e não "Importar
+do Google Analytics". Os eventos-chave que já existem na propriedade
+(`ads_conversion_Enviar_formul_rio_de_le_1`, `close_convert_lead`, `purchase`,
+`qualify_lead`) são padrões da própria plataforma, nenhum vem do site, e
+nenhum deve ser importado. O GA4 continua registrando `whatsapp_click`,
+`phone_click` e os demais como eventos comuns, que é o suficiente para
+análise.
+
 ### O que esperar da contagem
 
 A medição só carrega depois do aceite de cookies, então quem recusa ou ignora
@@ -286,6 +302,24 @@ Em 14/08/2026 a ficha marcava 5,0 com 1 comentário e 276 interações. Nada
 disso é reproduzido no site: nota, estrela e contagem só entram se vierem do
 perfil público, e o site opta por não exibi-las.
 
+### Correções feitas em 15/08/2026
+
+Duas divergências entre a ficha e o site foram corrigidas no painel, ambas em
+verificação pelo Google (o aviso fala em até dez minutos, mas pode demorar
+mais):
+
+- **Horário.** A ficha trazia segunda a sexta das 09:00 às 18:00. O horário
+  real é das 09:00 às 17:00, que é o que o site publica. Sábado e domingo
+  seguem fechados. Horário divergente na ficha aparece como "Aberto agora" em
+  hora que ninguém atende, e o Ads usa esse mesmo dado nas extensões.
+- **Website.** A ficha apontava para `https://www.advocacialassen.com/`.
+  Passou para `https://advocacialassen.com/`, o apex, pela mesma razão da
+  página de destino do anúncio: o `www` responde 308 e cada clique pagava um
+  redirecionamento a mais.
+
+Quando a ficha for vinculada ao Google Ads, conferir que os dois campos já
+saíram de "pendente" — a vinculação copia o que estiver publicado.
+
 ---
 
 ## Regras de conteúdo
@@ -342,13 +376,12 @@ Além disso, antes de cada publicação:
 Dependem de informação ou acesso do escritório. Enquanto não forem
 resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
-- **O horário do Perfil da Empresa não bate com o do site.** Em 14/08/2026 a
-  ficha pública anunciava "Fecha às 18:00", enquanto o site, o `config.js` e
-  o atendimento real são de segunda a sexta, das 09h às 17h. Quem procurar o
-  escritório no Google vê um horário que não é o praticado. A correção é no
-  painel do perfil, não aqui: o site não pode publicar horário que não seja o
-  real, e por isso não vai acompanhar a ficha. Precisa de alguém com acesso à
-  conta do escritório.
+- **Horário e website do Perfil da Empresa: corrigidos, aguardando o Google.**
+  Em 15/08/2026 a ficha passou a segunda a sexta das 09:00 às 17:00 e o campo
+  Website passou ao apex. As duas edições ficaram como "pendente" no painel,
+  que é o comportamento normal de alteração em ficha validada. Conferir a
+  ficha pública depois; se em alguns dias continuarem pendentes, reenviar.
+  Detalhe na seção Perfil da Empresa no Google.
 - **Perfil público da Unidade Capela Velha.** O cartão dessa unidade exibe
   apenas "Traçar rota", e continua assim. Em 14/08/2026 o painel do Perfil
   da Empresa (`business.google.com/locations`, na conta do escritório) foi
@@ -399,10 +432,10 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   "Criar conta" nos dois serviços, o que já levou ao diagnóstico errado de
   que os IDs seriam de terceiros.
 
-  Duas correções pendentes dentro do Analytics: a URL do stream ainda é a
-  do Netlify e deveria ser `https://advocacialassen.com`; e, como as duas
-  hospedagens alimentaram a mesma propriedade, relatórios que cruzem o
-  período precisam separar por `hostname`.
+  A URL do stream apontava para o Netlify e foi corrigida em 15/08/2026 para
+  `https://advocacialassen.com`. Fica um cuidado permanente: como as duas
+  hospedagens alimentaram a mesma propriedade, relatório que cruze esse
+  período precisa separar por `hostname`.
 
   Repor `'gtm'` em `arquitetura` só junto com uma tag de configuração do
   GA4 publicada dentro do contêiner. Uma coisa não vale sem a outra: com
