@@ -463,13 +463,16 @@ Além disso, antes de cada publicação:
 Dependem de informação ou acesso do escritório. Enquanto não forem
 resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
-- **Pedir indexação das 4 páginas de tema no Search Console.** Elas foram ao
-  ar em 27/08/2026 e nunca foram rastreadas. Exige acesso à propriedade
-  `https://advocacialassen.com/` na conta `iranivitorlassenjunior@gmail.com`.
-  Inspecionar e solicitar indexação de `/prisao-em-flagrante-araucaria`,
-  `/pensao-alimenticia-araucaria`, `/uniao-estavel-araucaria`,
-  `/rescisao-indireta-araucaria` e da home. São 5 URLs, dentro da cota diária
-  de 10 a 12. Detalhe na seção Search Console.
+- **Rastreamento pedido em 27/08/2026 — falta o Google responder.** As 5 URLs
+  entraram na fila de rastreamento prioritário na propriedade
+  `https://advocacialassen.com/`: as 4 páginas de tema e a home. As quatro de
+  tema voltaram "O Google não reconhece o URL" na inspeção, o esperado para
+  página que estreou no mesmo dia; a home já estava indexada e foi reenviada
+  por ter ganhado a faixa `#temas`. O `sitemap.xml` também foi reenviado no
+  mesmo dia — ele constava como processado, mas a última leitura era de
+  19/08 e registrava 14 páginas, ou seja, ainda a versão anterior às páginas
+  de tema. Conferir daqui a alguns dias se a leitura do sitemap passou a
+  registrar 18 páginas e se as 4 saíram de "não indexada".
 - **Horário e website do Perfil da Empresa: corrigidos, aguardando o Google.**
   Em 15/08/2026 a ficha passou a segunda a sexta das 09:00 às 17:00 e o campo
   Website passou ao apex. As duas edições ficaram como "pendente" no painel,
