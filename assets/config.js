@@ -161,10 +161,9 @@ window.LASSEN = {
     ga4: 'G-S3Q6B2P3VT',
     metaPixel: null,   // não fornecido
 
-    // ID de conversão do Google Ads, no formato 'AW-XXXXXXXXX'. A conta
-    // 890-766-8866 existe mas ainda não foi concluída (falta o faturamento),
-    // e o ID só é emitido depois disso. Ver README.md.
-    googleAds: null,
+    // ID da etiqueta do Google Ads. A conta 890-766-8866 foi concluída em
+    // 27/08/2026 e usa faturamento manual. Ver README.md.
+    googleAds: 'AW-18353866361',
 
     /* Eventos do site que valem como conversão no Google Ads. Chave = nome do
        evento; valor = 'AW-XXXXXXXXX/RotuloDaConversao', copiado da ação de
@@ -172,8 +171,12 @@ window.LASSEN = {
        real — contar leitura de página como conversão ensina a campanha a
        comprar tráfego que não vira cliente.
 
-       Sugestão quando a conta estiver ativa:
-         whatsapp_click, phone_click e triage_completed. */
-    conversoes: {}
+       A triagem também dispara whatsapp_click ao abrir a conversa. Por isso,
+       triage_completed fica apenas no GA4: mapeá-lo aqui contaria o mesmo
+       contato duas vezes no Google Ads. */
+    conversoes: {
+      whatsapp_click: 'AW-18353866361/F52MCNywvtccEPmM569E',
+      phone_click: 'AW-18353866361/wcxUCLeOgekcEPmM569E'
+    }
   }
 };

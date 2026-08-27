@@ -181,46 +181,33 @@ Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
 ## Google Ads
 
 A conta existe: **890-766-8866**, na `advlassen@gmail.com` (`authuser=1`).
-Ela está como "Configuração em curso" e parou no **passo 4, "Configurar
-faturação"** — precisa de confirmação de dados de pagamento, que só o
-escritório pode fazer. Enquanto isso não acontecer não existe ID de conversão
-`AW-…`, e nada pode ser ligado do lado do site.
+O cadastro foi concluído em **27/08/2026**, a interface completa está ativa e
+o faturamento é manual. A campanha de Máximo desempenho criada no fluxo de
+entrada permanece pausada; a operação planejada usa campanhas de Pesquisa.
 
-Duas observações sobre o cadastro em aberto, antes de concluí-lo:
+### Medição ativa
 
-- Ele é um cadastro de **Campanha Inteligente**. Esse formato não deixa
-  escolher palavra-chave, nem adicionar palavra-chave negativa, nem otimizar
-  por conversão específica. Para advocacia, onde o clique é caro e o termo
-  errado traz quem procura outra coisa, o formato adequado é campanha de
-  Pesquisa comum, criada na interface completa do Ads. Vale concluir a conta
-  e criar a campanha por fora, em vez de seguir no fluxo guiado.
-- A página de destino registrada no cadastro é `https://www.advocacialassen.com/`.
-  O `www` responde 308 para o apex, então o anúncio funcionaria, mas cada
-  clique pagaria um redirecionamento a mais. Corrigir para
-  `https://advocacialassen.com/`.
-
-### Ligar a medição quando a conta estiver ativa
-
-O código já está pronto; não há alteração de lógica a fazer. Em
-`assets/config.js`, dentro de `analytics`:
+Em `assets/config.js`, dentro de `analytics`:
 
 ```js
-googleAds: 'AW-XXXXXXXXX',
+googleAds: 'AW-18353866361',
 conversoes: {
-  whatsapp_click:   'AW-XXXXXXXXX/RotuloDoWhatsapp',
-  phone_click:      'AW-XXXXXXXXX/RotuloDoTelefone',
-  triage_completed: 'AW-XXXXXXXXX/RotuloDaTriagem'
+  whatsapp_click: 'AW-18353866361/F52MCNywvtccEPmM569E',
+  phone_click: 'AW-18353866361/wcxUCLeOgekcEPmM569E'
 }
 ```
 
-O ID e cada rótulo saem da ação de conversão criada no Ads. A partir daí, o
-mesmo `gtag.js` passa a configurar os dois destinos, o aceite passa a conceder
-os sinais de publicidade, e todo evento mapeado dispara `conversion` com o
-`send_to` correspondente. Evento fora do mapa continua sendo só evento.
+O mesmo `gtag.js` configura GA4 e Google Ads depois do aceite do visitante.
+Os eventos mapeados disparam `conversion` com o `send_to` correspondente;
+eventos fora do mapa continuam sendo apenas eventos do GA4.
 
 Só entram como conversão os eventos que representam contato real. Contar
 `area_page_view` ou `legal_note_read` como conversão ensina a campanha a
 comprar tráfego que lê e vai embora.
+
+`triage_completed` não é conversão do Ads: a conclusão da triagem também
+dispara `whatsapp_click` ao abrir o WhatsApp. Mapear os dois duplicaria o mesmo
+contato e contaminaria a otimização dos lances.
 
 ### Não importar eventos-chave do GA4 para o Ads
 
