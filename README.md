@@ -305,6 +305,22 @@ Notas Jurídicas e a Política de Privacidade ficaram de fora de propósito:
 elas são recuperadas pelo `lastmod` do sitemap, e a fila manual não muda a
 posição de nada que já esteja indexado.
 
+### Situação em 27/08/2026
+
+Publicada a ligação interna das páginas de tema. **As quatro páginas
+estrearam em produção nesta data** — o commit que as criou estava parado na
+`main` local, sem push, então até aqui elas não existiam no site publicado,
+só no repositório. O sitemap passou de 14 para **18 URLs**.
+
+Receberam `lastmod` de 27/08/2026 dez URLs: a home, as 5 páginas de área e
+as 4 de tema.
+
+Pedido de rastreamento prioritário ainda **não** foi feito — ver a pendência
+correspondente. Quando for, a ordem que faz sentido é as 4 páginas de tema
+primeiro (são novas, nunca foram rastreadas) e a home depois (ganhou a faixa
+`#temas`). As páginas de área mudaram pouco: uma linha de expectativa, um
+botão e um link no texto — o `lastmod` do sitemap dá conta delas.
+
 ---
 
 ## Perfil da Empresa no Google
@@ -411,6 +427,13 @@ Além disso, antes de cada publicação:
 Dependem de informação ou acesso do escritório. Enquanto não forem
 resolvidas, o site funciona — nenhum placeholder aparece para o público.
 
+- **Pedir indexação das 4 páginas de tema no Search Console.** Elas foram ao
+  ar em 27/08/2026 e nunca foram rastreadas. Exige acesso à propriedade
+  `https://advocacialassen.com/` na conta `iranivitorlassenjunior@gmail.com`.
+  Inspecionar e solicitar indexação de `/prisao-em-flagrante-araucaria`,
+  `/pensao-alimenticia-araucaria`, `/uniao-estavel-araucaria`,
+  `/rescisao-indireta-araucaria` e da home. São 5 URLs, dentro da cota diária
+  de 10 a 12. Detalhe na seção Search Console.
 - **Horário e website do Perfil da Empresa: corrigidos, aguardando o Google.**
   Em 15/08/2026 a ficha passou a segunda a sexta das 09:00 às 17:00 e o campo
   Website passou ao apex. As duas edições ficaram como "pendente" no painel,
