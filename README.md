@@ -321,6 +321,42 @@ primeiro (são novas, nunca foram rastreadas) e a home depois (ganhou a faixa
 `#temas`). As páginas de área mudaram pouco: uma linha de expectativa, um
 botão e um link no texto — o `lastmod` do sitemap dá conta delas.
 
+Depois disso saiu uma revisão de SEO no mesmo dia, com quatro mudanças
+pequenas e nenhuma reescrita de conteúdo:
+
+- Três `meta description` passavam de 155 caracteres e eram cortadas com
+  reticências na busca (`notas-juridicas`, `prisao-em-flagrante-araucaria`,
+  `rescisao-indireta-araucaria`). Foram encurtadas mantendo o gancho no
+  começo. **Regra:** description acima de 155 caracteres não é erro de
+  validador, mas some da SERP — conferir ao criar página nova.
+- `hasMap` entrou no nó `#escritorio` do JSON-LD da home, apontando para o
+  perfil no Google Maps (`cid=5347423888633444923`). É o campo que amarra
+  o `LocalBusiness` do site à ficha real do escritório.
+- Duas notas ganharam o box "Temas relacionados" no `aside`
+  (`nota-guarda-compartilhada` → pensão alimentícia,
+  `nota-rescisao-contrato-de-trabalho` → rescisão indireta). O link existia
+  só no sentido tema → nota; agora vai nos dois.
+- `lastmod` das três páginas alteradas subiu para 27/08/2026 no sitemap.
+
+**Duas coisas que ficaram de fora de propósito**, para não serem "corrigidas"
+depois por engano:
+
+- **`dateModified` das notas não foi mexido.** As notas declaram 11 e 12/08;
+  o git registra alteração em 14/08, mas aquele commit era a reformulação dos
+  travessões — estilo, não conteúdo. `dateModified` é data de mudança de
+  conteúdo; `lastmod` do sitemap é data de mudança de arquivo. Divergirem é
+  correto, e subir data por edição cosmética é exatamente o que a orientação
+  do Google desaconselha.
+- **`nota-alegacoes-abuso-de-autoridade-araucaria` continua sem link para
+  página de área ou de tema.** É a única nota sem esses links, e é de
+  propósito: trata de caso em curso com alegação de tortura e abuso de
+  autoridade, escrita como posicionamento institucional. Pendurar "Advogado
+  criminal em Araucária" ali aproxima o texto de captação de causa. A
+  ausência de link é decisão, não esquecimento.
+
+Falta `geo` (latitude e longitude) no `LocalBusiness`. Não foi adicionado
+porque exige a coordenada real da sede — dado inventado não entra no site.
+
 ---
 
 ## Perfil da Empresa no Google
