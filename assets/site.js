@@ -98,6 +98,10 @@
     fbq.queue = [];
 
     injetarScript('https://connect.facebook.net/en_US/fbevents.js');
+    /* Bloqueia a inferência automática de eventos pelo texto dos botões. Sem
+       isso a Meta pode classificar um clique no WhatsApp como "Subscribe" e
+       poluir a otimização com um evento que não representa o que aconteceu. */
+    fbq('set', 'autoConfig', false, String(id));
     fbq('init', String(id));
     fbq('track', 'PageView');
   }

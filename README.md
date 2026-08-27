@@ -174,7 +174,9 @@ Ferramenta com ID vazio não carrega.
 O Pixel da Meta é independente da arquitetura Google acima. Com
 `analytics.metaPixel` preenchido, ele carrega diretamente apenas depois do
 aceite, registra `PageView` e transforma somente `whatsapp_click` no evento
-padrão `Contact`.
+padrão `Contact`. A configuração automática de eventos (`autoConfig`) fica
+desligada tanto no código quanto no Gerenciador de Eventos, evitando que a
+Meta invente eventos pelo texto dos botões.
 
 ### Eventos
 
