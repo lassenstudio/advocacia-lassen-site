@@ -130,7 +130,7 @@ LinkedIn, e nem todos leem AVIF ou WebP.
 
 A regra é simples: **antes do aceite, nada de medição.**
 
-- Nenhuma tag do Google está embutida no HTML. A medição só é injetada
+- Nenhuma tag do Google ou da Meta está embutida no HTML. A medição só é injetada
   por `assets/site.js` depois que o visitante aceita.
 - Enquanto não há resposta ao aviso: nenhum script externo de análise,
   nenhuma requisição de métricas, nenhum cookie de análise, nenhum evento.
@@ -143,7 +143,10 @@ A regra é simples: **antes do aceite, nada de medição.**
   gravado. O texto do aviso e os rótulos dos botões acompanham essa diferença
   sozinhos — o banner só existe via JavaScript, então descreve o que está de
   fato carregado em vez de uma frase fixa.
-- Ao recusar ou revogar, os cookies `_ga`, `_gid`, `_gat` e `_gcl_*` são
+- O Pixel da Meta não usa o Consent Mode do Google: o próprio script fica
+  ausente até o aceite. Correspondência avançada não é usada e nenhum dado
+  digitado pelo visitante é enviado pelo site.
+- Ao recusar ou revogar, os cookies `_ga`, `_gid`, `_gat`, `_gcl_*`, `_fbp` e `_fbc` são
   apagados — a recusa tem efeito prático, sem exigir limpeza manual do
   navegador.
 - A preferência fica no `localStorage` (`lassen_consent`) e pode ser
@@ -168,6 +171,11 @@ Nunca colocar os dois: a mesma visita seria contada duas vezes. Se um dia o
 GA4 voltar a ser medido pelo GTM, o `gtag.js` direto não pode existir junto.
 Ferramenta com ID vazio não carrega.
 
+O Pixel da Meta é independente da arquitetura Google acima. Com
+`analytics.metaPixel` preenchido, ele carrega diretamente apenas depois do
+aceite, registra `PageView` e transforma somente `whatsapp_click` no evento
+padrão `Contact`.
+
 ### Eventos
 
 Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
@@ -175,6 +183,10 @@ Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
 `whatsapp_click`, `phone_click`, `route_click`, `google_reviews_click`,
 `triage_started`, `triage_completed`, `legal_note_read`,
 `legal_note_share`, `area_page_view`, `unit_selected`, `cookie_consent`.
+
+Na Meta, o conjunto de dados **Advocacia Lassen - Site** usa o Pixel
+`2096482924279267`. Não confundir com o conjunto **Lassen HUB**, que pertence
+ao sistema interno e não deve ser instalado neste site.
 
 ---
 

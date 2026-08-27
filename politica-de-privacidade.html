@@ -130,7 +130,8 @@
           <span class="c-label">Resumo honesto</span>
           <p>Este site não possui formulário que armazene dados. A triagem inicial funciona apenas no
             seu navegador e serve para montar uma mensagem de WhatsApp. Nada é enviado ou guardado
-            por ela. Os únicos dados tratados automaticamente são métricas de navegação, que só
+            por ela. Os únicos dados tratados automaticamente são métricas de navegação e de
+            desempenho dos anúncios, que só
             passam a ser carregadas depois que você aceita o aviso de cookies. Se você recusar, nada
             é medido e o site continua funcionando igual. A escolha pode ser alterada quando quiser,
             pelo link "Preferências de cookies" no rodapé.</p>
@@ -150,10 +151,10 @@
 
         <h2>2. Quais dados são tratados</h2>
         <p><strong style="color:var(--fg)">a) Dados de navegação.</strong> Quando você aceita as
-          métricas opcionais, ferramentas de análise registram informações como páginas visitadas,
-          tempo de permanência, origem do acesso, tipo de dispositivo e navegador, além do endereço
-          IP tratado pelo próprio provedor da ferramenta. Esses dados são utilizados de forma
-          agregada.</p>
+          métricas opcionais, ferramentas de análise e publicidade registram informações como
+          páginas visitadas, tempo de permanência, origem do acesso, tipo de dispositivo e
+          navegador, além do endereço IP tratado pelo próprio provedor da ferramenta. Esses dados
+          são utilizados de forma agregada.</p>
         <p><strong style="color:var(--fg)">b) Dados que você envia voluntariamente.</strong> Se
           você optar por falar com o escritório pelo WhatsApp, por telefone ou por e-mail, os dados
           dessa comunicação (nome, contato e o que você decidir relatar) passam a existir naquele
@@ -180,6 +181,8 @@
           <li>Cumprir obrigações legais, regulatórias e determinações judiciais.</li>
           <li>Compreender, de forma agregada, como o site é utilizado, para melhorar o conteúdo e a
             navegação.</li>
+          <li>Medir contatos iniciados pelo site e o desempenho dos anúncios, sem acessar o conteúdo
+            das conversas.</li>
         </ul>
         <p>Os dados não são utilizados para venda, locação, cessão a terceiros com finalidade
           comercial ou para composição de listas de terceiros.</p>
@@ -187,7 +190,7 @@
         <h2>5. Bases legais</h2>
         <ul>
           <li><strong style="color:var(--fg)">Consentimento</strong> (art. 7º, I), para as
-            métricas opcionais de navegação, que podem ser recusadas e revogadas.</li>
+            métricas opcionais de navegação e publicidade, que podem ser recusadas e revogadas.</li>
           <li><strong style="color:var(--fg)">Procedimentos preliminares e execução de
             contrato</strong> (art. 7º, V), para o atendimento de quem procura o escritório.</li>
           <li><strong style="color:var(--fg)">Cumprimento de obrigação legal ou
@@ -196,25 +199,27 @@
             judicial, administrativo ou arbitral (art. 7º, VI).</li>
         </ul>
 
-        <h2>6. Cookies e métricas</h2>
+        <h2>6. Cookies, métricas e publicidade</h2>
         <p><strong style="color:var(--fg)">Antes da sua resposta ao aviso, nada é medido.</strong>
           Enquanto você não aceita, o site não carrega nenhuma ferramenta de análise, não faz
           requisições a servidores de métricas, não grava cookies de análise e não registra eventos.
           O aviso aparece justamente antes de qualquer coleta.</p>
         <p><strong style="color:var(--fg)">Se você aceitar</strong>, é carregada a medição de
           audiência do <strong style="color:var(--fg)">Google Analytics 4</strong>, chamada
-          diretamente pelo site. Não há gerenciador de tags intermediário nem qualquer outro
-          script de terceiro entre o site e essa medição, e não existe uma segunda instalação do
-          Analytics em paralelo, de modo que a mesma visita não é contabilizada duas vezes. Esse
-          serviço pode gravar cookies no seu navegador. Os eventos
+          diretamente pelo site. Não há gerenciador de tags intermediário nem uma segunda
+          instalação do Analytics em paralelo, de modo que a mesma visita não é contabilizada duas
+          vezes. Esse serviço pode gravar cookies no seu navegador. Os eventos
           registrados são de uso do site (por exemplo, cliques em WhatsApp, telefone, rota e
           leitura de notas jurídicas) e nunca incluem o conteúdo do que você escreve.</p>
-        <p>Quando o escritório estiver veiculando anúncios no Google, o mesmo aceite passa a
-          carregar também a <strong style="color:var(--fg)">medição de conversões do Google
+        <p>O mesmo aceite carrega a <strong style="color:var(--fg)">medição de conversões do Google
           Ads</strong>, pelo mesmo script e pelo mesmo pedido de consentimento — ela serve para
-          identificar por qual anúncio você chegou ao site, e pode gravar cookies próprios. Fora
-          desse período não há anúncios em veiculação e essa medição não é carregada. O aviso de
-          cookies informa qual das duas situações está valendo no momento em que você decide.</p>
+          identificar por qual anúncio você chegou ao site e pode gravar cookies próprios.</p>
+        <p>O aceite também carrega o <strong style="color:var(--fg)">Pixel da Meta</strong>, usado
+          para medir visualizações de página e registrar o evento de contato quando alguém clica no
+          WhatsApp. O site não envia à Meta o texto da mensagem, nome, telefone, e-mail, área
+          jurídica escolhida ou documentos. O Pixel pode gravar cookies próprios, como
+          <code>_fbp</code> e <code>_fbc</code>, e relacionar a visita a anúncios veiculados no
+          Facebook e no Instagram conforme as políticas da Meta.</p>
         <p><strong style="color:var(--fg)">Se você recusar</strong>, nenhum script externo de
           medição é injetado, nenhum evento é enviado e o site continua funcionando integralmente.
           Recusar não bloqueia conteúdo, navegação, triagem nem canais de contato.</p>
@@ -241,10 +246,10 @@
         <p>A hospedagem deste site é feita pela Vercel Inc., que recebe os dados técnicos inerentes
           a qualquer acesso à internet, como endereço IP e identificação do navegador. Isso ocorre
           independentemente de consentimento, porque sem essa comunicação a página não é entregue.
-          As métricas são operadas pelo Google, por meio do Google Analytics 4 e, nos períodos de
-          veiculação de anúncios, também do Google Ads, e
-          <strong style="color:var(--fg)">somente depois do seu aceite</strong>. Os dois
-          provedores mantêm infraestrutura fora do Brasil, o que significa que dados de navegação
+          As métricas são operadas pelo Google, por meio do Google Analytics 4 e do Google Ads, e
+          pela Meta, por meio do Pixel da Meta. Essas ferramentas são carregadas
+          <strong style="color:var(--fg)">somente depois do seu aceite</strong>. Os dois provedores
+          de métricas mantêm infraestrutura fora do Brasil, o que significa que dados de navegação
           podem ser processados no exterior.</p>
         <p>Essas transferências ocorrem sob os termos contratuais e as cláusulas de proteção de dados
           publicados pelos próprios provedores, nas hipóteses do artigo 33 da LGPD. O escritório não

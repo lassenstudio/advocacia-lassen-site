@@ -159,7 +159,7 @@ window.LASSEN = {
     arquitetura: 'ga4',
     gtm: 'GTM-K7SS4RGS',
     ga4: 'G-S3Q6B2P3VT',
-    metaPixel: null,   // não fornecido
+    metaPixel: '2096482924279267',
 
     // ID da etiqueta do Google Ads. A conta 890-766-8866 foi concluída em
     // 27/08/2026 e usa faturamento manual. Ver README.md.

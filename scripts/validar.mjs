@@ -54,6 +54,7 @@ if (!['gtm', 'ga4', 'null', undefined].includes(arquitetura) && !/arquitetura:\s
   fail(`analytics.arquitetura inválida: ${arquitetura}`);
 if (arquitetura === 'gtm' && !/gtm:\s*'GTM-/.test(cfg)) fail('arquitetura "gtm" sem ID de contêiner');
 if (arquitetura === 'ga4' && !/ga4:\s*'G-/.test(cfg)) fail('arquitetura "ga4" sem ID de medição');
+if (!/metaPixel:\s*(?:null|'\d{10,20}')/.test(cfg)) fail('analytics.metaPixel deve ser null ou um ID numérico');
 for (const chave of ['telefoneExibicao', 'whatsapp', 'email', 'horario', 'urgencia'])
   if (!new RegExp(chave + ':').test(cfg)) fail(`config.js sem contato.${chave}`);
 for (const chave of ['home', 'criminal', 'familia', 'trabalhista', 'civel'])

@@ -80,20 +80,45 @@
     else document.head.appendChild(s);
   }
 
+  /* O Pixel da Meta é carregado diretamente, sem GTM, e somente depois do
+     aceite. Não usamos correspondência avançada nem enviamos dados digitados
+     pelo visitante: apenas PageView e o evento Contact descrito em track(). */
+  function carregarMetaPixel() {
+    var id = ANALYTICS.metaPixel;
+    if (!id || typeof window.fbq === 'function') return;
+
+    var fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+
+    injetarScript('https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', String(id));
+    fbq('track', 'PageView');
+  }
+
   /* Carrega EXATAMENTE UMA arquitetura de medição. Nunca GTM e GA4 direto
-     ao mesmo tempo: isso contabilizaria a mesma visita duas vezes. */
+     ao mesmo tempo: isso contabilizaria a mesma visita duas vezes. O Pixel da
+     Meta é independente dessa escolha, mas obedece ao mesmo consentimento. */
   function carregarMedicao() {
     if (medicaoAtiva) return;
     var modo = ANALYTICS.arquitetura;
     var id = modo === 'gtm' ? ANALYTICS.gtm : (modo === 'ga4' ? ANALYTICS.ga4 : null);
-    if (!modo || !id) return;                 // ID vazio: não carrega nada
+    var temGoogle = Boolean(modo && id);
+    var temMeta = Boolean(ANALYTICS.metaPixel);
+    if (!temGoogle && !temMeta) return;        // nenhum provedor configurado
     medicaoAtiva = true;
     consentConcedido();
 
-    if (modo === 'gtm') {
+    if (temGoogle && modo === 'gtm') {
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       injetarScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id));
-    } else {
+    } else if (temGoogle) {
       injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
       window.gtag('js', new Date());
       window.gtag('config', id);
@@ -102,13 +127,15 @@
          e o site continua medindo só a audiência. */
       if (ANALYTICS.googleAds) window.gtag('config', ANALYTICS.googleAds);
     }
+
+    carregarMetaPixel();
   }
 
-  /* Apaga os cookies que as ferramentas do Google costumam gravar. Usado ao
+  /* Apaga os cookies que Google e Meta costumam gravar no domínio. Usado ao
      revogar o consentimento, para que a recusa tenha efeito prático e não
      dependa de o visitante limpar o navegador manualmente. */
   function limparCookiesDeMedicao() {
-    var alvos = /^(_ga|_gid|_gat|_gcl_)/;
+    var alvos = /^(_ga|_gid|_gat|_gcl_|_fbp$|_fbc$)/;
     var host = window.location.hostname;
     var dominios = [host, '.' + host];
     var partes = host.split('.');
@@ -137,6 +164,12 @@
     if (lerPreferencia() !== ACEITO) return;
     var dados = params || {};
     try {
+      /* Para a Meta, só um contato efetivo é sinal de conversão. Não enviamos
+         texto, telefone, e-mail, área jurídica ou qualquer outro dado pessoal. */
+      if (ANALYTICS.metaPixel && typeof window.fbq === 'function' && evento === 'whatsapp_click') {
+        window.fbq('track', 'Contact');
+      }
+
       /* Cada arquitetura tem a sua sintaxe, e elas não são intercambiáveis.
          O gtag.js só reconhece comandos na forma gtag('event', nome, params);
          um objeto {event: nome} solto no dataLayer é sintaxe de GTM e seria
@@ -181,15 +214,17 @@
 
   /* O aviso só chega à tela com JavaScript ligado — no HTML ele nasce oculto.
      Isso permite que o texto descreva o que está de fato configurado, em vez
-     de uma frase genérica que envelhece. Com anúncios ativos o aceite deixa de
-     ser só audiência: passa a incluir medição de conversão e personalização do
-     Google Ads, e quem decide precisa ler isso antes de clicar. Sem ID de Ads,
-     vale o texto escrito no HTML, que fala apenas de métricas. */
-  if (banner && ANALYTICS.googleAds) {
+     de uma frase genérica que envelhece. Com Google Ads ou Meta ativos, o
+     aceite inclui medição publicitária, e quem decide precisa ler isso antes
+     de clicar. Sem esses IDs, vale o texto escrito no HTML, que fala apenas de
+     métricas de audiência. */
+  if (banner && (ANALYTICS.googleAds || ANALYTICS.metaPixel)) {
     var textoBanner = banner.querySelector('p');
     if (textoBanner) {
+      var provedores = ANALYTICS.googleAds && ANALYTICS.metaPixel ? 'Google e da Meta' :
+        (ANALYTICS.googleAds ? 'Google' : 'Meta');
       textoBanner.innerHTML = 'Este site usa métricas de audiência e medição de anúncios do ' +
-        'Google, carregadas <strong>somente</strong> se você aceitar. Recusar não limita nada ' +
+        provedores + ', carregadas <strong>somente</strong> se você aceitar. Recusar não limita nada ' +
         'no site. Detalhes na <a href="/politica-de-privacidade">Política de Privacidade</a>.';
     }
     var rotulos = { aceito: 'Aceitar', rejeitado: 'Recusar' };
