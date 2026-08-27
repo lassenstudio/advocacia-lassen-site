@@ -479,6 +479,28 @@
       if (previa) previa.textContent = montarMensagem();
     }
 
+    /* Pré-seleção da área pela URL. As páginas de área e de tema chamam a
+       triagem como /?triagem=criminal#triagem, para que quem já leu sobre um
+       assunto não recomece do zero. Só marca opção que existe no formulário:
+       valor desconhecido é ignorado e a triagem abre em branco. */
+    var alvo = (location.search.match(/[?&]triagem=([^&]*)/) || [])[1];
+    if (alvo) {
+      var areaPorChave = {
+        criminal: 'Criminal',
+        familia: 'Família e Sucessões',
+        trabalhista: 'Trabalhista',
+        civel: 'Cível',
+        empresarial: 'Empresarial'
+      };
+      var areaAlvo = areaPorChave[decodeURIComponent(alvo).toLowerCase()];
+      if (areaAlvo) {
+        var opcoes = triagem.querySelectorAll('input[name="area"]');
+        for (var i = 0; i < opcoes.length; i++) {
+          if (opcoes[i].value === areaAlvo) { opcoes[i].checked = true; break; }
+        }
+      }
+    }
+
     triagem.addEventListener('change', function (e) {
       if (!iniciada) {
         iniciada = true;

@@ -116,7 +116,15 @@ window.LASSEN = {
     familia: 'Olá! Vim pela página de Família e Sucessões em Araucária e gostaria de organizar um primeiro contato.',
     trabalhista: 'Olá! Vim pela página de Direito Trabalhista em Araucária e gostaria de organizar um primeiro contato.',
     civel: 'Olá! Vim pela página de Direito Cível em Araucária e gostaria de organizar um primeiro contato.',
-    empresarial: 'Olá! Vim pela página de Direito Empresarial em Araucária e gostaria de organizar um primeiro contato.'
+    empresarial: 'Olá! Vim pela página de Direito Empresarial em Araucária e gostaria de organizar um primeiro contato.',
+
+    // Páginas de tema. Seguem o mesmo padrão das áreas: identificam a origem
+    // do contato e não pedem relato do caso. As mesmas strings estão nos
+    // href das respectivas páginas.
+    pensaoAlimenticia: 'Olá! Vim pela página sobre pensão alimentícia no site da Advocacia Lassen e gostaria de organizar um primeiro contato.',
+    uniaoEstavel: 'Olá! Vim pela página sobre união estável no site da Advocacia Lassen e gostaria de organizar um primeiro contato.',
+    prisaoEmFlagrante: 'Olá! Vim pela página sobre prisão em flagrante no site da Advocacia Lassen e gostaria de organizar um primeiro contato.',
+    rescisaoIndireta: 'Olá! Vim pela página sobre rescisão indireta no site da Advocacia Lassen e gostaria de organizar um primeiro contato.'
   },
 
   /* -----------------------------------------------------------------------

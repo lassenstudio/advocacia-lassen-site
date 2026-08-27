@@ -20,6 +20,10 @@ advogado-civel-araucaria.html                 Área — Cível
 advogado-familia-araucaria.html               Área — Família e Sucessões
 advogado-trabalhista-araucaria.html           Área — Trabalhista
 advogado-empresarial-araucaria.html           Área — Empresarial
+prisao-em-flagrante-araucaria.html            Tema — Criminal
+pensao-alimenticia-araucaria.html             Tema — Família e Sucessões
+uniao-estavel-araucaria.html                  Tema — Família e Sucessões
+rescisao-indireta-araucaria.html              Tema — Trabalhista
 notas-juridicas.html                          Listagem das notas
 nota-*.html                                   Notas Jurídicas (6)
 politica-de-privacidade.html                  Política de Privacidade
@@ -33,6 +37,33 @@ As pastas `_memoria/`, `identidade/`, `marketing/`, `saidas/`, `scripts/`,
 `templates/`, `dados/`, `.claude/` e o `CLAUDE.md` são do workspace interno
 de marketing (MazyOS) que vive na mesma pasta. Não fazem parte do site e
 estão excluídas do deploy pelo `.vercelignore`.
+
+---
+
+## Como as páginas se ligam
+
+Três níveis, do mais amplo para o mais específico:
+
+```
+home  ──►  área (5)  ──►  tema (4)
+ ▲          │              │
+ └──────────┴──────────────┘   volta para a triagem da home
+```
+
+- A home lista as áreas em `#areas` e os temas em `#temas`. **Página de tema
+  sem link na home e na área correspondente vira página órfã** — foi o que
+  aconteceu com as quatro atuais até 27/08/2026, quando só o `sitemap.xml`
+  apontava para elas.
+- Cada página de área abre a caixa "Temas desta área" quando existe pelo menos
+  um tema dentro dela, e cita o tema no texto corrido da lista de situações
+  atendidas. Cível e Empresarial ainda não têm tema — a caixa não aparece.
+- O botão secundário das páginas internas leva a `/?triagem=<área>#triagem`.
+  O `site.js` lê esse parâmetro e já marca a área no formulário; valor
+  desconhecido é ignorado e a triagem abre em branco. As chaves aceitas são
+  `criminal`, `familia`, `trabalhista`, `civel` e `empresarial`.
+- Ao criar página de tema nova: link na home (`#temas`), link na área,
+  mensagem própria em `LASSEN.mensagens`, entrada no `sitemap.xml` e
+  `data-ev-local` próprio nos botões.
 
 ---
 

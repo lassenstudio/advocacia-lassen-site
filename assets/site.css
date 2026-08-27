@@ -345,17 +345,31 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   font-family: var(--sans); font-size: .88rem; font-weight: 700; letter-spacing: .14em;
   text-transform: uppercase; line-height: 1.1; color: var(--ivory);
 }
+/* A assinatura é subordinada ao nome e os dois precisam ler como um bloco só.
+   Sem line-height próprio ela herda o 1.7 do corpo do texto, o que abre quase
+   8px de folga dentro do lockup e solta uma linha da outra. */
 .brand-sub {
   display: block; font-family: var(--sans); font-size: .58rem; font-weight: 600;
   letter-spacing: .18em; text-transform: uppercase; color: var(--muted-2);
-  margin-top: .3rem;
+  line-height: 1.2; margin-top: .22rem;
+}
+
+/* Onde o menu vira painel sobra largura no cabeçalho, e o lockup pode assumir a
+   proporção certa: nome maior, assinatura menor. Antes acontecia o inverso — a
+   assinatura caía no piso de 12px dos rótulos em caixa alta e ficava 65px mais
+   larga que o nome, de modo que o olho lia primeiro "escritório e assessoria
+   jurídica" e só depois o nome do escritório. Acima de 1199px o cabeçalho volta
+   a disputar espaço com os seis itens de menu e o nome fica no tamanho base. */
+@media (max-width: 1199px) {
+  .brand-name { font-size: 1rem; letter-spacing: .13em; }
+  .brand-sub { font-size: .66rem; letter-spacing: .12em; }
 }
 /* Abaixo de 360px o nome em uma linha só não cabe ao lado do botão do menu.
    Em vez de deixá-lo quebrar de novo, a marca e o nome encolhem. A assinatura
    fica como está: ela pode quebrar em duas linhas sem estourar a faixa. */
 @media (max-width: 359px) {
   .brand img { width: 36px; height: 36px; }
-  .brand-name { font-size: .8rem; letter-spacing: .1em; }
+  .brand-name { font-size: .86rem; letter-spacing: .1em; }
 }
 
 .nav { display: flex; align-items: center; gap: 1.75rem; }
@@ -747,6 +761,45 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   }
   .area-card .a-go::after { content: "\2192"; font-size: 1.1rem; letter-spacing: 0; }
 }
+
+/* --- Páginas de tema ------------------------------------------------------
+   As áreas são cinco linhas largas; os temas são recortes dentro delas e
+   precisam de peso visual menor, senão a home passa a ter duas listas
+   competindo pela mesma atenção. Daí a grade compacta, que continua em
+   colunas mesmo no desktop em vez de virar lista de linhas. */
+
+.temas {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft);
+}
+.tema-card {
+  background: var(--bg); padding: clamp(1.35rem, 2.2vw, 1.85rem);
+  display: flex; flex-direction: column; gap: .55rem;
+  text-decoration: none; color: inherit;
+  transition: background-color .3s;
+}
+.tema-card:hover { background: var(--surface); }
+.tema-card:hover h3 { color: var(--accent); }
+.tema-card .t-cat {
+  font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent);
+}
+.tema-card h3 { font-size: 1.14rem; transition: color .25s; }
+.tema-card p { color: var(--fg-muted); font-size: .88rem; margin: 0; line-height: 1.7; }
+.tema-card .a-go {
+  margin-top: auto; padding-top: .9rem;
+  font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Linha de expectativa logo abaixo dos botões do topo das páginas internas:
+   horário real do escritório e o que a primeira conversa é. Fica junto do
+   botão de propósito — é ali que a dúvida aparece. */
+.cta-note {
+  margin-top: 1rem; max-width: 62ch;
+  color: var(--fg-dim); font-size: .87rem; line-height: 1.7;
+}
+.cta-note strong { color: var(--fg-muted); font-weight: 600; }
 
 /* --- Explorador (accordion) ---------------------------------------------- */
 
@@ -1380,7 +1433,9 @@ body.consent-aberto .wa-float { display: none; }
 /* No toque, os rótulos em caixa alta ficam com piso de 12px e os alvos
    clicáveis com 44px de altura mínima, conforme o briefing de mobile. */
 @media (max-width: 1023px) {
-  .brand-sub { font-size: .75rem; letter-spacing: .08em; }
+  /* .brand-sub ficava aqui, no piso de 12px. Saiu: ela não é rótulo de
+     conteúdo nem alvo de toque — é a segunda linha do lockup, e o nome
+     acessível do link já vem do aria-label. Tamanho dela: bloco acima. */
   .eyebrow,
   .sec-label,
   .note-cat,
