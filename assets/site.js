@@ -484,87 +484,104 @@
     });
   }
 
-  /* =======================================================================
-     6. TRIAGEM
-     -----------------------------------------------------------------------
-     Nada é armazenado nem enviado: as escolhas apenas montam o texto inicial
-     da conversa no WhatsApp, que o visitante ainda pode editar ou apagar.
-     ======================================================================= */
+  /* TRIAGEM — um cartão por pergunta, com percurso adaptado à resposta. */
   var triagem = document.getElementById('triagem');
   if (triagem) {
     var previa = document.getElementById('triagem-previa');
     var enviar = document.getElementById('triagem-enviar');
+    var voltar = document.getElementById('triagem-voltar');
+    var reiniciar = document.getElementById('triagem-reiniciar');
+    var contador = document.getElementById('triagem-contador');
+    var progresso = document.getElementById('triagem-progresso');
+    var urgente = document.getElementById('triagem-urgente');
+    var perguntaPrazo = document.getElementById('triagem-prazo-pergunta');
+    var atual = 'area';
+    var historico = [];
     var iniciada = false;
+    var passos = ['area', 'momento', 'prazo', 'unidade', 'resumo'];
 
     function valorDe(nome) {
       var campo = triagem.querySelector('input[name="' + nome + '"]:checked');
       return campo ? campo.value : '';
     }
-
     function montarMensagem() {
       var partes = [MENSAGENS.home || 'Olá! Vim pelo site da Advocacia Lassen e gostaria de organizar um primeiro contato.'];
-      var area = valorDe('area');
-      var momento = valorDe('momento');
-      var prazo = valorDe('prazo');
-      var unidade = valorDe('unidade');
+      var area = valorDe('area'), momento = valorDe('momento'), prazo = valorDe('prazo'), unidade = valorDe('unidade');
       if (area) partes.push('Assunto: ' + area);
       if (momento) partes.push('Momento: ' + momento);
-      if (prazo) partes.push('Prazo, audiência ou urgência: ' + prazo);
+      if (momento !== 'Busco planejamento preventivo' && prazo) partes.push('Prazo, audiência ou urgência: ' + prazo);
       if (unidade) partes.push('Preferência de atendimento: ' + unidade);
       return partes.join('\n');
     }
-
-    function atualizar() {
-      if (previa) previa.textContent = montarMensagem();
+    function exibir(nome) {
+      atual = nome;
+      triagem.querySelectorAll('.triage-step').forEach(function (step) {
+        var ativo = step.getAttribute('data-step') === nome;
+        step.hidden = !ativo;
+        step.classList.toggle('is-active', ativo);
+      });
+      var indice = passos.indexOf(nome);
+      var preventivo = valorDe('momento') === 'Busco planejamento preventivo';
+      var total = preventivo ? 3 : 4;
+      var posicao = preventivo && nome === 'unidade' ? 3 : indice + 1;
+      contador.textContent = nome === 'resumo' ? 'Revise suas respostas' : 'Pergunta ' + posicao + ' de ' + total;
+      progresso.style.width = (nome === 'resumo' ? 100 : posicao / (total + 1) * 100) + '%';
+      voltar.hidden = historico.length === 0;
+      reiniciar.hidden = nome !== 'resumo';
+      if (nome === 'prazo') {
+        perguntaPrazo.textContent = valorDe('area') === 'Criminal'
+          ? 'Há prisão, audiência ou prazo próximo?'
+          : 'Existe prazo, audiência ou outra urgência?';
+        urgente.hidden = valorDe('prazo') !== 'Sim';
+      }
+      if (nome === 'resumo') previa.textContent = montarMensagem();
     }
+    function proximo(nome) { historico.push(atual); exibir(nome); }
 
-    /* Pré-seleção da área pela URL. As páginas de área e de tema chamam a
-       triagem como /?triagem=criminal#triagem, para que quem já leu sobre um
-       assunto não recomece do zero. Só marca opção que existe no formulário:
-       valor desconhecido é ignorado e a triagem abre em branco. */
     var alvo = (location.search.match(/[?&]triagem=([^&]*)/) || [])[1];
     if (alvo) {
-      var areaPorChave = {
-        criminal: 'Criminal',
-        familia: 'Família e Sucessões',
-        trabalhista: 'Trabalhista',
-        civel: 'Cível',
-        empresarial: 'Empresarial'
-      };
+      var areaPorChave = { criminal: 'Criminal', familia: 'Família e Sucessões', trabalhista: 'Trabalhista', civel: 'Cível', empresarial: 'Empresarial' };
       var areaAlvo = areaPorChave[decodeURIComponent(alvo).toLowerCase()];
       if (areaAlvo) {
-        var opcoes = triagem.querySelectorAll('input[name="area"]');
-        for (var i = 0; i < opcoes.length; i++) {
-          if (opcoes[i].value === areaAlvo) { opcoes[i].checked = true; break; }
-        }
+        var preselecionada = triagem.querySelector('input[name="area"][value="' + areaAlvo + '"]');
+        if (preselecionada) { preselecionada.checked = true; historico.push('area'); atual = 'momento'; }
       }
     }
+    exibir(atual);
 
     triagem.addEventListener('change', function (e) {
-      if (!iniciada) {
-        iniciada = true;
-        track('triage_started');
+      if (!e.target || e.target.type !== 'radio') return;
+      if (!iniciada) { iniciada = true; track('triage_started'); }
+      var nome = e.target.name;
+      if (nome === 'area') proximo('momento');
+      else if (nome === 'momento') {
+        if (e.target.value === 'Busco planejamento preventivo') {
+          triagem.querySelectorAll('input[name="prazo"]').forEach(function (input) { input.checked = false; });
+          proximo('unidade');
+        } else proximo('prazo');
       }
-      if (e.target && e.target.name === 'unidade') {
+      else if (nome === 'prazo') {
+        urgente.hidden = e.target.value !== 'Sim';
+        if (e.target.value === 'Sim') {
+          window.setTimeout(function () { if (atual === 'prazo') proximo('unidade'); }, 1100);
+        } else proximo('unidade');
+      }
+      else if (nome === 'unidade') {
         track('unit_selected', { label: e.target.value, local: 'triagem' });
+        proximo('resumo');
       }
-      atualizar();
     });
-
-    atualizar();
-
-    if (enviar) {
-      enviar.addEventListener('click', function () {
-        track('triage_completed', {
-          area: valorDe('area'),
-          momento: valorDe('momento'),
-          prazo: valorDe('prazo'),
-          unidade: valorDe('unidade')
-        });
-        track('whatsapp_click', { local: 'triagem' });
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(montarMensagem()), '_blank', 'noopener,noreferrer');
-      });
-    }
+    voltar.addEventListener('click', function () { if (historico.length) exibir(historico.pop()); });
+    reiniciar.addEventListener('click', function () {
+      triagem.querySelectorAll('input[type="radio"]').forEach(function (input) { input.checked = false; });
+      historico = []; exibir('area');
+    });
+    if (enviar) enviar.addEventListener('click', function () {
+      if (atual !== 'resumo') return;
+      track('triage_completed', { area: valorDe('area'), momento: valorDe('momento'), prazo: valorDe('prazo'), unidade: valorDe('unidade') });
+      track('whatsapp_click', { local: 'triagem' });
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(montarMensagem()), '_blank', 'noopener,noreferrer');
+    });
   }
 
   /* --- Ano corrente no rodapé -------------------------------------------- */

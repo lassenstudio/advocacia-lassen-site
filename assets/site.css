@@ -1507,3 +1507,49 @@ body.consent-aberto .wa-float { display: none; }
   body { background: #fff; color: #111; }
   .band-dark, .band-light, .band-paper, .band-gold, .hero, .site-footer { background: #fff !important; color: #111 !important; }
 }
+
+
+/* Refinamento tipográfico e da marca — preserva a composição original. */
+:root {
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --ghost-fill: rgba(240, 238, 232, .81);
+  --stroke-ghost: rgba(240, 238, 232, .91);
+}
+body { letter-spacing: .005em; }
+h1, h2, h3, h4 { letter-spacing: -.025em; }
+.brand img { filter: brightness(0) invert(1); }
+.brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: .085em; }
+.brand-sub { font-family: var(--sans); font-size: .58rem; letter-spacing: .135em; }
+.hero h1 { line-height: .99; }
+.hero .hero-ghost { text-shadow: none; }
+.years-badge { background: #cda851; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+.years-badge .yb-label, .years-badge .yb-unit { font-family: var(--sans); font-size: .58rem; line-height: 1.25; letter-spacing: .11em; }
+.years-badge .yb-label, .years-badge .yb-unit { font-size: .66rem; letter-spacing: .07em; }
+.years-badge .yb-num { font-family: var(--serif); font-weight: 600; font-size: clamp(1.85rem, 2.7vw, 2.35rem); line-height: 1; margin-top: .2rem; }
+
+/* Triagem em cartões sequenciais. */
+.triage { border-color: rgba(205,168,81,.32); background: var(--surface); box-shadow: 0 20px 55px rgba(0,0,0,.14); }
+.triage-head { padding-bottom: 1.25rem; }
+.triage-progress { height: 3px; background: var(--hairline); margin: 1.35rem 0 .6rem; overflow: hidden; }
+.triage-progress span { display: block; width: 20%; height: 100%; background: var(--accent); transition: width .25s ease; }
+.triage-counter { color: var(--accent) !important; font-size: .69rem !important; text-transform: uppercase; letter-spacing: .15em; }
+.triage-step[hidden] { display: none !important; }
+.triage-step { animation: triage-appear .28s ease both; }
+@keyframes triage-appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.triage fieldset { min-height: 265px; border-bottom: 0; }
+.triage legend { font-family: var(--serif); font-weight: 500; font-size: clamp(1.55rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -.02em; text-transform: none; color: var(--fg); margin-bottom: 1.25rem; }
+.triage .opt-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem; }
+.triage .opt span { min-height: 58px; padding: .85rem 1rem; background: var(--surface-2); border-color: var(--hairline); font-size: .9rem; line-height: 1.3; }
+.triage .opt span::after { content: "→"; font-size: 1.05rem; }
+.triage .opt:hover span { border-color: var(--accent); color: var(--fg); }
+.triage .opt input:checked + span::after { content: "✓"; }
+.triage-urgent { border-left: 2px solid var(--accent); padding: .6rem .85rem; margin: 1.2rem 0 0; background: var(--accent-wash); color: var(--fg); font-size: .85rem; }
+.triage-urgent a { color: var(--accent-strong); font-weight: 700; }
+.triage-urgent[hidden] { display: none; }
+.triage-controls { display: flex; justify-content: space-between; gap: 1rem; padding: 0 clamp(1.5rem,3vw,2.2rem) 1.4rem; }
+.triage-controls button { background: none; border: 0; color: var(--fg-muted); padding: .5rem 0; font-size: .75rem; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 4px; }
+.triage-controls button:hover { color: var(--accent-strong); }
+.triage-controls button[hidden] { display: none; }
+.triage .triage-foot { padding-top: 1.7rem; }
+@media (max-width: 600px) { .triage .opt-grid { grid-template-columns: 1fr; } .brand-name { font-size: .98rem; } }

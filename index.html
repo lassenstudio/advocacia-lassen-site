@@ -33,6 +33,9 @@
 <link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 
 <script type="application/ld+json">
@@ -88,6 +91,7 @@
       "sameAs": [
         "https://www.facebook.com/advocacialassen",
         "https://www.instagram.com/advlassen/",
+        "https://www.linkedin.com/in/advocacia-lassen-897757439/",
         "https://www.google.com/maps?cid=5347423888633444923"
       ]
     },
@@ -983,56 +987,72 @@
         <div class="triage reveal" id="triagem">
           <div class="triage-head">
             <p class="eyebrow no-dash">Triagem inicial</p>
-            <p>Quatro perguntas rápidas para organizar o primeiro contato.</p>
+            <p>Responda uma pergunta por vez. Ao final, você poderá revisar as escolhas antes de abrir o WhatsApp.</p>
+            <div class="triage-progress" aria-hidden="true"><span id="triagem-progresso"></span></div>
+            <p class="triage-counter" id="triagem-contador" aria-live="polite">Pergunta 1 de 4</p>
           </div>
 
-          <fieldset>
-            <legend>1. Qual é a área?</legend>
-            <div class="opt-grid">
-              <label class="opt"><input type="radio" name="area" value="Criminal"><span>Criminal</span></label>
-              <label class="opt"><input type="radio" name="area" value="Família e Sucessões"><span>Família e Sucessões</span></label>
-              <label class="opt"><input type="radio" name="area" value="Trabalhista"><span>Trabalhista</span></label>
-              <label class="opt"><input type="radio" name="area" value="Cível"><span>Cível</span></label>
-              <label class="opt"><input type="radio" name="area" value="Empresarial"><span>Empresarial</span></label>
-              <label class="opt"><input type="radio" name="area" value="Ainda não sei"><span>Ainda não sei</span></label>
+          <div class="triage-step is-active" data-step="area">
+            <fieldset>
+              <legend>Qual é a área relacionada ao seu assunto?</legend>
+              <div class="opt-grid">
+                <label class="opt"><input type="radio" name="area" value="Criminal"><span>Criminal</span></label>
+                <label class="opt"><input type="radio" name="area" value="Família e Sucessões"><span>Família e Sucessões</span></label>
+                <label class="opt"><input type="radio" name="area" value="Trabalhista"><span>Trabalhista</span></label>
+                <label class="opt"><input type="radio" name="area" value="Cível"><span>Cível</span></label>
+                <label class="opt"><input type="radio" name="area" value="Empresarial"><span>Empresarial</span></label>
+                <label class="opt"><input type="radio" name="area" value="Ainda não sei"><span>Ainda não sei</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="triage-step" data-step="momento" hidden>
+            <fieldset>
+              <legend>Em qual momento você está?</legend>
+              <div class="opt-grid">
+                <label class="opt"><input type="radio" name="momento" value="Preciso de orientação agora"><span>Preciso de orientação agora</span></label>
+                <label class="opt"><input type="radio" name="momento" value="Quero avaliar os próximos passos"><span>Quero avaliar os próximos passos</span></label>
+                <label class="opt"><input type="radio" name="momento" value="Busco planejamento preventivo"><span>Busco planejamento preventivo</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="triage-step" data-step="prazo" hidden>
+            <fieldset>
+              <legend id="triagem-prazo-pergunta">Existe prazo, audiência, prisão ou urgência?</legend>
+              <div class="opt-grid">
+                <label class="opt"><input type="radio" name="prazo" value="Sim"><span>Sim</span></label>
+                <label class="opt"><input type="radio" name="prazo" value="Não"><span>Não</span></label>
+                <label class="opt"><input type="radio" name="prazo" value="Não sei informar"><span>Não sei informar</span></label>
+              </div>
+              <p class="triage-urgent" id="triagem-urgente" hidden>Se houver prisão, audiência ou prazo imediato, ligue para <a href="tel:+5541995826841">(41) 99582-6841</a>.</p>
+            </fieldset>
+          </div>
+
+          <div class="triage-step" data-step="unidade" hidden>
+            <fieldset>
+              <legend>Como prefere ser atendido?</legend>
+              <div class="opt-grid">
+                <label class="opt"><input type="radio" name="unidade" value="Unidade Costeira (sede)"><span>Costeira (sede)</span></label>
+                <label class="opt"><input type="radio" name="unidade" value="Unidade Capela Velha"><span>Capela Velha</span></label>
+                <label class="opt"><input type="radio" name="unidade" value="Atendimento digital"><span>Atendimento digital</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="triage-step" data-step="resumo" hidden>
+            <div class="triage-foot">
+              <p class="eyebrow no-dash">Suas respostas</p>
+              <p class="triage-note">Nenhuma informação é armazenada aqui. As escolhas apenas preparam uma mensagem inicial para o WhatsApp.</p>
+              <p class="cl-label">Mensagem que será aberta</p>
+              <p class="triage-preview" id="triagem-previa"></p>
+              <button class="btn btn--gold btn--block" type="button" id="triagem-enviar">Conversar no WhatsApp</button>
             </div>
-          </fieldset>
+          </div>
 
-          <fieldset>
-            <legend>2. Em qual momento você está?</legend>
-            <div class="opt-grid">
-              <label class="opt"><input type="radio" name="momento" value="Preciso de orientação agora"><span>Preciso de orientação agora</span></label>
-              <label class="opt"><input type="radio" name="momento" value="Quero avaliar os próximos passos"><span>Quero avaliar os próximos passos</span></label>
-              <label class="opt"><input type="radio" name="momento" value="Busco planejamento preventivo"><span>Busco planejamento preventivo</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>3. Existe prazo, audiência, prisão ou urgência?</legend>
-            <div class="opt-grid">
-              <label class="opt"><input type="radio" name="prazo" value="Sim"><span>Sim</span></label>
-              <label class="opt"><input type="radio" name="prazo" value="Não"><span>Não</span></label>
-              <label class="opt"><input type="radio" name="prazo" value="Não sei informar"><span>Não sei informar</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>4. Qual unidade prefere?</legend>
-            <div class="opt-grid">
-              <label class="opt"><input type="radio" name="unidade" value="Unidade Costeira (sede)"><span>Costeira (sede)</span></label>
-              <label class="opt"><input type="radio" name="unidade" value="Unidade Capela Velha"><span>Capela Velha</span></label>
-              <label class="opt"><input type="radio" name="unidade" value="Atendimento digital"><span>Atendimento digital</span></label>
-            </div>
-          </fieldset>
-
-          <div class="triage-foot">
-            <p class="triage-note">Nenhuma informação é armazenada aqui. Suas escolhas apenas preparam
-              uma mensagem inicial para o WhatsApp.</p>
-
-            <p class="cl-label">Mensagem que será aberta</p>
-            <p class="triage-preview" id="triagem-previa"></p>
-
-            <button class="btn btn--gold btn--block" type="button" id="triagem-enviar">Conversar no WhatsApp</button>
+          <div class="triage-controls">
+            <button class="triage-back" type="button" id="triagem-voltar" hidden>← Voltar à pergunta anterior</button>
+            <button class="triage-restart" type="button" id="triagem-reiniciar" hidden>Recomeçar</button>
           </div>
         </div>
       </div>
@@ -1070,6 +1090,9 @@
           </a>
           <a href="https://www.instagram.com/advlassen/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Advocacia Lassen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/advocacia-lassen-897757439/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da Advocacia Lassen">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.75H4.98V9.2h2.95v9.55ZM6.45 7.89a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42Zm12.3 10.86H15.8V14.1c0-1.11-.02-2.54-1.55-2.54-1.55 0-1.79 1.21-1.79 2.46v4.73H9.52V9.2h2.82v1.3h.04c.39-.74 1.35-1.52 2.78-1.52 2.98 0 3.59 1.96 3.59 4.51v5.26Z"/></svg>
           </a>
         </div>
       </div>
