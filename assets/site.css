@@ -1323,6 +1323,8 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .footer-legal .link-btn { color: var(--muted-2); font-size: .8rem; text-decoration: none; }
 .footer-legal a:hover,
 .footer-legal .link-btn:hover { color: var(--gold-light); }
+.footer-bottom .site-credit a { color: var(--gold-light); text-decoration: underline; text-underline-offset: .18em; }
+.footer-bottom .site-credit a:hover { color: #fff; }
 
 /* Botão com aparência de link: o controle de preferências de cookies precisa
    ser botão de verdade (ele não navega), mas pertence visualmente à linha de
