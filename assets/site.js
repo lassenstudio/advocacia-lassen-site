@@ -16,8 +16,6 @@
 
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
-    var aba = window.open('', '_blank');
-    if (aba) aba.opener = null;
     var parametros = new URLSearchParams(window.location.search);
     var dados = { pagina: window.location.pathname };
     if (medicaoAtiva) {
@@ -27,20 +25,14 @@
         if (parametros.has(par[0])) dados[par[1]] = parametros.get(par[0]);
       });
     }
-    var controlador = new AbortController();
-    var tempo = window.setTimeout(function () { controlador.abort(); }, 1800);
     fetch('https://app.lassenhub.tech/api/cliques', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dados), signal: controlador.signal
-    }).then(function (resposta) { return resposta.ok ? resposta.json() : null; })
-      .catch(function () { return null; })
-      .then(function (resultado) {
-        window.clearTimeout(tempo);
-        var texto = mensagem + (resultado && resultado.token ? ' #LH' + resultado.token : '');
-        var url = destino + '?text=' + encodeURIComponent(texto);
-        if (aba && !aba.closed) aba.location.replace(url);
-        else window.location.href = url;
-      });
+      body: JSON.stringify(dados), keepalive: true
+    }).catch(function () {});
+    var url = destino + '?text=' + encodeURIComponent(mensagem);
+    var aba = window.open(url, '_blank');
+    if (aba) aba.opener = null;
+    else window.location.href = url;
   }
 
   /* =======================================================================
