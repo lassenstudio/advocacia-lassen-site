@@ -3,7 +3,7 @@
    JavaScript mínimo: navegação, revelação suave, FAQ nativo (details),
    triagem que apenas monta uma mensagem de WhatsApp, consentimento de
    cookies e eventos de medição.
-   Nenhum dado do visitante é armazenado ou enviado a servidores próprios.
+   O clique no WhatsApp registra apenas a origem no Lassen Hub.
    ========================================================================= */
 (function () {
   'use strict';
@@ -13,6 +13,35 @@
   var ANALYTICS = CFG.analytics || {};
   var MENSAGENS = CFG.mensagens || {};
   var WA = CONTATO.whatsapp || '554195826841';
+
+  function abrirWhatsappComOrigem(mensagem) {
+    var destino = 'https://wa.me/' + WA;
+    var aba = window.open('', '_blank');
+    if (aba) aba.opener = null;
+    var parametros = new URLSearchParams(window.location.search);
+    var dados = { pagina: window.location.pathname };
+    if (medicaoAtiva) {
+      [['gclid', 'gclid'], ['fbclid', 'fbclid'], ['utm_source', 'utmSource'],
+       ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'],
+       ['utm_term', 'utmTerm'], ['utm_content', 'utmContent']].forEach(function (par) {
+        if (parametros.has(par[0])) dados[par[1]] = parametros.get(par[0]);
+      });
+    }
+    var controlador = new AbortController();
+    var tempo = window.setTimeout(function () { controlador.abort(); }, 1800);
+    fetch('https://app.lassenhub.tech/api/cliques', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados), signal: controlador.signal
+    }).then(function (resposta) { return resposta.ok ? resposta.json() : null; })
+      .catch(function () { return null; })
+      .then(function (resultado) {
+        window.clearTimeout(tempo);
+        var texto = mensagem + (resultado && resultado.token ? ' #LH' + resultado.token : '');
+        var url = destino + '?text=' + encodeURIComponent(texto);
+        if (aba && !aba.closed) aba.location.replace(url);
+        else window.location.href = url;
+      });
+  }
 
   /* =======================================================================
      1. CONSENTIMENTO
@@ -205,6 +234,16 @@
     if (alvo.dataset.evLabel) params.label = alvo.dataset.evLabel;
     if (alvo.dataset.evLocal) params.local = alvo.dataset.evLocal;
     track(alvo.dataset.ev, params);
+  });
+
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
+    if (!link || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var url;
+    try { url = new URL(link.href); } catch (erro) { return; }
+    if (url.hostname !== 'wa.me' || url.pathname !== '/' + WA) return;
+    e.preventDefault();
+    abrirWhatsappComOrigem(url.searchParams.get('text') || MENSAGENS.home || 'Olá! Vim pelo site da Advocacia Lassen.');
   });
 
   /* =======================================================================
@@ -580,7 +619,7 @@
       if (atual !== 'resumo') return;
       track('triage_completed', { area: valorDe('area'), momento: valorDe('momento'), prazo: valorDe('prazo'), unidade: valorDe('unidade') });
       track('whatsapp_click', { local: 'triagem' });
-      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(montarMensagem()), '_blank', 'noopener,noreferrer');
+      abrirWhatsappComOrigem(montarMensagem());
     });
   }
 
