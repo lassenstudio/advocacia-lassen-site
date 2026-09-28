@@ -12,7 +12,7 @@
   var CONTATO = CFG.contato || {};
   var ANALYTICS = CFG.analytics || {};
   var MENSAGENS = CFG.mensagens || {};
-  var WA = CONTATO.whatsapp || '5541995826841';
+  var WA = CONTATO.whatsapp || '554195826841';
 
   /* =======================================================================
      1. CONSENTIMENTO

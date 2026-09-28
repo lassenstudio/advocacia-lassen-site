@@ -184,7 +184,7 @@ for (const f of files) {
   // encodeURIComponent preserva ! ' ( ) * - . _ ~ — o que não pode sobrar é
   // espaço bruto ou caractere acentuado.
   for (const [, url] of html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)) {
-    if (!url.startsWith('https://wa.me/5541995826841')) fail('WhatsApp com número diferente do oficial: ' + url);
+    if (!url.startsWith('https://wa.me/554195826841')) fail('WhatsApp com número diferente do oficial: ' + url);
     if (!/\?text=/.test(url)) fail('link de WhatsApp sem mensagem: ' + url);
     else if (/[\sÀ-ɏ]/.test(url.split('?text=')[1])) fail('mensagem de WhatsApp não codificada: ' + url);
   }
@@ -249,7 +249,7 @@ for (const f of files) {
   }
 
   /* --- dados oficiais obrigatórios --- */
-  if (!/5541995826841/.test(html)) fail('sem link de WhatsApp');
+  if (!/554195826841/.test(html)) fail('sem link de WhatsApp');
   if (!/09h\s*(às|as)\s*17h/.test(html)) warn('não menciona o horário 09h às 17h');
 
   if (!indexavel) warn('página marcada como noindex — conferir se está fora do sitemap');

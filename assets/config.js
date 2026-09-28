@@ -28,12 +28,12 @@ window.LASSEN = {
   },
 
   contato: {
-    telefoneExibicao: '(41) 99582-6841',
-    telefoneLink: '+5541995826841',
-    whatsapp: '5541995826841',
+    telefoneExibicao: '(41) 9582-6841',
+    telefoneLink: '+554195826841',
+    whatsapp: '554195826841',
     email: 'advlassen@gmail.com',
     horario: 'Segunda a sexta-feira, das 09h às 17h.',
-    urgencia: 'Em caso de urgência, ligue para (41) 99582-6841.'
+    urgencia: 'Em caso de urgência, ligue para (41) 9582-6841.'
   },
 
   // Quadro de advogados. "cargo" e "qualificacao" são os textos exatos
