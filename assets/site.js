@@ -401,12 +401,19 @@
       toggle.setAttribute('aria-expanded', String(!aberto));
       nav.setAttribute('data-open', String(!aberto));
       document.body.style.overflow = aberto ? '' : 'hidden';
+      /* O botão vem depois dos links no HTML: sem isto, quem navega pelo
+         teclado abriria o painel e o Tab seguiria para a página. */
+      var primeiro = !aberto && nav.querySelector('a');
+      if (primeiro) primeiro.focus();
     });
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') fecharMenu();
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') fecharMenu();
+      if (e.key !== 'Escape') return;
+      var focoNoMenu = nav.contains(document.activeElement);
+      fecharMenu();
+      if (focoNoMenu) toggle.focus();
     });
     window.addEventListener('resize', function () {
       /* Mesmo corte do CSS: acima dele o menu volta a ser barra e o painel
@@ -429,6 +436,33 @@
     Array.prototype.forEach.call(reveals, function (el) { ro.observe(el); });
   } else {
     Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-visible'); });
+  }
+
+  /* --- Carrosséis no celular --------------------------------------------- *
+   * A linha do tempo e as notas viram faixas roláveis no celular (só CSS).
+   * Enquanto rolam, ganham foco pelo teclado e nome para leitor de tela;
+   * quando voltam a ser grade, perdem os dois para não poluir a navegação. */
+  var carrosseis = document.querySelectorAll('[data-carrossel]');
+  function ajustarCarrosseis() {
+    Array.prototype.forEach.call(carrosseis, function (el) {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', el.getAttribute('data-carrossel'));
+      } else {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    });
+  }
+  if (carrosseis.length) {
+    ajustarCarrosseis();
+    var esperaCarrossel;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(esperaCarrossel);
+      esperaCarrossel = window.setTimeout(ajustarCarrosseis, 150);
+    });
   }
 
   /* =======================================================================

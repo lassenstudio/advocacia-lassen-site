@@ -413,9 +413,15 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
     flex-direction: column; align-items: stretch; justify-content: flex-start;
     gap: 0; padding: 1.25rem var(--pad) 5rem;
     background: var(--ink); overflow-y: auto;
-    transform: translateX(100%); transition: transform .3s ease;
+    transform: translateX(100%);
+    /* Fechado, o painel some também do Tab e do leitor de tela; a visibilidade
+       só muda depois do deslize, para a animação de saída continuar visível. */
+    visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s;
   }
-  .nav[data-open="true"] { transform: translateX(0); }
+  .nav[data-open="true"] {
+    transform: translateX(0);
+    visibility: visible; transition: transform .3s ease, visibility 0s;
+  }
   .nav a {
     font-family: var(--serif); font-size: 1.25rem; color: var(--ivory);
     letter-spacing: .02em; text-transform: none;
@@ -1511,15 +1517,45 @@ body.consent-aberto .wa-float { display: none; }
 }
 
 
-/* Refinamento tipográfico e da marca — preserva a composição original. */
-:root {
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
-  --ghost-fill: rgba(240, 238, 232, .81);
-  --stroke-ghost: rgba(240, 238, 232, .91);
+/* Refinamento tipográfico e da marca — preserva a composição original.
+
+   Fontes servidas pelo próprio site, sem Google Fonts: nenhum pedido sai
+   para terceiros antes do aceite de cookies, e as páginas internas — que
+   antes ficavam no Georgia e na fonte do sistema — passam a ter a mesma
+   tipografia da home. Fraunces (serifada variável, com eixo de tamanho
+   óptico) nos títulos; Geist (sans variável) no corpo e na interface. Só o
+   recorte latino, que cobre o português inteiro.
+
+   As faces "Reserva" seguram o layout enquanto a fonte chega: Georgia e
+   Arial redimensionadas para ocupar a mesma largura média, o que evita o
+   salto de linha quando a troca acontece. */
+@font-face {
+  font-family: "Fraunces"; font-style: normal; font-weight: 300 600; font-display: swap;
+  src: url("fonts/fraunces-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-body { letter-spacing: .005em; }
-h1, h2, h3, h4 { letter-spacing: -.025em; }
+@font-face {
+  font-family: "Fraunces"; font-style: italic; font-weight: 300 600; font-display: swap;
+  src: url("fonts/fraunces-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist"; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url("fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { font-family: "Fraunces Reserva"; src: local("Georgia"); size-adjust: 88%; }
+@font-face { font-family: "Geist Reserva"; src: local("Arial"); size-adjust: 100.6%; }
+
+:root {
+  --serif: "Fraunces", "Fraunces Reserva", Georgia, "Times New Roman", serif;
+  --sans: "Geist", "Geist Reserva", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  /* A terceira linha do título perdeu o contorno (ver Camada 2026): fica só
+     o preenchimento, que a .70 rende 8.6:1 sobre a tinta. */
+  --ghost-fill: rgba(240, 238, 232, .70);
+}
+body { letter-spacing: 0; }
+h1, h2, h3, h4 { letter-spacing: -.02em; }
 .brand img { filter: brightness(0) invert(1); }
 .brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: .085em; }
 .brand-sub { font-family: var(--sans); font-size: .58rem; letter-spacing: .135em; }
@@ -1555,3 +1591,322 @@ h1, h2, h3, h4 { letter-spacing: -.025em; }
 .triage-controls button[hidden] { display: none; }
 .triage .triage-foot { padding-top: 1.7rem; }
 @media (max-width: 600px) { .triage .opt-grid { grid-template-columns: 1fr; } .brand-name { font-size: .98rem; } }
+
+
+/* =========================================================================
+   CAMADA 2026 — tipografia variável, chamadas de contato e acabamento
+   -------------------------------------------------------------------------
+   Tudo o que vem abaixo é acréscimo: a composição das seções continua a
+   mesma. Os efeitos de movimento só existem para quem não pediu menos
+   movimento, e os recursos novos de CSS (linha do tempo de rolagem,
+   transição entre páginas, :has) degradam para o estado estático onde o
+   navegador não os conhece.
+   ========================================================================= */
+
+/* --- Tipografia ---------------------------------------------------------- */
+
+h1, h2, h3, h4 { font-optical-sizing: auto; text-wrap: balance; }
+p, li, .lead { text-wrap: pretty; }
+.sec-title,
+.section-head h2,
+.page-head h1,
+.highlight h2 { font-weight: 380; }
+.sec-title em,
+.section-head em { font-weight: 360; }
+/* O nome do escritório no cabeçalho: a Fraunces é mais larga que a serifada
+   anterior, e o cabeçalho completo já trabalha no limite em 1200px. */
+.brand-name { font-size: 1.02rem; font-weight: 560; letter-spacing: .075em; }
+@media (max-width: 1199px) { .brand-name { font-size: 1rem; letter-spacing: .07em; } }
+@media (max-width: 600px)  { .brand-name { font-size: .95rem; } }
+@media (max-width: 359px)  { .brand-name { font-size: .84rem; letter-spacing: .05em; } }
+
+::selection { background: rgba(205, 168, 81, .88); color: #0b0b0b; }
+
+/* --- Capa ---------------------------------------------------------------- */
+
+/* Um brilho dourado muito baixo atrás dos retratos dá profundidade à tinta
+   sem competir com o texto. */
+.hero {
+  background:
+    radial-gradient(58% 62% at 80% 42%, rgba(205, 168, 81, .095), transparent 72%),
+    radial-gradient(36% 40% at 4% 0%, rgba(205, 168, 81, .05), transparent 70%),
+    var(--ink);
+}
+.hero h1 { font-size: clamp(2.6rem, 7vw, 6.1rem); font-weight: 360; line-height: 1; letter-spacing: -.026em; }
+/* Selo dos anos: a Geist é mais larga que a fonte anterior e o rótulo em uma
+   linha só encostava na borda do círculo. Em duas linhas ele cabe na corda. */
+.years-badge .yb-label { max-width: 76%; letter-spacing: .1em; line-height: 1.15; margin-bottom: .1rem; }
+@media (max-width: 600px) { .years-badge { width: 98px; } }
+.hero .hero-complement { font-weight: 400; }
+/* Terceira linha sem contorno. Em fonte variável o traço desenha também as
+   sobreposições internas dos contornos das letras, e aparecem nós e riscos
+   dentro dos glifos. O preenchimento sozinho a .70 rende 8.6:1. */
+.hero .hero-ghost {
+  font-weight: 300; color: var(--ghost-fill);
+  -webkit-text-stroke: 0;
+}
+
+/* Fila de rostos: só no celular e no tablet, onde os retratos grandes caem
+   abaixo da primeira tela. Liga a chamada às duas pessoas que atendem. */
+.hero-people { display: none; }
+@media (max-width: 900px) {
+  .hero-people { display: flex; align-items: center; gap: .85rem; margin: -.5rem 0 1.5rem; }
+  .hero-people .hp-fotos { display: flex; flex: none; }
+  .hero-people picture + picture { margin-left: -12px; }
+  .hero-people img {
+    width: 44px; height: 44px; border-radius: 50%;
+    object-fit: cover; object-position: 50% 14%;
+    border: 2px solid var(--ink); box-shadow: 0 0 0 1px rgba(205, 168, 81, .45);
+  }
+  .hero-people p { margin: 0; font-size: .85rem; line-height: 1.45; color: var(--muted); }
+  .hero-people strong { color: var(--ivory); font-weight: 600; }
+}
+/* No celular o terceiro botão vira link de texto: três botões de largura
+   inteira empilhados empurravam todo o resto para fora da tela. */
+@media (max-width: 600px) {
+  .hero .btn-row .hero-scroll {
+    width: auto; min-height: 44px; padding: .35rem 0;
+    background: none; border-color: transparent;
+    color: var(--muted); font-size: .76rem; letter-spacing: .14em;
+  }
+  .hero .btn-row .hero-scroll:hover { color: var(--gold-light); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-people { animation: hero-rise .85s cubic-bezier(.22, .68, .3, 1) .6s both; }
+}
+
+/* --- Botões e links ------------------------------------------------------ */
+
+/* Reflexo que atravessa o botão dourado no hover. Fica atrás do texto: o
+   próprio botão vira contexto de empilhamento. */
+.btn--gold { position: relative; overflow: hidden; isolation: isolate; }
+.btn--gold::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .5) 50%, transparent 68%);
+  transform: translateX(-130%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn--gold::after { transition: transform .75s cubic-bezier(.22, .68, .3, 1); }
+  .btn--gold:hover::after { transform: translateX(130%); }
+}
+
+.link-arrow::after {
+  content: "\2192"; font-size: 1.05em; letter-spacing: 0;
+  display: inline-block; transition: transform .3s ease;
+}
+.link-arrow:hover::after,
+.link-arrow:focus-visible::after { transform: translateX(4px); }
+
+/* Áreas: um filete dourado percorre a linha no hover e a seta avança. */
+@media (min-width: 900px) and (hover: hover) {
+  .area-card { position: relative; }
+  .area-card::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+    background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
+    transition: transform .55s cubic-bezier(.22, .68, .3, 1);
+  }
+  .area-card:hover::after,
+  .area-card:focus-visible::after { transform: scaleX(1); }
+  .area-card .a-go::after { display: inline-block; transition: transform .3s ease; }
+  .area-card:hover .a-go::after { transform: translateX(6px); }
+}
+.tema-card .a-go { transition: letter-spacing .3s ease; }
+.tema-card:hover .a-go { letter-spacing: .16em; }
+
+/* --- Notas --------------------------------------------------------------- */
+
+/* O anel maior da capa (74% da largura, quadrado) é mais alto que a capa em
+   16:9 e invadia o texto do cartão. */
+.note-cover { overflow: hidden; }
+.note-card { transition: border-color .3s, transform .35s ease, box-shadow .35s ease; }
+@media (hover: hover) {
+  .note-card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px rgba(11, 11, 11, .1); }
+}
+.note-cover::before, .note-cover::after { transition: transform .8s cubic-bezier(.22, .68, .3, 1); }
+.note-card:hover .note-cover::before { transform: scale(1.08); }
+.note-card:hover .note-cover::after { transform: scale(.94); }
+
+/* Marca-d'água em preenchimento baixo, pelo mesmo motivo da terceira linha
+   da capa: o traço em fonte variável desenha os nós internos das letras. */
+.watermark {
+  font-weight: 300; font-style: italic;
+  color: rgba(240, 238, 232, .07);
+  -webkit-text-stroke: 0;
+}
+
+/* --- Faixas de chamada ----------------------------------------------------
+   Uma chamada curta no fim das seções em que a pessoa costuma decidir: depois
+   das áreas, do método e das perguntas frequentes. O filete dourado à
+   esquerda é o mesmo das citações das notas. */
+.cta-strip {
+  position: relative;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: clamp(1.4rem, 2.6vw, 2rem) clamp(1.4rem, 3vw, 2.25rem);
+  border: 1px solid var(--hairline); background: var(--surface);
+}
+.cta-strip::before {
+  content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px;
+  background: var(--accent);
+}
+.cta-strip .cs-texto { flex: 1 1 20rem; }
+.cta-strip .cs-titulo {
+  margin: 0; font-family: var(--serif); font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.015em;
+  color: var(--fg); text-wrap: balance;
+}
+.cta-strip .cs-sub { margin: .45rem 0 0; color: var(--fg-muted); font-size: .92rem; }
+.cta-strip .btn-row { flex: 0 0 auto; }
+@media (max-width: 600px) {
+  .cta-strip .btn-row { width: 100%; flex-direction: column; align-items: stretch; }
+  .cta-strip .btn { width: 100%; }
+}
+
+/* Atalho no fim de cada painel do mapa de atuação. */
+.explorer .panel .panel-cta { margin-top: 1.2rem; }
+
+/* Atalho no cartão de cada advogado. */
+.lawyer .l-cta { margin-top: 1.4rem; align-self: flex-start; }
+
+/* Faixa dourada: o telefone entra ao lado do botão principal. */
+.highlight .btn--line { border-color: rgba(11, 11, 11, .45); }
+.highlight .btn--line:hover { border-color: var(--ink); color: var(--ink); background: rgba(11, 11, 11, .06); }
+
+/* --- Contato ------------------------------------------------------------- */
+
+.contato-intro { color: var(--fg-muted); margin-top: 1.1rem; }
+.contato-urgencia { color: var(--fg-dim); font-size: .88rem; margin-top: 1.5rem; }
+.contato-urgencia a { color: var(--accent); }
+.contato-vcard { margin-top: .4rem; }
+
+/* --- Carrosséis no celular -------------------------------------------------
+   A linha do tempo e as notas eram listas longas no celular (cerca de 1.300px
+   e 2.000px de rolagem). Abaixo do corte elas viram faixas de rolagem lateral
+   com encaixe: o próximo cartão aparece pela metade, o que já indica o gesto.
+   O contêiner sangra até a borda da tela e o primeiro cartão continua
+   alinhado com o texto da página. */
+.carrossel-dica { display: none; }
+@media (max-width: 899px) {
+  .timeline[data-carrossel] {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 340px);
+    gap: .9rem; border-top: 0;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+    margin-inline: calc(var(--pad) * -1); padding: .25rem var(--pad) 1.1rem;
+    scrollbar-width: thin; scrollbar-color: rgba(205, 168, 81, .35) transparent;
+  }
+  .timeline[data-carrossel] .tl-item {
+    display: block; scroll-snap-align: start;
+    padding: 1.5rem 1.4rem 1.6rem;
+    border: 1px solid var(--hairline-soft); background: var(--surface);
+  }
+  .timeline[data-carrossel] .tl-year { font-style: italic; font-size: 2rem; margin-bottom: 1.4rem; }
+  .timeline[data-carrossel] + .carrossel-dica { display: block; }
+}
+@media (max-width: 767px) {
+  .notes[data-carrossel] {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 330px);
+    gap: .9rem;
+    overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
+    margin-inline: calc(var(--pad) * -1); padding: .25rem var(--pad) 1.1rem;
+    scrollbar-width: thin; scrollbar-color: rgba(125, 97, 25, .35) transparent;
+  }
+  .notes[data-carrossel] .note-card { scroll-snap-align: start; }
+  .notes[data-carrossel] + .carrossel-dica { display: block; }
+}
+.carrossel-dica {
+  margin: .35rem 0 0; color: var(--fg-dim);
+  font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.carrossel-dica::after { content: " \2192"; }
+
+/* --- Progresso de leitura -------------------------------------------------
+   Filete dourado na base do cabeçalho, preso à rolagem da página. Sem
+   JavaScript: é uma animação ligada à linha do tempo de rolagem. Onde o
+   recurso não existe, ou para quem pediu menos movimento, não aparece. */
+@keyframes progresso-leitura { to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold) 55%, var(--gold-light));
+      transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+      animation: progresso-leitura linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* --- Transição entre páginas ----------------------------------------------
+   Navegação entre páginas do próprio site com um esmaecimento curto, em vez
+   do corte seco. Navegadores sem suporte simplesmente trocam de página. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: .26s; }
+}
+
+/* --- Topo das páginas internas --------------------------------------------
+   No desktop o topo das páginas de área e de tema deixava a metade direita
+   vazia. O cartão de atendimento ocupa esse espaço: quem atende, horário e o
+   atalho para a triagem. Abaixo de 1100px ele some — o horário já está na
+   linha logo abaixo dos botões. */
+.page-head .btn-row { margin-top: 1.75rem; }
+.ph-card { display: none; }
+@media (min-width: 1100px) {
+  .page-head > .wrap:has(> .ph-card) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 330px;
+    column-gap: clamp(3rem, 6vw, 6rem); align-items: start;
+  }
+  .page-head > .wrap:has(> .ph-card) > * { grid-column: 1; }
+  .page-head > .wrap:has(> .ph-card) .lead { margin-bottom: 0; }
+  .page-head > .wrap > .ph-card {
+    display: block; grid-column: 2; grid-row: 1 / span 6; align-self: center;
+    position: relative;
+    padding: 1.6rem 1.6rem 1.5rem;
+    border: 1px solid var(--hairline); background: var(--surface);
+  }
+  .ph-card::before {
+    content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
+    background: var(--accent);
+  }
+}
+.ph-card .ph-label {
+  margin: 0 0 1rem; color: var(--accent);
+  font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+}
+.ph-card ul { list-style: none; margin: 0; padding: 0; }
+.ph-card li { display: flex; align-items: center; gap: .85rem; margin: 0 0 .85rem; }
+.ph-card img {
+  width: 48px; height: 48px; flex: none; border-radius: 50%;
+  object-fit: cover; object-position: 50% 14%;
+  box-shadow: 0 0 0 1px rgba(205, 168, 81, .45);
+}
+.ph-card li span {
+  display: flex; flex-direction: column; line-height: 1.4;
+  color: var(--fg-dim); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.ph-card li strong {
+  color: var(--fg); font-family: var(--serif); font-weight: 400;
+  font-size: 1.05rem; letter-spacing: 0; text-transform: none;
+}
+.ph-card .ph-linha {
+  margin: 0; padding: .75rem 0; border-top: 1px solid var(--hairline-soft);
+  color: var(--fg-muted); font-size: .86rem; line-height: 1.5;
+}
+.ph-card .link-arrow { margin-top: .6rem; }
+
+/* --- Classes que substituem estilos inline -------------------------------- */
+
+.aside-box strong,
+.footer-list strong,
+.callout strong { color: var(--fg); }
+.footer-list + .footer-title { margin-top: 1.75rem; }
+.disclaimer--largo { max-width: 74ch; }
+.video-tema {
+  margin: 0 0 2rem; border: 1px solid rgba(0, 0, 0, .12); border-radius: 6px;
+  overflow: hidden; background: #0b0b0b;
+}
+.video-tema video { display: block; width: 100%; height: auto; }

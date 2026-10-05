@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:Advocacia Lassen
+ORG:Advocacia Lassen
+TEL;TYPE=CELL,VOICE:+55 41 9582-6841
+EMAIL;TYPE=INTERNET:advlassen@gmail.com
+ADR;TYPE=WORK:;;Rua Manoel Ribas\, 3416 - Costeira;Araucária;PR;;Brasil
+URL:https://advocacialassen.com
+NOTE:Atendimento de segunda a sexta-feira\, das 09h às 17h.
+X-ABShowAs:COMPANY
+END:VCARD

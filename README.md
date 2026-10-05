@@ -27,9 +27,12 @@ rescisao-indireta-araucaria.html              Tema — Trabalhista
 notas-juridicas.html                          Listagem das notas
 nota-*.html                                   Notas Jurídicas (6)
 politica-de-privacidade.html                  Política de Privacidade
+404.html                                      Página não encontrada (noindex, fora do sitemap)
 assets/config.js                              Dados oficiais (fonte única)
 assets/site.js                                Comportamento + consentimento + eventos
 assets/site.css                               Design system (faixas semânticas)
+assets/fonts/                                 Fraunces + Geist, auto-hospedadas (latin)
+assets/advocacia-lassen.vcf                   Cartão de contato ("Salvar contato na agenda")
 sitemap.xml / robots.txt / vercel.json        SEO técnico e configuração de deploy
 ```
 
@@ -184,7 +187,15 @@ Disparados por `data-ev` no HTML, sempre condicionados ao consentimento:
 
 `whatsapp_click`, `phone_click`, `route_click`, `google_reviews_click`,
 `triage_started`, `triage_completed`, `legal_note_read`,
-`legal_note_share`, `area_page_view`, `unit_selected`, `cookie_consent`.
+`legal_note_share`, `area_page_view`, `unit_selected`, `cookie_consent`,
+`contact_save`.
+
+`contact_save` (download do cartão de contato) é evento comum de GA4, como os
+demais fora de `whatsapp_click` e `phone_click`: não vira conversão.
+
+As fontes ficam em `assets/fonts/` e não dependem do Google Fonts, então nada
+é baixado de terceiros antes do aceite. O `vercel.json` guarda esses arquivos
+em cache por um ano: para trocar uma fonte, use um nome de arquivo novo.
 
 Na Meta, o conjunto de dados **Advocacia Lassen - Site** usa o Pixel
 `2096482924279267`. Não confundir com o conjunto **Lassen HUB**, que pertence

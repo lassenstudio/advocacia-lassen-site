@@ -33,9 +33,9 @@
 <link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 
 <script type="application/ld+json">
@@ -261,11 +261,28 @@
           Família e Sucessões, Trabalhista e Empresarial. Assessoria jurídica para
           pessoas e empresas desde 2014.
         </p>
+        <!-- Só aparece até 900px, onde os retratos grandes ficam abaixo da
+             primeira tela. As imagens são as mesmas dos retratos, na menor
+             largura; com loading="lazy" o desktop, que não mostra a fila, não
+             chega a baixá-las. -->
+        <div class="hero-people">
+          <span class="hp-fotos" aria-hidden="true">
+            <picture>
+              <source type="image/avif" srcset="assets/retrato-vitor-lassen-420.avif">
+              <img src="assets/retrato-vitor-lassen-420.webp" width="44" height="44" loading="lazy" decoding="async" alt="">
+            </picture>
+            <picture>
+              <source type="image/avif" srcset="assets/retrato-jackson-lassen-420.avif">
+              <img src="assets/retrato-jackson-lassen-420.webp" width="44" height="44" loading="lazy" decoding="async" alt="">
+            </picture>
+          </span>
+          <p>Atendimento direto com os advogados <strong>Vitor Lassen</strong> e <strong>Jackson Lassen</strong>.</p>
+        </div>
         <div class="btn-row">
           <a class="btn btn--gold" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
              data-ev="whatsapp_click" data-ev-local="hero">Iniciar uma conversa</a>
           <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="hero">Ligar em caso de urgência</a>
-          <a class="btn btn--line" href="#areas">Conheça as áreas
+          <a class="btn btn--line hero-scroll" href="#areas">Conheça as áreas
             <svg class="ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M12 5v13M19 12l-7 7-7-7"/>
@@ -389,6 +406,18 @@
           <span class="a-go">Ver a página completa →</span>
         </a>
       </div>
+
+      <div class="cta-strip reveal">
+        <div class="cs-texto">
+          <p class="cs-titulo">Não sabe em qual área o seu caso se encaixa?</p>
+          <p class="cs-sub">Quatro perguntas rápidas organizam o assunto antes do primeiro contato. Ou fale direto pelo WhatsApp.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--dark" href="#triagem">Responder 4 perguntas</a>
+          <a class="btn btn--line" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato.%20Ainda%20n%C3%A3o%20sei%20em%20qual%20%C3%A1rea%20o%20meu%20caso%20se%20encaixa." target="_blank" rel="noopener noreferrer"
+             data-ev="whatsapp_click" data-ev-local="areas">Falar pelo WhatsApp</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -451,6 +480,8 @@
               <li>Negativas e conflitos com planos de saúde</li>
               <li>Assessoria preventiva a clínicas e consultórios</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20M%C3%A9dico%20e%20da%20Sa%C3%BAde." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-saude">Conversar sobre Direito Médico</a>
           </div>
         </details>
         <details>
@@ -463,6 +494,8 @@
               <li>Recursos administrativos</li>
               <li>Discussão de créditos e valores pagos indevidamente</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Tribut%C3%A1rio." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-tributario">Conversar sobre Direito Tributário</a>
           </div>
         </details>
         <details>
@@ -475,6 +508,8 @@
               <li>Pensão por morte</li>
               <li>BPC/LOAS</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Previdenci%C3%A1rio." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-previdenciario">Conversar sobre Direito Previdenciário</a>
           </div>
         </details>
         <details>
@@ -487,6 +522,8 @@
               <li>Sobrepartilha</li>
               <li>Regularização de bens do espólio</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20sucess%C3%B5es%20e%20invent%C3%A1rios." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-sucessoes">Conversar sobre sucessões e inventários</a>
           </div>
         </details>
         <details>
@@ -499,6 +536,8 @@
               <li>Regularização de matrícula</li>
               <li>Conflitos de vizinhança e divisas</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20usucapi%C3%A3o%20e%20quest%C3%B5es%20de%20im%C3%B3veis." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-usucapiao">Conversar sobre usucapião e imóveis</a>
           </div>
         </details>
         <details>
@@ -511,6 +550,8 @@
               <li>Cobrança e execução de contratos</li>
               <li>Negociação de cláusulas e garantias</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20contratos." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-contratos">Conversar sobre contratos</a>
           </div>
         </details>
         <details>
@@ -523,6 +564,8 @@
               <li>Organização de bens familiares</li>
               <li>Orientação a famílias empresárias</li>
             </ul>
+            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20planejamento%20sucess%C3%B3rio." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="mapa-planejamento">Conversar sobre planejamento sucessório</a>
           </div>
         </details>
       </div>
@@ -558,6 +601,18 @@
           <h3>Condução próxima</h3>
           <p>Atuamos com comunicação clara ao longo de todo o trabalho.</p>
         </article>
+      </div>
+
+      <div class="cta-strip reveal">
+        <div class="cs-texto">
+          <p class="cs-titulo">O primeiro passo é a escuta.</p>
+          <p class="cs-sub">Conte o que aconteceu. A primeira conversa serve para entender os fatos, os documentos e a urgência.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--gold" href="#triagem">Começar pela triagem</a>
+          <a class="btn btn--line" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
+             data-ev="whatsapp_click" data-ev-local="metodo">Falar pelo WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -615,6 +670,8 @@
               primeira turma formada pela instituição. Exerceu a função de Secretário de Trabalho e
               Emprego de Araucária, experiência que ampliou sua leitura das demandas sociais e
               institucionais.</p>
+            <a class="link-arrow l-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Vitor%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-vitor">Conversar com Vitor Lassen</a>
           </div>
         </article>
 
@@ -640,6 +697,8 @@
               pós-graduação em Direito e Processo Constitucional e Direito e Processo Penal pela
               ABDConst, com perfil analítico e foco na construção de soluções jurídicas
               fundamentadas.</p>
+            <a class="link-arrow l-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Jackson%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-jackson">Conversar com Jackson Lassen</a>
           </div>
         </article>
       </div>
@@ -659,7 +718,7 @@
           mudaram a forma de conduzir os casos.</p>
       </div>
 
-      <div class="timeline reveal">
+      <div class="timeline reveal" data-carrossel="Trajetória do escritório">
         <article class="tl-item">
           <div class="tl-year">2014</div>
           <div>
@@ -701,6 +760,7 @@
           </div>
         </article>
       </div>
+      <p class="carrossel-dica" aria-hidden="true">Deslize para ver a trajetória</p>
     </div>
   </section>
 
@@ -719,7 +779,7 @@
           <a class="link-arrow" href="/notas-juridicas">Ver todas as notas</a></p>
       </div>
 
-      <div class="notes reveal">
+      <div class="notes reveal" data-carrossel="Notas jurídicas em destaque">
         <a class="note-card" href="/nota-guarda-compartilhada">
           <div class="note-cover" aria-hidden="true">01</div>
           <div class="note-body">
@@ -754,6 +814,7 @@
           </div>
         </a>
       </div>
+      <p class="carrossel-dica" aria-hidden="true">Deslize para ver as notas</p>
     </div>
   </section>
 
@@ -771,6 +832,7 @@
       <p><strong>Análise individual, sigilosa e sem promessa de resultado.</strong></p>
       <div class="btn-row">
         <a class="btn btn--dark" href="#contato">Organizar meu primeiro contato</a>
+        <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="destaque">Ligar em caso de urgência</a>
       </div>
     </div>
   </section>
@@ -927,6 +989,18 @@
           </div>
         </details>
       </div>
+
+      <div class="cta-strip reveal">
+        <div class="cs-texto">
+          <p class="cs-titulo">Sua dúvida não está aqui?</p>
+          <p class="cs-sub">Pergunte diretamente ao escritório, de segunda a sexta-feira, das 09h às 17h.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--dark" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20tenho%20uma%20d%C3%BAvida%20antes%20do%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
+             data-ev="whatsapp_click" data-ev-local="faq-cta">Enviar minha dúvida</a>
+          <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="faq-cta">Ligar para o escritório</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -938,7 +1012,7 @@
         <div class="reveal">
           <p class="eyebrow">Contato</p>
           <h2 id="contato-titulo" class="sec-title">Todo caso começa com uma conversa.</h2>
-          <p style="color:var(--fg-muted);margin-top:1.1rem">Conte brevemente o que está acontecendo. O
+          <p class="contato-intro">Conte brevemente o que está acontecendo. O
             atendimento é pessoal, responsável e confidencial.</p>
 
           <ul class="contact-list">
@@ -981,8 +1055,10 @@
             </li>
           </ul>
 
-          <p style="color:var(--fg-dim);font-size:.88rem;margin-top:1.5rem">Em caso de urgência,
-            ligue para <a href="tel:+554195826841" style="color:var(--accent)" data-ev="phone_click" data-ev-local="contato">(41) 9582-6841</a>.</p>
+          <p class="contato-urgencia">Em caso de urgência,
+            ligue para <a href="tel:+554195826841" data-ev="phone_click" data-ev-local="contato">(41) 9582-6841</a>.</p>
+          <a class="link-arrow contato-vcard" href="assets/advocacia-lassen.vcf" type="text/vcard"
+             data-ev="contact_save" data-ev-local="contato">Salvar contato na agenda</a>
         </div>
 
         <div class="triage reveal" id="triagem">
@@ -1107,7 +1183,7 @@
           <li><span>Vitor Lassen · OAB/PR 71.257</span></li>
           <li><span>Jackson Lassen · OAB/PR 104.381</span></li>
         </ul>
-        <p class="footer-title" style="margin-top:1.75rem">Áreas em destaque</p>
+        <p class="footer-title">Áreas em destaque</p>
         <ul class="footer-list">
           <li><a href="/advogado-criminal-araucaria">Advogado criminal em Araucária</a></li>
           <li><a href="/advogado-familia-araucaria">Advogado de família em Araucária</a></li>
@@ -1121,11 +1197,11 @@
         <p class="footer-title">Endereços</p>
         <ul class="footer-list">
           <li>
-            <address><strong style="color:var(--fg)">Unidade Costeira (sede)</strong><br>
+            <address><strong>Unidade Costeira (sede)</strong><br>
               Rua Manoel Ribas, 3416, Araucária/PR</address>
           </li>
           <li>
-            <address><strong style="color:var(--fg)">Unidade Capela Velha</strong><br>
+            <address><strong>Unidade Capela Velha</strong><br>
               Rua Avestruz, 30, Piso Superior, Araucária/PR</address>
           </li>
         </ul>
@@ -1139,7 +1215,7 @@
           <li><span>Segunda a sexta-feira, das 09h às 17h.</span></li>
           <li><span>Em caso de urgência, ligue: <a href="tel:+554195826841" data-ev="phone_click" data-ev-local="rodape">(41) 9582-6841</a></span></li>
         </ul>
-        <p class="footer-title" style="margin-top:1.75rem">Conteúdo</p>
+        <p class="footer-title">Conteúdo</p>
         <ul class="footer-list">
           <li><a href="/notas-juridicas">Notas Jurídicas</a></li>
           <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
