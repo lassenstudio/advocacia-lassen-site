@@ -549,6 +549,30 @@
     });
   }
 
+  /* Filtro da lista de notas: orientação × posicionamentos. Sem JavaScript
+     a lista aparece inteira e os botões nem chegam a ser exibidos. */
+  var filtroNotas = document.querySelector('[data-filtro-notas]');
+  if (filtroNotas) {
+    var cartoesNotas = document.querySelectorAll('.notes [data-frente]');
+    var statusFiltro = document.querySelector('[data-filtro-status]');
+    filtroNotas.hidden = false;
+    filtroNotas.addEventListener('click', function (e) {
+      var botao = e.target.closest ? e.target.closest('button[data-frente-filtro]') : null;
+      if (!botao) return;
+      var frente = botao.getAttribute('data-frente-filtro');
+      var visiveis = 0;
+      Array.prototype.forEach.call(filtroNotas.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', b === botao ? 'true' : 'false');
+      });
+      Array.prototype.forEach.call(cartoesNotas, function (c) {
+        var mostra = frente === 'todas' || c.getAttribute('data-frente') === frente;
+        c.hidden = !mostra;
+        if (mostra) visiveis++;
+      });
+      if (statusFiltro) statusFiltro.textContent = visiveis + (visiveis === 1 ? ' nota exibida' : ' notas exibidas');
+    });
+  }
+
   /* TRIAGEM — um cartão por pergunta, com percurso adaptado à resposta. */
   var triagem = document.getElementById('triagem');
   if (triagem) {

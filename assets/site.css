@@ -1910,3 +1910,380 @@ p, li, .lead { text-wrap: pretty; }
   overflow: hidden; background: #0b0b0b;
 }
 .video-tema video { display: block; width: 100%; height: auto; }
+
+/* =========================================================================
+   LEITURA — notas jurídicas em acabamento leve
+   -------------------------------------------------------------------------
+   Onde a pessoa abre e lê os textos do escritório (as notas na home, a lista
+   de notas e cada nota), o acabamento é mais claro e macio que o resto do
+   site: cartões arredondados em papel quase branco, sombras quentes e
+   difusas, capas em tons de champanhe. Fora daqui continua valendo a regra
+   dos cantos de 2px e das faixas escuras.
+   ========================================================================= */
+
+:root {
+  --leitura-card:   #fffdf9;
+  --leitura-borda:  rgba(11, 11, 11, .06);
+  --leitura-raio:   20px;
+  --leitura-sombra: 0 1px 2px rgba(60, 45, 10, .05), 0 14px 34px -18px rgba(60, 45, 10, .22);
+  --leitura-sombra-alta: 0 2px 4px rgba(60, 45, 10, .05), 0 28px 52px -24px rgba(60, 45, 10, .34);
+}
+
+/* --- Cartão de nota (home, lista e "Continue lendo") ---------------------- */
+
+.note-card {
+  background: var(--leitura-card);
+  border: 1px solid var(--leitura-borda);
+  border-radius: var(--leitura-raio);
+  box-shadow: var(--leitura-sombra);
+  transition: border-color .35s ease, box-shadow .45s ease, transform .45s cubic-bezier(.22, .68, .3, 1);
+}
+.note-card[hidden] { display: none; }
+.note-card:hover { border-color: rgba(125, 97, 25, .16); }
+@media (hover: hover) {
+  .note-card:hover { transform: none; box-shadow: var(--leitura-sombra-alta); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .note-card:hover { transform: translateY(-4px); }
+}
+
+/* Capa embutida no cartão, em degradê claro. O numeral e os anéis são
+   decorativos (aria-hidden), mas ficam acima de 3:1 nas três variações. */
+.note-cover {
+  margin: 8px 8px 0;
+  border-radius: calc(var(--leitura-raio) - 7px);
+  aspect-ratio: 2 / 1;
+  background:
+    radial-gradient(90% 120% at 86% 8%, rgba(255, 255, 255, .6), transparent 55%),
+    linear-gradient(140deg, #f8f1e0 0%, #ecdcb6 100%);
+  color: var(--gold-deep);
+  font-weight: 340; font-size: clamp(2rem, 3.4vw, 2.6rem);
+}
+.note-cover::before { width: 34%; opacity: .3; }
+.note-cover::after  { width: 56%; opacity: .2; }
+.note-cover--gold {
+  background:
+    radial-gradient(90% 120% at 86% 8%, rgba(255, 255, 255, .45), transparent 55%),
+    linear-gradient(140deg, #ecd79f 0%, #cfab55 100%);
+  color: var(--gold-deeper);
+}
+.note-cover--stone {
+  background:
+    radial-gradient(90% 120% at 86% 8%, rgba(255, 255, 255, .6), transparent 55%),
+    linear-gradient(140deg, #f1efea 0%, #d9d4c9 100%);
+  color: #57544c;
+}
+
+.note-body {
+  padding: clamp(1.15rem, 2vw, 1.45rem) clamp(1.2rem, 2.2vw, 1.6rem) clamp(1.3rem, 2.2vw, 1.6rem);
+  gap: .7rem;
+}
+.note-cat {
+  align-self: flex-start;
+  padding: .34rem .75rem; border-radius: 999px;
+  background: rgba(125, 97, 25, .08); color: var(--gold-deep);
+  letter-spacing: .13em; line-height: 1.3;
+}
+.note-card h3 {
+  font-size: 1.27rem; line-height: 1.24; font-weight: 420; letter-spacing: -.012em;
+  transition: color .3s ease;
+}
+.note-card:hover h3 { color: var(--gold-deep); }
+.note-card p { font-size: .93rem; line-height: 1.65; }
+/* Todo item leva o ponto antes de si, e o bloco recua a largura do ponto
+   para a esquerda, recortando essa faixa: quem abre linha fica sem ponto,
+   quem divide a linha com outro item fica com ele. */
+.note-meta {
+  gap: .2rem 0; font-size: .8rem;
+  margin-left: -1.3rem; clip-path: inset(0 0 0 1.3rem);
+}
+.note-meta > span::before {
+  content: "\00B7"; content: "\00B7" / "";
+  display: inline-block; width: 1.3rem; text-align: center; color: var(--gold-deep);
+}
+.note-card .a-go {
+  display: inline-flex; align-items: center; gap: .45rem; align-self: flex-start;
+  margin-top: auto; padding-top: .8rem; border-top: 0;
+  font-size: .9rem; font-weight: 600; letter-spacing: .005em; text-transform: none;
+  color: var(--gold-deep);
+}
+.note-card .a-go::after { content: "\2192"; content: "\2192" / ""; }
+@media (prefers-reduced-motion: no-preference) {
+  .note-card .a-go::after { transition: transform .3s ease; }
+  .note-card:hover .a-go::after { transform: translateX(5px); }
+}
+
+/* No carrossel do celular a sombra precisa de espaço, ou o corte da
+   rolagem lateral aparece embaixo dos cartões. */
+@media (max-width: 767px) {
+  .notes[data-carrossel] { padding-block: .5rem 1.9rem; }
+}
+
+/* --- Páginas de leitura: lista de notas e cada nota ----------------------- */
+
+[data-pagina="nota"] .band-light,
+[data-pagina="notas"] .band-light { --bg: #f6f4ee; --surface: var(--leitura-card); }
+
+/* Cabeçalho fixo opaco desde o topo: o translúcido sobre fundo claro
+   ficava cinza. */
+[data-pagina="nota"] .site-header::before,
+[data-pagina="notas"] .site-header::before { background: rgba(11, 11, 11, .96); }
+
+.page-head.band-light {
+  position: relative; isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(58% 100% at 88% 0%, rgba(205, 168, 81, .2), transparent 70%),
+    var(--bg);
+}
+.page-head.band-light + .band-light {
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+/* No desktop o topo deixava a metade direita vazia: dois anéis finos, no
+   mesmo desenho das capas dos cartões, ocupam esse espaço por trás do texto. */
+@media (min-width: 1100px) {
+  .page-head.band-light::before,
+  .page-head.band-light::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 50%; right: max(3vw, calc((100vw - var(--wrap)) / 2 - 4rem));
+    aspect-ratio: 1; border-radius: 50%;
+    border: 1px solid rgba(125, 97, 25, .16);
+    transform: translateY(-42%);
+  }
+  .page-head.band-light::before { width: 260px; margin-right: 110px; }
+  .page-head.band-light::after  { width: 480px; border-color: rgba(125, 97, 25, .1); }
+}
+
+/* Rótulo da página em pílula, com um ponto dourado no lugar do traço. O
+   texto vai no dourado mais escuro para passar em AA sobre o fundo tingido. */
+.page-head.band-light .eyebrow {
+  padding: .42rem .9rem; border-radius: 999px;
+  background: rgba(125, 97, 25, .08); color: var(--gold-deeper);
+  letter-spacing: .16em; gap: .55rem;
+}
+.page-head.band-light .eyebrow::before {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+
+/* Assinatura com o retrato de quem escreveu. */
+/* Mesmo recorte dos cartões; o retrato devolve a largura recuada e o corte
+   fica 6px antes dele para não comer o anel dourado. No celular o recuo não
+   passa de 1.25rem, que é a margem mínima da página. */
+[data-pagina="nota"] .byline {
+  --sep: 1.25rem;
+  align-items: center; gap: .6rem 0; margin-left: calc(var(--sep) * -1);
+  clip-path: polygon(calc(var(--sep) - 6px) -8px, calc(100% + 8px) -8px, calc(100% + 8px) calc(100% + 8px), calc(var(--sep) - 6px) calc(100% + 8px));
+}
+@media (min-width: 768px) { [data-pagina="nota"] .byline { --sep: 1.7rem; } }
+[data-pagina="nota"] .byline .by-autor { margin-left: var(--sep); }
+[data-pagina="nota"] .byline span:not(.by-autor) { display: inline-block; }
+[data-pagina="nota"] .byline span:not(.by-autor)::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 4px; height: 4px; margin: -2px calc(var(--sep) / 2 - 2px) 0; border-radius: 50%; background: var(--accent-dim);
+}
+.byline .by-autor { color: var(--fg); font-weight: 500; gap: .7rem; }
+.byline .by-autor img {
+  width: 40px; height: 40px; flex: none; border-radius: 50%;
+  object-fit: cover; object-position: 50% 14%;
+  box-shadow: 0 0 0 2px var(--leitura-card), 0 0 0 3px rgba(205, 168, 81, .6);
+}
+
+/* --- Texto da nota ------------------------------------------------------- */
+
+[data-pagina="nota"] .article-grid { gap: clamp(2rem, 5vw, 4.5rem); }
+[data-pagina="nota"] .prose { max-width: 68ch; }
+[data-pagina="nota"] .prose p,
+[data-pagina="nota"] .prose li { font-size: 1.075rem; line-height: 1.8; color: rgba(11, 11, 11, .76); }
+[data-pagina="nota"] .prose h2 {
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem); font-weight: 400; letter-spacing: -.018em;
+  margin: 3rem 0 1rem;
+}
+[data-pagina="nota"] .prose h2::before {
+  content: ""; display: block; width: 28px; height: 2px; border-radius: 2px;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+[data-pagina="nota"] .prose ul { padding-left: 1.35rem; }
+[data-pagina="nota"] .prose ul li { padding-left: .35rem; margin-bottom: .7rem; }
+[data-pagina="nota"] .prose ul li::marker { color: var(--gold); }
+[data-pagina="nota"] .prose a {
+  text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: var(--accent-dim);
+}
+[data-pagina="nota"] .prose a:hover { text-decoration-color: currentColor; }
+
+/* Destaque "Ponto central": cartão macio em champanhe, frase em serifa. */
+[data-pagina="nota"] .callout {
+  border-left: 0; border-radius: var(--leitura-raio);
+  padding: clamp(1.35rem, 3vw, 1.85rem) clamp(1.35rem, 3vw, 2rem);
+  margin: 2rem 0;
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(230, 202, 130, .38), transparent 60%),
+    linear-gradient(135deg, #fbf5e6, #f5ecd6);
+  box-shadow: inset 0 0 0 1px rgba(125, 97, 25, .12);
+}
+[data-pagina="nota"] .callout .c-label {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .3rem .75rem; margin-bottom: .9rem; border-radius: 999px;
+  background: rgba(255, 253, 249, .85); color: var(--gold-deeper);
+}
+[data-pagina="nota"] .callout .c-label::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+[data-pagina="nota"] .prose .callout p {
+  font-family: var(--serif); font-size: clamp(1.08rem, 1.9vw, 1.2rem); line-height: 1.6;
+  color: rgba(11, 11, 11, .86);
+}
+[data-pagina="nota"] .prose .callout p + p { margin-top: .8rem; }
+
+/* Aviso informativo: caixa suave com um "i" em vez da borda tracejada. */
+[data-pagina="nota"] .disclaimer,
+[data-pagina="notas"] .disclaimer {
+  position: relative;
+  border: 0; border-radius: 16px;
+  background: rgba(11, 11, 11, .035);
+  padding: 1.15rem 1.35rem 1.15rem 3.2rem;
+}
+[data-pagina="nota"] .disclaimer::before,
+[data-pagina="notas"] .disclaimer::before {
+  content: "i"; content: "i" / "";
+  position: absolute; left: 1.2rem; top: 1.2rem;
+  width: 1.3rem; height: 1.3rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font: italic 600 .8rem/1 var(--serif); color: var(--gold-deeper);
+  background: rgba(205, 168, 81, .24);
+}
+[data-pagina="nota"] .prose .disclaimer p { font-size: .9rem; line-height: 1.65; color: var(--fg-dim); }
+
+/* Compartilhar: pílulas. */
+[data-pagina="nota"] .share { margin-top: 1.75rem; gap: .5rem; }
+[data-pagina="nota"] .share .btn {
+  border-radius: 999px; padding-inline: 1.15rem;
+  text-transform: none; letter-spacing: .005em; font-size: .86rem; font-weight: 500;
+  background: var(--leitura-card); border-color: rgba(11, 11, 11, .1);
+  box-shadow: 0 1px 2px rgba(60, 45, 10, .05);
+}
+[data-pagina="nota"] .share .btn:hover { border-color: var(--accent-dim); color: var(--accent); }
+
+/* --- Coluna lateral ------------------------------------------------------ */
+
+[data-pagina="nota"] .aside-box {
+  border: 0; border-radius: var(--leitura-raio);
+  background: var(--leitura-card); box-shadow: var(--leitura-sombra);
+  padding: 1.4rem 1.5rem 1.5rem; margin-bottom: 1rem;
+}
+[data-pagina="nota"] .aside-box h2 {
+  font-family: var(--sans); font-size: .7rem; font-weight: 600;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: .85rem;
+}
+[data-pagina="nota"] .aside-box li { line-height: 1.55; margin-bottom: .75rem; }
+[data-pagina="nota"] .aside-box li strong {
+  display: inline-block; margin-bottom: .1rem;
+  font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--fg-dim);
+}
+/* Listas de links viram linhas com seta. */
+[data-pagina="nota"] .aside-box ul:has(> li > a) li { margin: 0; }
+[data-pagina="nota"] .aside-box li > a {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  padding-block: .65rem; border-top: 1px solid var(--leitura-borda);
+  color: var(--fg); text-decoration: none; transition: color .25s ease;
+}
+[data-pagina="nota"] .aside-box li:first-child > a { border-top: 0; }
+[data-pagina="nota"] .aside-box li > a::after {
+  content: "\2192"; content: "\2192" / "";
+  flex: none; color: var(--accent); transition: transform .3s ease;
+}
+[data-pagina="nota"] .aside-box li > a:hover { color: var(--accent); text-decoration: none; }
+[data-pagina="nota"] .aside-box li > a:hover::after { transform: translateX(4px); }
+
+/* Caixa de contato: brilho dourado suave e botão em pílula escura. */
+[data-pagina="nota"] .aside-box:has(.btn) {
+  background:
+    radial-gradient(120% 120% at 100% 0%, rgba(230, 202, 130, .45), transparent 62%),
+    linear-gradient(160deg, #fbf5e6, #f3e6c4);
+  box-shadow: inset 0 0 0 1px rgba(125, 97, 25, .14), var(--leitura-sombra);
+}
+[data-pagina="nota"] .aside-box:has(.btn) h2 {
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 400;
+  letter-spacing: -.01em; text-transform: none; color: var(--fg);
+}
+[data-pagina="nota"] .aside-box:has(.btn) p { color: rgba(11, 11, 11, .74); }
+[data-pagina="nota"] .aside-box .btn {
+  min-height: 48px; border-radius: 999px;
+  background: var(--ink); color: var(--ivory); border-color: var(--ink);
+  text-transform: none; letter-spacing: .01em; font-size: .9rem; font-weight: 500;
+}
+[data-pagina="nota"] .aside-box .btn:hover { background: #2a2721; border-color: #2a2721; text-decoration: none; }
+
+/* --- Continue lendo ------------------------------------------------------ */
+
+[data-pagina="nota"] .leitura-mais {
+  --bg: #efebe3;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.lm-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 1rem 2rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.lm-head .eyebrow { margin-bottom: .8rem; }
+.lm-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 380; letter-spacing: -.02em; }
+.notes--duo { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+@media (min-width: 820px) {
+  .notes--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notes--duo .note-card { flex-direction: row; }
+  .notes--duo .note-cover { flex: 0 0 34%; aspect-ratio: auto; margin: 8px 0 8px 8px; }
+  .notes--duo .note-cover::before { width: 62%; }
+  .notes--duo .note-cover::after  { width: 100%; }
+}
+
+/* --- Filtro da lista ----------------------------------------------------- */
+
+.notes-filtro { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); }
+.notes-filtro[hidden] { display: none; }
+.notes-filtro button {
+  min-height: 44px; padding: .55rem 1.2rem; border-radius: 999px;
+  border: 1px solid rgba(11, 11, 11, .1); background: var(--leitura-card);
+  color: rgba(11, 11, 11, .72); font: 500 .9rem/1 var(--sans);
+  box-shadow: 0 1px 2px rgba(60, 45, 10, .05);
+  cursor: pointer; transition: background-color .25s, color .25s, border-color .25s, box-shadow .25s;
+}
+.notes-filtro button:hover { color: var(--ink); border-color: var(--accent-dim); }
+.notes-filtro button[aria-pressed="true"] {
+  background: var(--ink); color: var(--ivory); border-color: var(--ink);
+  box-shadow: 0 8px 18px -10px rgba(11, 11, 11, .55);
+}
+
+/* Faixa de segurança da lista: na mesma chave clara da página, colada à
+   lista em vez de abrir outra faixa. */
+[data-pagina="notas"] section.tight.band-light { padding-top: 0; }
+/* Na lista, o cartão de segurança vem logo depois do aviso: sobra menos ar. */
+[data-pagina="notas"] .page-head.band-light + .band-light { padding-bottom: clamp(1.75rem, 3.5vw, 3rem); }
+[data-pagina="notas"] .security {
+  border-top: 0; margin-top: 0;
+  grid-template-columns: 48px minmax(0, 1fr); column-gap: 1.1rem; align-items: center;
+  padding: 1.35rem 1.6rem; border-radius: var(--leitura-raio);
+  background: var(--leitura-card); box-shadow: var(--leitura-sombra);
+}
+[data-pagina="notas"] .security > svg {
+  box-sizing: content-box; width: 24px; height: 24px; padding: 12px;
+  border-radius: 50%; background: rgba(205, 168, 81, .16);
+}
+[data-pagina="notas"] .security h2 { margin-bottom: .25rem; }
+@media (max-width: 700px) {
+  [data-pagina="notas"] .security { grid-template-columns: 1fr; align-items: start; }
+}
+
+/* --- Pisos no toque ------------------------------------------------------ */
+
+@media (max-width: 1023px) {
+  [data-pagina="nota"] .aside-box h2,
+  [data-pagina="nota"] .aside-box li strong { font-size: .75rem; letter-spacing: .13em; }
+  [data-pagina="nota"] .aside-box:has(.btn) h2 { font-size: 1.25rem; letter-spacing: -.01em; }
+}
+
+@media print {
+  .leitura-mais, .notes-filtro { display: none !important; }
+  .note-card, .aside-box, .callout { box-shadow: none !important; }
+}

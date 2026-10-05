@@ -105,7 +105,7 @@
 
 <main id="conteudo">
 
-  <section class="page-head">
+  <section class="page-head band-light">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Trilha de navegação">
         <ol>
@@ -123,61 +123,86 @@
 
   <section class="band-light">
     <div class="wrap">
+      <div class="notes-filtro" role="group" aria-label="Filtrar as notas" data-filtro-notas hidden>
+        <button type="button" aria-pressed="true" data-frente-filtro="todas">Todas</button>
+        <button type="button" aria-pressed="false" data-frente-filtro="orientacao">Orientação</button>
+        <button type="button" aria-pressed="false" data-frente-filtro="posicionamento">Posicionamentos</button>
+      </div>
+      <p class="sr-only" aria-live="polite" data-filtro-status></p>
+
       <div class="notes">
 
-        <a class="note-card" href="/nota-divida-prescrita-e-negativacao">
-          <span class="note-cat">Orientação · Cível e Consumidor.</span>
-          <h3>Dívida antiga e nome negativado: dois prazos de cinco anos que não são o mesmo.</h3>
-          <p>Um prazo tira o nome do cadastro, o outro impede a cobrança judicial, e nenhum dos dois
-            apaga a dívida. Aceitar acordo sobre dívida prescrita devolve ao credor o que o tempo tinha
-            retirado.</p>
-          <span class="note-meta"><span>Publicada em 12 de agosto de 2026</span><span>7 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-divida-prescrita-e-negativacao" data-frente="orientacao">
+          <div class="note-cover" aria-hidden="true">01</div>
+          <div class="note-body">
+            <span class="note-cat">Orientação · Cível e Consumidor</span>
+            <h3>Dívida antiga e nome negativado: dois prazos de cinco anos que não são o mesmo.</h3>
+            <p>Um prazo tira o nome do cadastro, o outro impede a cobrança judicial, e nenhum dos dois
+              apaga a dívida. Aceitar acordo sobre dívida prescrita devolve ao credor o que o tempo tinha
+              retirado.</p>
+            <span class="note-meta"><span>Publicada em 12 de agosto de 2026</span><span>7 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
-        <a class="note-card" href="/nota-guarda-compartilhada">
-          <span class="note-cat">Orientação · Família.</span>
-          <h3>Guarda compartilhada: o que a lei determina e o que os pais costumam entender errado.</h3>
-          <p>Desde 2014 a guarda compartilhada é a regra, mesmo sem acordo entre os pais. Ela divide a
-            responsabilidade sobre as decisões, o que não é a mesma coisa que dividir o tempo.</p>
-          <span class="note-meta"><span>Publicada em 11 de agosto de 2026</span><span>7 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-guarda-compartilhada" data-frente="orientacao">
+          <div class="note-cover note-cover--gold" aria-hidden="true">02</div>
+          <div class="note-body">
+            <span class="note-cat">Orientação · Família</span>
+            <h3>Guarda compartilhada: o que a lei determina e o que os pais costumam entender errado.</h3>
+            <p>Desde 2014 a guarda compartilhada é a regra, mesmo sem acordo entre os pais. Ela divide a
+              responsabilidade sobre as decisões, o que não é a mesma coisa que dividir o tempo.</p>
+            <span class="note-meta"><span>Publicada em 11 de agosto de 2026</span><span>7 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
-        <a class="note-card" href="/nota-rescisao-contrato-de-trabalho">
-          <span class="note-cat">Orientação · Trabalhista.</span>
-          <h3>O que conferir antes de assinar uma rescisão de contrato de trabalho.</h3>
-          <p>Prazo de dez dias para pagamento, fim da homologação obrigatória no sindicato, o acordo do
-            artigo 484-A e o prazo que começa a correr no dia em que o contrato termina.</p>
-          <span class="note-meta"><span>Publicada em 11 de agosto de 2026</span><span>7 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-rescisao-contrato-de-trabalho" data-frente="orientacao">
+          <div class="note-cover note-cover--stone" aria-hidden="true">03</div>
+          <div class="note-body">
+            <span class="note-cat">Orientação · Trabalhista</span>
+            <h3>O que conferir antes de assinar uma rescisão de contrato de trabalho.</h3>
+            <p>Prazo de dez dias para pagamento, fim da homologação obrigatória no sindicato, o acordo do
+              artigo 484-A e o prazo que começa a correr no dia em que o contrato termina.</p>
+            <span class="note-meta"><span>Publicada em 11 de agosto de 2026</span><span>7 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
-        <a class="note-card" href="/nota-alegacoes-abuso-de-autoridade-araucaria">
-          <span class="note-cat">Caso de repercussão.</span>
-          <h3>Alegações de agressão, tortura e abuso de autoridade em Araucária.</h3>
-          <p>O escritório acompanha caso envolvendo alegações dessa natureza. A nota trata dos limites
-            da manifestação pública quando há investigação em curso e sigilo a preservar.</p>
-          <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>4 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-alegacoes-abuso-de-autoridade-araucaria" data-frente="posicionamento">
+          <div class="note-cover" aria-hidden="true">04</div>
+          <div class="note-body">
+            <span class="note-cat">Caso de repercussão</span>
+            <h3>Alegações de agressão, tortura e abuso de autoridade em Araucária.</h3>
+            <p>O escritório acompanha caso envolvendo alegações dessa natureza. A nota trata dos limites
+              da manifestação pública quando há investigação em curso e sigilo a preservar.</p>
+            <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>4 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
-        <a class="note-card" href="/nota-julgamento-publico-antes-do-processo">
-          <span class="note-cat">Garantias fundamentais.</span>
-          <h3>Quando o julgamento público começa antes do processo.</h3>
-          <p>Sobre presunção de inocência, exposição precoce de imagem e os efeitos que a condenação
-            social pode produzir antes de qualquer decisão judicial.</p>
-          <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>6 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-julgamento-publico-antes-do-processo" data-frente="posicionamento">
+          <div class="note-cover note-cover--gold" aria-hidden="true">05</div>
+          <div class="note-body">
+            <span class="note-cat">Garantias fundamentais</span>
+            <h3>Quando o julgamento público começa antes do processo.</h3>
+            <p>Sobre presunção de inocência, exposição precoce de imagem e os efeitos que a condenação
+              social pode produzir antes de qualquer decisão judicial.</p>
+            <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>6 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
-        <a class="note-card" href="/nota-limites-do-poder-publico">
-          <span class="note-cat">Responsabilidade estatal.</span>
-          <h3>O poder público também encontra limites na lei.</h3>
-          <p>Sobre legalidade, uso proporcional da força e responsabilidade objetiva do Estado pelos
-            danos causados por seus agentes.</p>
-          <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>6 min de leitura</span></span>
-          <span class="a-go">Ler a nota</span>
+        <a class="note-card" href="/nota-limites-do-poder-publico" data-frente="posicionamento">
+          <div class="note-cover note-cover--stone" aria-hidden="true">06</div>
+          <div class="note-body">
+            <span class="note-cat">Responsabilidade estatal</span>
+            <h3>O poder público também encontra limites na lei.</h3>
+            <p>Sobre legalidade, uso proporcional da força e responsabilidade objetiva do Estado pelos
+              danos causados por seus agentes.</p>
+            <span class="note-meta"><span>Atualizada em 11 de agosto de 2026</span><span>6 min de leitura</span></span>
+            <span class="a-go">Ler a nota</span>
+          </div>
         </a>
 
       </div>
@@ -190,7 +215,7 @@
     </div>
   </section>
 
-  <section class="tight">
+  <section class="tight band-light">
     <div class="wrap">
       <div class="security">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
