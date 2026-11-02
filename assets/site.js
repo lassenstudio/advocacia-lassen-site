@@ -301,7 +301,7 @@
       window.setTimeout(function () { abrirBanner(false); }, 800);
       return;
     }
-    var hero = document.querySelector('.hero');
+    var hero = document.querySelector('.hero, .capa');
     var limite = hero ? Math.round(hero.offsetHeight * 0.6) : 320;
     var aoRolar = function () {
       if (window.scrollY < limite) return;
@@ -672,6 +672,181 @@
       abrirWhatsappComOrigem(montarMensagem());
     });
   }
+
+  /* =======================================================================
+     6. MOVIMENTO
+     -----------------------------------------------------------------------
+     Entradas por rolagem, títulos palavra a palavra, cabeçalho que sai da
+     frente na descida, parallax dos retratos da capa, trajetória desenhada
+     pela rolagem e ímã no botão principal. O CSS só esconde algo sob .mov,
+     e .mov só nasce aqui: sem JavaScript, sem IntersectionObserver ou com
+     menos movimento, a página fica parada e inteira.
+     ======================================================================= */
+  (function () {
+    if (menosMovimento || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('mov');
+
+    var cada = function (seletor, fn) {
+      Array.prototype.forEach.call(document.querySelectorAll(seletor), fn);
+    };
+
+    /* Quebra o texto em palavras sem perder <em>. O leitor de tela ouve uma
+       cópia inteira em .sr-only; as palavras soltas ficam aria-hidden. O
+       espaço rígido (&nbsp;) não é ponto de quebra. */
+    var envolverPalavras = function (el, modo) {
+      var copia = document.createElement('span');
+      copia.className = 'sr-only';
+      copia.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+      var visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      var n = 0;
+      var copiar = function (origem, destino) {
+        Array.prototype.forEach.call(origem.childNodes, function (no) {
+          if (no.nodeType === 1) {
+            var clone = no.cloneNode(false);
+            clone.removeAttribute('id');
+            copiar(no, clone);
+            destino.appendChild(clone);
+            return;
+          }
+          if (no.nodeType !== 3) return;
+          no.textContent.split(/([ \t\r\n]+)/).forEach(function (parte) {
+            if (!parte) return;
+            if (/^[ \t\r\n]+$/.test(parte)) { destino.appendChild(document.createTextNode(' ')); return; }
+            var palavra = document.createElement('span');
+            if (modo === 'split') {
+              var dentro = document.createElement('span');
+              palavra.className = 'sw';
+              dentro.className = 'sw-i';
+              dentro.style.setProperty('--w', String(n));
+              dentro.textContent = parte;
+              palavra.appendChild(dentro);
+            } else {
+              palavra.className = 'sc';
+              palavra.textContent = parte;
+            }
+            n++;
+            destino.appendChild(palavra);
+          });
+        });
+      };
+      copiar(el, visual);
+      el.textContent = '';
+      el.appendChild(copia);
+      el.appendChild(visual);
+    };
+
+    cada('[data-split]', function (el) { envolverPalavras(el, 'split'); });
+    var acesos = [];
+    cada('[data-scrub]', function (el) {
+      envolverPalavras(el, 'scrub');
+      acesos.push({ el: el, palavras: el.querySelectorAll('.sc') });
+    });
+
+    /* Ordem de entrada dos filhos; a âncora antiga não conta. */
+    cada('[data-stagger]', function (el) {
+      var i = 0;
+      Array.prototype.forEach.call(el.children, function (filho) {
+        if (filho.classList.contains('anchor-alias')) return;
+        filho.style.setProperty('--i', String(i++));
+      });
+    });
+
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('is-visible');
+        io.unobserve(entrada.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    cada('[data-revela], [data-stagger], [data-split]', function (el) { io.observe(el); });
+
+    /* --- Rolagem: um quadro por vez ------------------------------------- */
+    var paralaxes = document.querySelectorAll('[data-paralaxe]');
+    var progressos = document.querySelectorAll('[data-progresso]');
+    var naNota = document.body.getAttribute('data-pagina') === 'nota';
+    var ultimoY = window.scrollY || 0;
+    var pedido = 0;
+
+    /* Quem navega pelo teclado não perde o cabeçalho de vista. */
+    var focoNoCabecalho = function () {
+      var ativo = document.activeElement;
+      if (!ativo || !header || !header.contains(ativo)) return false;
+      try { return ativo.matches(':focus-visible'); } catch (erro) { return true; }
+    };
+    if (header) header.addEventListener('focusin', function () { header.classList.remove('is-oculto'); });
+
+    var limitar = function (v) { return v < 0 ? 0 : (v > 1 ? 1 : v); };
+
+    var atualizar = function () {
+      pedido = 0;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var vh = window.innerHeight || 800;
+
+      /* Cabeçalho: some na descida, volta na subida. A leitura das notas
+         tem o próprio ritmo e fica com o cabeçalho fixo. */
+      if (header && !naNota) {
+        var menuAberto = nav && nav.getAttribute('data-open') === 'true';
+        var delta = y - ultimoY;
+        if (y <= 480 || menuAberto || focoNoCabecalho()) header.classList.remove('is-oculto');
+        else if (delta > 6) header.classList.add('is-oculto');
+        else if (delta < -6) header.classList.remove('is-oculto');
+        if (Math.abs(delta) > 6 || y <= 480) ultimoY = y;
+      }
+
+      /* Parallax dos retratos e das órbitas, só fora do celular. */
+      var largo = window.innerWidth > 900;
+      Array.prototype.forEach.call(paralaxes, function (el) {
+        if (!largo) { el.style.removeProperty('--py'); return; }
+        var fator = parseFloat(el.getAttribute('data-paralaxe')) || 0;
+        el.style.setProperty('--py', (Math.min(y, 1100) * fator).toFixed(1) + 'px');
+      });
+
+      /* Frase do método: acende do topo da tela (85%) até o meio (35%). */
+      acesos.forEach(function (item) {
+        var r = item.el.getBoundingClientRect();
+        var p = limitar((vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.5));
+        var total = item.palavras.length;
+        var acesas = Math.round(p * total);
+        Array.prototype.forEach.call(item.palavras, function (w, i) { w.classList.toggle('on', i < acesas); });
+      });
+
+      /* Trajetória: o fio cresce e os marcos acendem na passagem. */
+      Array.prototype.forEach.call(progressos, function (el) {
+        var r = el.getBoundingClientRect();
+        var p = limitar((vh * 0.88 - r.top) / (vh * 0.33 + r.height));
+        el.style.setProperty('--p', p.toFixed(3));
+        var itens = el.querySelectorAll('li');
+        Array.prototype.forEach.call(itens, function (li, i) {
+          li.classList.toggle('on', p >= i / itens.length + 0.01);
+        });
+      });
+    };
+    var pedir = function () { if (!pedido) pedido = window.requestAnimationFrame(atualizar); };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    atualizar();
+
+    /* --- Ponteiro fino: brilho da capa e ímã ---------------------------- */
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var capa = document.querySelector('.capa');
+    if (capa) capa.addEventListener('pointermove', function (ev) {
+      var r = capa.getBoundingClientRect();
+      capa.style.setProperty('--gx', ((ev.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+      capa.style.setProperty('--gy', ((ev.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+    });
+    cada('[data-ima]', function (el) {
+      el.addEventListener('pointermove', function (ev) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--ix', ((ev.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px');
+        el.style.setProperty('--iy', ((ev.clientY - r.top - r.height / 2) * 0.3).toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.style.removeProperty('--ix');
+        el.style.removeProperty('--iy');
+      });
+    });
+  })();
 
   /* --- Ano corrente no rodapé -------------------------------------------- */
   var ano = document.getElementById('ano-corrente');

@@ -152,8 +152,8 @@
         },
         {
           "@type": "Question",
-          "name": "O escritório atende fora de Araucária?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Sim. A sede fica em Araucária/PR, e o atendimento digital alcança clientes em todo o Brasil, com reuniões remotas e envio de documentos por meios eletrônicos." }
+          "name": "O atendimento pode ser digital, mesmo fora de Araucária?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sim. A sede fica em Araucária/PR, e o atendimento digital alcança clientes em todo o Brasil, com reuniões por vídeo ou telefone e envio de documentos por meios eletrônicos. Alguns atos, como audiências presenciais, ainda exigem presença física." }
         },
         {
           "@type": "Question",
@@ -164,16 +164,6 @@
           "@type": "Question",
           "name": "As informações são confidenciais?",
           "acceptedAnswer": { "@type": "Answer", "text": "Sim. O sigilo profissional do advogado é dever legal previsto no Estatuto da Advocacia (Lei nº 8.906/1994) e no Código de Ética e Disciplina da OAB, e alcança inclusive os casos que não resultam em contratação." }
-        },
-        {
-          "@type": "Question",
-          "name": "O atendimento pode ser digital?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Pode. Reuniões por vídeo ou telefone, assinatura eletrônica e acompanhamento por mensagem são possíveis em boa parte das demandas. Algumas situações, como audiências presenciais e determinados atos, ainda exigem presença física." }
-        },
-        {
-          "@type": "Question",
-          "name": "Onde fica o escritório?",
-          "acceptedAnswer": { "@type": "Answer", "text": "O atendimento presencial acontece na sede, a Unidade Costeira, na Rua Manoel Ribas, 3416, em Araucária/PR. O escritório mantém um segundo endereço na Unidade Capela Velha, na Rua Avestruz, 30, Piso Superior." }
         },
         {
           "@type": "Question",
@@ -215,9 +205,7 @@
     <nav class="nav" id="nav-principal" data-open="false" aria-label="Navegação principal">
       <a href="#areas">Áreas</a>
       <a href="#escritorio">Escritório</a>
-      <a href="#metodo">Método</a>
-      <a href="#notas">Notas Jurídicas</a>
-      <a href="#unidades">Unidades</a>
+      <a href="/notas-juridicas">Notas Jurídicas</a>
       <a href="#contato">Contato</a>
     </nav>
 
@@ -239,32 +227,31 @@
 
 <main id="conteudo">
 
-  <!-- ================= HERO ================= -->
-  <section class="hero" aria-labelledby="hero-titulo">
-    <span class="hero-decor" aria-hidden="true">
-      <span class="hero-ring hero-ring--a"></span>
-      <span class="hero-ring hero-ring--b"></span>
-      <span class="hero-ring hero-ring--c"></span>
+  <!-- ================= CAPA =================
+       A capa diz três coisas e oferece duas saídas: onde, o quê, com quem; e
+       WhatsApp ou telefone. O resto do que ficava aqui (faixa de credenciais,
+       terceiro botão, linha de rodapé) saiu ou desceu para o contato. As
+       entradas são só CSS: com JavaScript desligado a capa aparece igual. -->
+  <section class="capa" aria-labelledby="capa-titulo">
+    <span class="capa-orbitas" aria-hidden="true" data-paralaxe="0.12">
+      <span class="capa-orbita capa-orbita--a"></span>
+      <span class="capa-orbita capa-orbita--b"></span>
     </span>
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Araucária · Paraná · Brasil</p>
-        <h1 id="hero-titulo">
-          <span class="hero-line">Advocacia em</span>
-          <span class="hero-complement">Araucária.</span>
-          <!-- O espaço fixo impede que a linha termine na preposição: a quebra
-               cai sempre em "Clareza antes / da decisão." -->
-          <span class="hero-ghost">Clareza antes da&nbsp;decisão.</span>
+    <span class="capa-luz" aria-hidden="true"></span>
+
+    <div class="wrap capa-grade">
+      <div class="capa-texto">
+        <p class="eyebrow capa-sobre">Araucária · Paraná · desde 2014</p>
+        <h1 id="capa-titulo" class="capa-titulo">
+          <span class="cl"><span>Advocacia em</span></span>
+          <span class="cl cl--ouro"><span>Araucária.</span></span>
+          <span class="cl cl--suave"><span>Clareza antes</span></span>
+          <span class="cl cl--suave"><span>da&nbsp;decisão.</span></span>
         </h1>
-        <p class="lead">
-          Escritório de advocacia em Araucária, com atuação nas áreas Criminal, Cível,
-          Família e Sucessões, Trabalhista e Empresarial. Assessoria jurídica para
-          pessoas e empresas desde 2014.
-        </p>
-        <!-- Só aparece até 900px, onde os retratos grandes ficam abaixo da
-             primeira tela. As imagens são as mesmas dos retratos, na menor
-             largura; com loading="lazy" o desktop, que não mostra a fila, não
-             chega a baixá-las. -->
+        <p class="capa-lead">Criminal, Família, Trabalhista, Cível e Empresarial.
+          Atendimento direto com os advogados.</p>
+
+        <!-- Só até 900px, onde os retratos grandes caem abaixo da primeira tela. -->
         <div class="hero-people">
           <span class="hp-fotos" aria-hidden="true">
             <picture>
@@ -276,345 +263,74 @@
               <img src="assets/retrato-jackson-lassen-420.webp" width="44" height="44" loading="lazy" decoding="async" alt="">
             </picture>
           </span>
-          <p>Atendimento direto com os advogados <strong>Vitor Lassen</strong> e <strong>Jackson Lassen</strong>.</p>
+          <p>Com <strong>Vitor Lassen</strong> e <strong>Jackson Lassen</strong>.</p>
         </div>
-        <div class="btn-row">
-          <a class="btn btn--gold" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
-             data-ev="whatsapp_click" data-ev-local="hero">Iniciar uma conversa</a>
-          <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="hero">Ligar em caso de urgência</a>
-          <a class="btn btn--line hero-scroll" href="#areas">Conheça as áreas
-            <svg class="ico-down" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M12 5v13M19 12l-7 7-7-7"/>
+
+        <div class="btn-row capa-acoes">
+          <a class="btn btn--gold" data-ima href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
+             data-ev="whatsapp_click" data-ev-local="hero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.26 8.21z"/>
+              <path d="M16.56 14.24c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.16.25-.64.8-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.38-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.09-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42l-.47-.01c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.06s.89 2.39 1.01 2.56c.12.16 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.19.2-.58.2-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/>
             </svg>
-          </a>
+            Iniciar uma conversa</a>
+          <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="hero">Ligar</a>
         </div>
-        <p class="hero-since">Atuando desde 2014, atendimento em todo o território nacional.</p>
+        <p class="capa-horario">Segunda a sexta-feira, das 09h às 17h. Atendimento digital em todo o Brasil.</p>
       </div>
 
-      <div class="portraits-wrap">
-        <div class="portraits">
-        <article class="portrait">
-          <figure>
-            <picture>
-              <source type="image/avif"
-                      srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
-                      sizes="(max-width: 900px) 45vw, 260px">
-              <source type="image/webp"
-                      srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
-                      sizes="(max-width: 900px) 45vw, 260px">
-              <img src="assets/retrato-vitor-lassen-640.jpg"
-                   srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
-                   sizes="(max-width: 900px) 45vw, 260px"
-                   width="640" height="800" fetchpriority="high" decoding="async"
-                   alt="Retrato do advogado Vitor Lassen">
-            </picture>
-            <figcaption>
-              <span class="p-name">Vitor Lassen</span>
-              <span class="p-oab">OAB/PR 71.257</span>
-            </figcaption>
-          </figure>
-        </article>
-        <article class="portrait">
-          <figure>
-            <picture>
-              <source type="image/avif"
-                      srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
-                      sizes="(max-width: 900px) 45vw, 260px">
-              <source type="image/webp"
-                      srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
-                      sizes="(max-width: 900px) 45vw, 260px">
-              <img src="assets/retrato-jackson-lassen-640.jpg"
-                   srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
-                   sizes="(max-width: 900px) 45vw, 260px"
-                   width="640" height="800" fetchpriority="high" decoding="async"
-                   alt="Retrato do advogado Jackson Lassen">
-            </picture>
-            <figcaption>
-              <span class="p-name">Jackson Lassen</span>
-              <span class="p-oab">OAB/PR 104.381</span>
-            </figcaption>
-          </figure>
-        </article>
-        </div>
+      <div class="capa-retratos">
+        <figure class="capa-retrato" data-paralaxe="-0.05">
+          <picture>
+            <source type="image/avif"
+                    srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
+                    sizes="(max-width: 900px) 45vw, 260px">
+            <source type="image/webp"
+                    srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
+                    sizes="(max-width: 900px) 45vw, 260px">
+            <img src="assets/retrato-vitor-lassen-640.jpg"
+                 srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
+                 sizes="(max-width: 900px) 45vw, 260px"
+                 width="640" height="800" fetchpriority="high" decoding="async"
+                 alt="Retrato do advogado Vitor Lassen">
+          </picture>
+          <figcaption>
+            <span class="p-name">Vitor Lassen</span>
+            <span class="p-oab">OAB/PR 71.257</span>
+          </figcaption>
+        </figure>
+        <figure class="capa-retrato" data-paralaxe="0.06">
+          <picture>
+            <source type="image/avif"
+                    srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
+                    sizes="(max-width: 900px) 45vw, 260px">
+            <source type="image/webp"
+                    srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
+                    sizes="(max-width: 900px) 45vw, 260px">
+            <img src="assets/retrato-jackson-lassen-640.jpg"
+                 srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
+                 sizes="(max-width: 900px) 45vw, 260px"
+                 width="640" height="800" fetchpriority="high" decoding="async"
+                 alt="Retrato do advogado Jackson Lassen">
+          </picture>
+          <figcaption>
+            <span class="p-name">Jackson Lassen</span>
+            <span class="p-oab">OAB/PR 104.381</span>
+          </figcaption>
+        </figure>
 
-        <!-- §3.3 — o selo informa o marco factual (ano de início), não uma
-             contagem de anos calculada em tempo de execução. -->
-        <p class="years-badge">
-          <span class="yb-label">Atuação jurídica</span>
-          <span class="yb-unit">Desde</span>
-          <span class="yb-num">2014</span>
-        </p>
+        <!-- Selo com o marco factual (ano de início), girando devagar. -->
+        <span class="capa-selo" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120" focusable="false">
+            <defs><path id="selo-volta" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+            <text><textPath href="#selo-volta" textLength="282" lengthAdjust="spacing">ADVOCACIA LASSEN · DESDE 2014 · </textPath></text>
+          </svg>
+          <span class="capa-selo-ano">2014</span>
+        </span>
       </div>
     </div>
-  </section>
 
-  <!-- ================= FAIXA DE CREDENCIAIS ================= -->
-  <div class="credbar">
-    <div class="wrap">
-      <ul>
-        <li>Atuação desde 2014</li>
-        <li>Sede no Costeira, Araucária/PR</li>
-        <li>Atendimento digital em todo o Brasil</li>
-        <li>Segunda a sexta-feira, das 09h às 17h</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- ================= ÁREAS ================= -->
-  <section id="areas" class="band-light" aria-labelledby="areas-titulo">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">01</span>
-          <p class="sec-label">Áreas de atuação</p>
-        </div>
-        <h2 id="areas-titulo" class="sec-title">Cinco frentes principais e um escritório full-service ao redor delas.</h2>
-        <p class="sec-aside">Cada frente principal tem uma página própria, com as situações atendidas,
-          os documentos que costumam importar e as dúvidas mais frequentes.</p>
-      </div>
-
-      <div class="area-grid reveal">
-        <a class="area-card" href="/advogado-criminal-araucaria">
-          <span class="a-num">01</span>
-          <h3>Advocacia Criminal</h3>
-          <p>Defesa técnica desde a fase de investigação até os tribunais, com atuação em prisões em flagrante, audiências de custódia, inquéritos e ações penais.</p>
-          <span class="a-go">Ver a página completa →</span>
-        </a>
-        <a class="area-card" href="/advogado-familia-araucaria">
-          <span class="a-num">02</span>
-          <h3>Família e Sucessões</h3>
-          <p>Divórcio, guarda, alimentos, união estável, inventário, partilha e planejamento sucessório, com atenção ao momento vivido pela família.</p>
-          <span class="a-go">Ver a página completa →</span>
-        </a>
-        <a class="area-card" href="/advogado-trabalhista-araucaria">
-          <span class="a-num">03</span>
-          <h3>Direito Trabalhista</h3>
-          <p>Atuação para trabalhadores e para empresas: verbas rescisórias, vínculo, horas extras, adoecimento no trabalho, defesas e acordos.</p>
-          <span class="a-go">Ver a página completa →</span>
-        </a>
-        <a class="area-card" href="/advogado-civel-araucaria">
-          <span class="a-num">04</span>
-          <h3>Direito Cível</h3>
-          <p>Contratos, cobranças, responsabilidade civil, relações de consumo, questões de imóveis e conflitos entre particulares e empresas.</p>
-          <span class="a-go">Ver a página completa →</span>
-        </a>
-        <a class="area-card" href="/advogado-empresarial-araucaria">
-          <span class="a-num">05</span>
-          <h3>Direito Empresarial</h3>
-          <p>Constituição e alteração de empresas, contratos comerciais, conflitos entre sócios, cobranças e assessoria jurídica preventiva.</p>
-          <span class="a-go">Ver a página completa →</span>
-        </a>
-      </div>
-
-      <div class="cta-strip reveal">
-        <div class="cs-texto">
-          <p class="cs-titulo">Não sabe em qual área o seu caso se encaixa?</p>
-          <p class="cs-sub">Quatro perguntas rápidas organizam o assunto antes do primeiro contato. Ou fale direto pelo WhatsApp.</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--dark" href="#triagem">Responder 4 perguntas</a>
-          <a class="btn btn--line" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato.%20Ainda%20n%C3%A3o%20sei%20em%20qual%20%C3%A1rea%20o%20meu%20caso%20se%20encaixa." target="_blank" rel="noopener noreferrer"
-             data-ev="whatsapp_click" data-ev-local="areas">Falar pelo WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PÁGINAS DE TEMA =================
-       Recortes dentro das áreas, com página própria. Sem esta faixa elas só
-       existiam no sitemap e nos links entre si: nem a home nem as páginas de
-       área apontavam para nenhuma delas. -->
-  <section id="temas" class="band-light tight" aria-labelledby="temas-titulo">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Situações específicas</p>
-        <h2 id="temas-titulo">Algumas dúvidas chegam prontas. Estas têm página própria.</h2>
-      </div>
-
-      <div class="temas reveal">
-        <a class="tema-card" href="/prisao-em-flagrante-araucaria">
-          <span class="t-cat">Criminal</span>
-          <h3>Prisão em flagrante</h3>
-          <p>O que a lei prevê nas primeiras horas: comunicação ao juiz, nota de culpa, audiência de custódia e as decisões possíveis.</p>
-          <span class="a-go">Ler a página →</span>
-        </a>
-        <a class="tema-card" href="/pensao-alimenticia-araucaria">
-          <span class="t-cat">Família e Sucessões</span>
-          <h3>Pensão alimentícia</h3>
-          <p>Como o valor é fixado, o que a lei prevê quando ele deixa de ser pago e em que situações cabe pedir revisão.</p>
-          <span class="a-go">Ler a página →</span>
-        </a>
-        <a class="tema-card" href="/uniao-estavel-araucaria">
-          <span class="t-cat">Família e Sucessões</span>
-          <h3>União estável</h3>
-          <p>O que caracteriza, como se documenta e o que muda em bens, sucessão e dissolução.</p>
-          <span class="a-go">Ler a página →</span>
-        </a>
-        <a class="tema-card" href="/rescisao-indireta-araucaria">
-          <span class="t-cat">Trabalhista</span>
-          <h3>Rescisão indireta</h3>
-          <p>Quando a falta grave é do empregador, a CLT permite pedir em juízo o fim do contrato com os efeitos da dispensa sem justa causa.</p>
-          <span class="a-go">Ler a página →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= EXPLORADOR DAS DEMAIS ÁREAS ================= -->
-  <section class="band-light tight" aria-labelledby="explorador-titulo">
-    <div class="wrap explorer-split">
-      <div class="section-head reveal">
-        <p class="eyebrow">Mapa de atuação</p>
-        <h2 id="explorador-titulo">Explore as demais frentes jurídicas e os serviços relacionados.</h2>
-      </div>
-
-      <div class="explorer reveal">
-        <details>
-          <summary data-num="01">Direito Médico e da Saúde</summary>
-          <div class="panel">
-            <p>Atuação em demandas envolvendo profissionais e instituições de saúde, tanto na defesa quanto na representação de pacientes.</p>
-            <ul>
-              <li>Responsabilidade civil na área da saúde</li>
-              <li>Processos em conselhos profissionais</li>
-              <li>Negativas e conflitos com planos de saúde</li>
-              <li>Assessoria preventiva a clínicas e consultórios</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20M%C3%A9dico%20e%20da%20Sa%C3%BAde." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-saude">Conversar sobre Direito Médico</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="02">Direito Tributário</summary>
-          <div class="panel">
-            <p>Análise da carga tributária, defesa em cobranças e discussão administrativa e judicial de tributos.</p>
-            <ul>
-              <li>Planejamento tributário</li>
-              <li>Defesa em autos de infração</li>
-              <li>Recursos administrativos</li>
-              <li>Discussão de créditos e valores pagos indevidamente</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Tribut%C3%A1rio." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-tributario">Conversar sobre Direito Tributário</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="03">Direito Previdenciário</summary>
-          <div class="panel">
-            <p>Orientação e atuação em pedidos, revisões e recursos de benefícios junto ao INSS e na Justiça Federal.</p>
-            <ul>
-              <li>Aposentadorias</li>
-              <li>Benefícios por incapacidade</li>
-              <li>Pensão por morte</li>
-              <li>BPC/LOAS</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Previdenci%C3%A1rio." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-previdenciario">Conversar sobre Direito Previdenciário</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="04">Sucessões e Inventários</summary>
-          <div class="panel">
-            <p>Condução de inventários judiciais e extrajudiciais, partilha de bens e regularização de heranças.</p>
-            <ul>
-              <li>Inventário judicial e extrajudicial</li>
-              <li>Partilha de bens</li>
-              <li>Sobrepartilha</li>
-              <li>Regularização de bens do espólio</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20sucess%C3%B5es%20e%20invent%C3%A1rios." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-sucessoes">Conversar sobre sucessões e inventários</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="05">Usucapião e questões de imóveis</summary>
-          <div class="panel">
-            <p>Regularização da propriedade e defesa da posse, na via judicial ou extrajudicial.</p>
-            <ul>
-              <li>Usucapião judicial e extrajudicial</li>
-              <li>Ações possessórias</li>
-              <li>Regularização de matrícula</li>
-              <li>Conflitos de vizinhança e divisas</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20usucapi%C3%A3o%20e%20quest%C3%B5es%20de%20im%C3%B3veis." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-usucapiao">Conversar sobre usucapião e imóveis</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="06">Contratos</summary>
-          <div class="panel">
-            <p>Elaboração, revisão e discussão de contratos entre pessoas e entre empresas, com foco em reduzir risco antes do conflito.</p>
-            <ul>
-              <li>Elaboração e revisão contratual</li>
-              <li>Distratos e rescisões</li>
-              <li>Cobrança e execução de contratos</li>
-              <li>Negociação de cláusulas e garantias</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20contratos." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-contratos">Conversar sobre contratos</a>
-          </div>
-        </details>
-        <details>
-          <summary data-num="07">Planejamento sucessório</summary>
-          <div class="panel">
-            <p>Organização patrimonial em vida, para reduzir conflito familiar e custo no futuro inventário.</p>
-            <ul>
-              <li>Testamento</li>
-              <li>Doação com reserva de usufruto</li>
-              <li>Organização de bens familiares</li>
-              <li>Orientação a famílias empresárias</li>
-            </ul>
-            <a class="link-arrow panel-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20planejamento%20sucess%C3%B3rio." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="mapa-planejamento">Conversar sobre planejamento sucessório</a>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= MÉTODO ================= -->
-  <section id="metodo" class="band-dark has-watermark" aria-labelledby="metodo-titulo">
-    <span class="watermark" aria-hidden="true">Método</span>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">02</span>
-          <p class="sec-label">Método de atuação</p>
-        </div>
-        <h2 id="metodo-titulo" class="sec-title">Uma boa estratégia começa com a <em>pergunta certa</em>.</h2>
-        <p class="sec-aside">Jurídico é sobre lei, mas também sobre pessoas, tempo e escolha.
-          É assim que cada caso é conduzido aqui.</p>
-      </div>
-      <div class="steps reveal">
-        <article class="step">
-          <span class="s-num">01</span>
-          <h3>Escuta e contexto</h3>
-          <p>Entendemos os fatos, os documentos e as prioridades.</p>
-        </article>
-        <article class="step">
-          <span class="s-num">02</span>
-          <h3>Leitura estratégica</h3>
-          <p>Apresentamos riscos, possibilidades e próximos passos.</p>
-        </article>
-        <article class="step">
-          <span class="s-num">03</span>
-          <h3>Condução próxima</h3>
-          <p>Atuamos com comunicação clara ao longo de todo o trabalho.</p>
-        </article>
-      </div>
-
-      <div class="cta-strip reveal">
-        <div class="cs-texto">
-          <p class="cs-titulo">O primeiro passo é a escuta.</p>
-          <p class="cs-sub">Conte o que aconteceu. A primeira conversa serve para entender os fatos, os documentos e a urgência.</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--gold" href="#triagem">Começar pela triagem</a>
-          <a class="btn btn--line" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
-             data-ev="whatsapp_click" data-ev-local="metodo">Falar pelo WhatsApp</a>
-        </div>
-      </div>
-    </div>
+    <a class="capa-rolar" href="#areas"><span class="sr-only">Ir para as áreas de atuação</span></a>
   </section>
 
   <!-- ================= MARQUISE DE ÁREAS ================= -->
@@ -633,161 +349,212 @@
     </div>
   </div>
 
-  <!-- ================= ESCRITÓRIO E ADVOGADOS ================= -->
-  <section id="escritorio" class="band-paper" aria-labelledby="escritorio-titulo">
+  <!-- ================= ÁREAS =================
+       As cinco frentes principais viram linhas grandes, cada uma com uma frase
+       e, quando existe, o atalho para a página de tema. O mapa das demais
+       frentes (antes sete painéis com listas) virou uma fila de atalhos que
+       abrem o WhatsApp já com o assunto escrito. -->
+  <section id="areas" class="band-light frentes" aria-labelledby="areas-titulo">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">03</span>
-          <p class="sec-label">O escritório</p>
-        </div>
-        <h2 id="escritorio-titulo" class="sec-title">Experiência que escuta. <em>Técnica que se posiciona.</em></h2>
-        <p class="sec-aside">A Advocacia Lassen atua desde 2014 em Araucária. O contato é direto com
-          quem conduz o trabalho, e cada caso é lido considerando as áreas do Direito que
-          efetivamente o alcançam.</p>
+      <div class="frentes-topo">
+        <p class="eyebrow">Áreas de atuação</p>
+        <h2 id="areas-titulo" class="frentes-titulo" data-split>Em que podemos <em>ajudar</em>?</h2>
       </div>
 
-      <div class="lawyers reveal">
-        <article class="lawyer">
-          <picture>
-            <source type="image/avif"
-                    srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
-                    sizes="(max-width: 700px) 100vw, 420px">
-            <source type="image/webp"
-                    srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
-                    sizes="(max-width: 700px) 100vw, 420px">
-            <img src="assets/retrato-vitor-lassen-640.jpg"
-                 srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
-                 sizes="(max-width: 700px) 100vw, 420px"
-                 width="640" height="800" loading="lazy" decoding="async"
-                 alt="Advogado Vitor Lassen, sócio fundador da Advocacia Lassen">
-          </picture>
-          <div class="l-body">
-            <h3>Vitor Lassen</h3>
-            <p class="l-role">Sócio fundador</p>
-            <span class="l-oab">OAB/PR 71.257</span>
-            <p class="l-bio">Advogado atuante desde 2014, graduado pela Unifacear e integrante da
-              primeira turma formada pela instituição. Exerceu a função de Secretário de Trabalho e
-              Emprego de Araucária, experiência que ampliou sua leitura das demandas sociais e
-              institucionais.</p>
-            <a class="link-arrow l-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Vitor%20Lassen." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="advogado-vitor">Conversar com Vitor Lassen</a>
+      <ol class="frentes-lista" data-stagger>
+        <li class="frente">
+          <span class="frente-num" aria-hidden="true">01</span>
+          <h3><a class="frente-link" href="/advogado-criminal-araucaria"><span>Advocacia Criminal</span></a></h3>
+          <div class="frente-texto">
+            <p>Defesa técnica desde a investigação até os tribunais.</p>
+            <p class="frente-temas"><a class="chip" href="/prisao-em-flagrante-araucaria">Prisão em flagrante</a></p>
           </div>
-        </article>
+          <span class="frente-seta" aria-hidden="true"></span>
+        </li>
+        <li class="frente">
+          <span class="frente-num" aria-hidden="true">02</span>
+          <h3><a class="frente-link" href="/advogado-familia-araucaria"><span>Família e Sucessões</span></a></h3>
+          <div class="frente-texto">
+            <p>Divórcio, guarda, alimentos, união estável e inventário.</p>
+            <p class="frente-temas">
+              <a class="chip" href="/pensao-alimenticia-araucaria">Pensão alimentícia</a>
+              <a class="chip" href="/uniao-estavel-araucaria">União estável</a>
+            </p>
+          </div>
+          <span class="frente-seta" aria-hidden="true"></span>
+        </li>
+        <li class="frente">
+          <span class="frente-num" aria-hidden="true">03</span>
+          <h3><a class="frente-link" href="/advogado-trabalhista-araucaria"><span>Direito Trabalhista</span></a></h3>
+          <div class="frente-texto">
+            <p>Para trabalhadores e para empresas: rescisão, vínculo, horas extras e acordos.</p>
+            <p class="frente-temas"><a class="chip" href="/rescisao-indireta-araucaria">Rescisão indireta</a></p>
+          </div>
+          <span class="frente-seta" aria-hidden="true"></span>
+        </li>
+        <li class="frente">
+          <span class="frente-num" aria-hidden="true">04</span>
+          <h3><a class="frente-link" href="/advogado-civel-araucaria"><span>Direito Cível</span></a></h3>
+          <div class="frente-texto">
+            <p>Contratos, cobranças, consumo, imóveis e responsabilidade civil.</p>
+          </div>
+          <span class="frente-seta" aria-hidden="true"></span>
+        </li>
+        <li class="frente">
+          <span class="frente-num" aria-hidden="true">05</span>
+          <h3><a class="frente-link" href="/advogado-empresarial-araucaria"><span>Direito Empresarial</span></a></h3>
+          <div class="frente-texto">
+            <p>Sociedades, contratos comerciais e assessoria preventiva.</p>
+          </div>
+          <span class="frente-seta" aria-hidden="true"></span>
+        </li>
+      </ol>
 
-        <article class="lawyer">
-          <picture>
-            <source type="image/avif"
-                    srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
-                    sizes="(max-width: 700px) 100vw, 420px">
-            <source type="image/webp"
-                    srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
-                    sizes="(max-width: 700px) 100vw, 420px">
-            <img src="assets/retrato-jackson-lassen-640.jpg"
-                 srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
-                 sizes="(max-width: 700px) 100vw, 420px"
-                 width="640" height="800" loading="lazy" decoding="async"
-                 alt="Advogado Jackson Lassen, da Advocacia Lassen">
-          </picture>
-          <div class="l-body">
-            <h3>Jackson Lassen</h3>
-            <p class="l-role">Advogado</p>
-            <span class="l-oab">OAB/PR 104.381</span>
-            <p class="l-bio">Advogado com atuação voltada à defesa técnica e estratégica. Possui
-              pós-graduação em Direito e Processo Constitucional e Direito e Processo Penal pela
-              ABDConst, com perfil analítico e foco na construção de soluções jurídicas
-              fundamentadas.</p>
-            <a class="link-arrow l-cta" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Jackson%20Lassen." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="advogado-jackson">Conversar com Jackson Lassen</a>
-          </div>
-        </article>
+      <div class="frentes-mais" data-revela>
+        <p class="frentes-mais-rotulo">Também atuamos em</p>
+        <ul class="frentes-chips">
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20M%C3%A9dico%20e%20da%20Sa%C3%BAde." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-saude">Direito Médico e da Saúde</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Tribut%C3%A1rio." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-tributario">Tributário</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20Direito%20Previdenci%C3%A1rio." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-previdenciario">Previdenciário</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20sucess%C3%B5es%20e%20invent%C3%A1rios." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-sucessoes">Inventários</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20planejamento%20sucess%C3%B3rio." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-planejamento">Planejamento sucessório</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20usucapi%C3%A3o%20e%20quest%C3%B5es%20de%20im%C3%B3veis." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-usucapiao">Usucapião e imóveis</a></li>
+          <li><a class="chip chip--wa" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20sobre%20contratos." target="_blank" rel="noopener noreferrer"
+                 data-ev="whatsapp_click" data-ev-local="mapa-contratos">Contratos</a></li>
+        </ul>
+        <a class="link-arrow frentes-triagem" href="#triagem">Não sabe a área? Responda 4 perguntas</a>
       </div>
     </div>
   </section>
 
-  <!-- ================= HISTÓRIA ================= -->
-  <section id="historia" class="band-dark" aria-labelledby="historia-titulo">
+  <!-- ================= MÉTODO =================
+       Uma frase só, acesa palavra por palavra conforme a rolagem, e os três
+       passos em uma linha cada. -->
+  <section id="metodo" class="band-dark manifesto" aria-labelledby="metodo-titulo">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">04</span>
-          <p class="sec-label">Trajetória</p>
-        </div>
-        <h2 id="historia-titulo" class="sec-title">De duas áreas a uma advocacia <em>full-service</em>.</h2>
-        <p class="sec-aside">Uma década de atuação contínua em Araucária, contada pelos momentos que
-          mudaram a forma de conduzir os casos.</p>
+      <p class="eyebrow">Método</p>
+      <h2 id="metodo-titulo" class="manifesto-titulo" data-scrub>Uma boa estratégia começa com a <em>pergunta certa</em>.</h2>
+      <ol class="passos" data-stagger>
+        <li class="passo">
+          <span class="passo-num" aria-hidden="true">01</span>
+          <h3>Escuta</h3>
+          <p>Fatos, documentos e prioridades.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-num" aria-hidden="true">02</span>
+          <h3>Leitura</h3>
+          <p>Riscos, possibilidades e próximos passos.</p>
+        </li>
+        <li class="passo">
+          <span class="passo-num" aria-hidden="true">03</span>
+          <h3>Condução</h3>
+          <p>Comunicação clara do começo ao fim.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= ESCRITÓRIO =================
+       Os dois advogados com uma frase de biografia cada, e a trajetória
+       reduzida a cinco marcos numa linha que se desenha com a rolagem. -->
+  <section id="escritorio" class="band-paper equipe" aria-labelledby="escritorio-titulo">
+    <div class="wrap">
+      <div class="equipe-topo">
+        <p class="eyebrow">O escritório</p>
+        <h2 id="escritorio-titulo" class="equipe-titulo" data-split>Experiência que escuta. <em>Técnica que se posiciona.</em></h2>
       </div>
 
-      <div class="timeline reveal" data-carrossel="Trajetória do escritório">
-        <article class="tl-item">
-          <div class="tl-year">2014</div>
-          <div>
-            <h3 class="tl-title">O primeiro capítulo</h3>
-            <p class="tl-desc">O escritório nasce em Araucária com atuação em Direito Civil e Penal e
-              uma convicção: cada cliente precisa compreender o caminho antes de percorrê-lo.</p>
+      <div class="equipe-grade" data-stagger>
+        <article class="advogado">
+          <div class="advogado-foto">
+            <picture>
+              <source type="image/avif"
+                      srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
+                      sizes="(max-width: 560px) 100vw, 300px">
+              <source type="image/webp"
+                      srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
+                      sizes="(max-width: 560px) 100vw, 300px">
+              <img src="assets/retrato-vitor-lassen-640.jpg"
+                   srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
+                   sizes="(max-width: 560px) 100vw, 300px"
+                   width="640" height="800" loading="lazy" decoding="async"
+                   alt="Advogado Vitor Lassen, sócio fundador da Advocacia Lassen">
+            </picture>
+          </div>
+          <div class="advogado-corpo">
+            <p class="advogado-cargo">Sócio fundador · OAB/PR 71.257</p>
+            <h3>Vitor Lassen</h3>
+            <p>Advogado desde 2014, da primeira turma formada pela Unifacear. Foi Secretário de
+              Trabalho e Emprego de Araucária.</p>
+            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Vitor%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-vitor">Conversar com Vitor</a>
           </div>
         </article>
-        <article class="tl-item">
-          <div class="tl-year">2016</div>
-          <div>
-            <h3 class="tl-title">Novas frentes</h3>
-            <p class="tl-desc">A experiência acumulada abre espaço para demandas empresariais,
-              trabalhistas e para o fortalecimento da advocacia criminal.</p>
+
+        <article class="advogado">
+          <div class="advogado-foto">
+            <picture>
+              <source type="image/avif"
+                      srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
+                      sizes="(max-width: 560px) 100vw, 300px">
+              <source type="image/webp"
+                      srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
+                      sizes="(max-width: 560px) 100vw, 300px">
+              <img src="assets/retrato-jackson-lassen-640.jpg"
+                   srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
+                   sizes="(max-width: 560px) 100vw, 300px"
+                   width="640" height="800" loading="lazy" decoding="async"
+                   alt="Advogado Jackson Lassen, da Advocacia Lassen">
+            </picture>
           </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-year">2018</div>
-          <div>
-            <h3 class="tl-title">Modelo full-service</h3>
-            <p class="tl-desc">A atuação deixa de ser fragmentada. Diferentes áreas do Direito passam
-              a conversar dentro de uma estratégia jurídica integrada.</p>
-          </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-year">2020</div>
-          <div>
-            <h3 class="tl-title">Consolidação</h3>
-            <p class="tl-desc">O atendimento próximo, a leitura multidisciplinar e a presença regional
-              consolidam um modelo preparado para pessoas e empresas.</p>
-          </div>
-        </article>
-        <article class="tl-item">
-          <div class="tl-year">2026</div>
-          <div>
-            <h3 class="tl-title">Uma estrutura em movimento</h3>
-            <p class="tl-desc">Sede no Costeira, em Araucária, atendimento digital e uma experiência
-              jurídica desenhada para decisões cada vez mais complexas.</p>
+          <div class="advogado-corpo">
+            <p class="advogado-cargo">Advogado · OAB/PR 104.381</p>
+            <h3>Jackson Lassen</h3>
+            <p>Pós-graduado em Direito e Processo Constitucional e em Direito e Processo Penal
+              pela ABDConst.</p>
+            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Jackson%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-jackson">Conversar com Jackson</a>
           </div>
         </article>
       </div>
-      <p class="carrossel-dica" aria-hidden="true">Deslize para ver a trajetória</p>
+
+      <div class="trajeto" id="historia" data-progresso>
+        <h3 class="trajeto-rotulo">Trajetória</h3>
+        <ol class="trajeto-lista">
+          <li><span class="trajeto-ano">2014</span><span class="trajeto-marco">Fundação em Araucária</span></li>
+          <li><span class="trajeto-ano">2016</span><span class="trajeto-marco">Novas frentes</span></li>
+          <li><span class="trajeto-ano">2018</span><span class="trajeto-marco">Modelo full-service</span></li>
+          <li><span class="trajeto-ano">2020</span><span class="trajeto-marco">Consolidação</span></li>
+          <li><span class="trajeto-ano">2026</span><span class="trajeto-marco">Estrutura em movimento</span></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- ================= NOTAS JURÍDICAS ================= -->
   <section id="notas" class="band-light" aria-labelledby="notas-titulo">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">05</span>
-          <p class="sec-label">Notas Jurídicas</p>
+      <div class="notas-topo">
+        <div>
+          <p class="eyebrow">Notas Jurídicas</p>
+          <h2 id="notas-titulo" class="notas-titulo" data-split>Nem toda dúvida vira processo. <em>Nem todo caso cabe no silêncio.</em></h2>
         </div>
-        <h2 id="notas-titulo" class="sec-title">Nem toda dúvida vira processo. Nem todo caso cabe no silêncio.</h2>
-        <p class="sec-aside">Orientação sobre as perguntas que se repetem no atendimento e
-          posicionamentos sobre casos sensíveis em que o escritório atua ou se manifesta, sempre
-          dentro dos limites do sigilo profissional.<br><br>
-          <a class="link-arrow" href="/notas-juridicas">Ver todas as notas</a></p>
+        <a class="link-arrow" href="/notas-juridicas">Ver todas as notas</a>
       </div>
 
-      <div class="notes reveal" data-carrossel="Notas jurídicas em destaque">
+      <div class="notes notas-home" data-stagger data-carrossel="Notas jurídicas em destaque">
         <a class="note-card" href="/nota-guarda-compartilhada">
           <div class="note-cover" aria-hidden="true">01</div>
           <div class="note-body">
             <span class="note-cat">Orientação · Família</span>
             <h3>Guarda compartilhada: o que a lei determina e o que os pais entendem errado</h3>
-            <p>Desde 2014 ela é a regra, mesmo sem acordo entre os pais. Divide a responsabilidade
-              pelas decisões, o que não é a mesma coisa que dividir o tempo de convivência.</p>
-            <span class="note-meta"><span>Publicada em 11/08/2026</span><span>7 min de leitura</span></span>
+            <span class="note-meta"><span>7 min de leitura</span></span>
             <span class="a-go">Ler a nota</span>
           </div>
         </a>
@@ -796,9 +563,7 @@
           <div class="note-body">
             <span class="note-cat">Orientação · Trabalhista</span>
             <h3>O que conferir antes de assinar uma rescisão de contrato de trabalho</h3>
-            <p>Prazo de dez dias para pagamento, fim da homologação obrigatória no sindicato e o
-              prazo que começa a correr no dia em que o contrato termina.</p>
-            <span class="note-meta"><span>Publicada em 11/08/2026</span><span>7 min de leitura</span></span>
+            <span class="note-meta"><span>7 min de leitura</span></span>
             <span class="a-go">Ler a nota</span>
           </div>
         </a>
@@ -807,9 +572,7 @@
           <div class="note-body">
             <span class="note-cat">Caso de repercussão</span>
             <h3>Alegações de agressão, tortura e abuso de autoridade em Araucária</h3>
-            <p>O escritório acompanha a apuração de fatos ocorridos em Araucária e explica quais
-              caminhos jurídicos existem quando se alega violência praticada por agente público.</p>
-            <span class="note-meta"><span>Atualizada em 11/08/2026</span><span>4 min de leitura</span></span>
+            <span class="note-meta"><span>4 min de leitura</span></span>
             <span class="a-go">Ler a nota</span>
           </div>
         </a>
@@ -818,119 +581,17 @@
     </div>
   </section>
 
-  <!-- ================= PRAZO E PRESERVAÇÃO DE PROVAS ================= -->
-  <section class="highlight" aria-labelledby="prazo-titulo">
-    <div class="wrap">
-      <div class="alert-head">
-        <span class="badge-alert" aria-hidden="true">!</span>
-        <p class="eyebrow no-dash">Prazo e preservação de provas</p>
-      </div>
-      <h2 id="prazo-titulo">Alguns direitos têm prazo. Algumas provas não esperam.</h2>
-      <p>Mensagens podem ser apagadas, imagens podem deixar de existir e prazos podem encerrar
-        possibilidades. Organizar documentos e compreender o cenário com antecedência ajuda a
-        preservar opções jurídicas.</p>
-      <p><strong>Análise individual, sigilosa e sem promessa de resultado.</strong></p>
-      <div class="btn-row">
-        <a class="btn btn--dark" href="#contato">Organizar meu primeiro contato</a>
-        <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="destaque">Ligar em caso de urgência</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= UNIDADES E PRESENÇA LOCAL =================
-       §10 — "Presença local" e "Onde estamos" eram duas seções seguidas na
-       mesma faixa, repetindo os dois endereços e os mesmos botões. Aqui viram
-       uma seção só: as duas unidades, o horário, as rotas, o perfil público da
-       sede e a chamada para avaliação. O ancoradouro #unidades foi mantido
-       porque é o que o menu de todas as páginas usa; #avaliacoes segue
-       existindo como alvo secundário para links antigos. -->
-  <section id="unidades" class="band-paper" aria-labelledby="unidades-titulo">
-    <span id="avaliacoes" class="anchor-alias" aria-hidden="true"></span>
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">06</span>
-          <p class="sec-label">Presença local</p>
-        </div>
-        <h2 id="unidades-titulo" class="sec-title">A sede fica <em>no Costeira</em>, em Araucária.</h2>
-        <p class="sec-aside">É onde o atendimento presencial acontece. O escritório mantém um
-          segundo endereço na Capela Velha e atende de forma digital em todo o Brasil. Endereço,
-          rotas e avaliações ficam no perfil público do Google. Nada é reproduzido aqui.</p>
-      </div>
-
-      <div class="units units--sede reveal">
-        <article class="unit unit--sede">
-          <p class="u-index"><span>Sede</span><em>Costeira</em></p>
-          <h3>Unidade Costeira</h3>
-          <address>
-            Rua Manoel Ribas, 3416<br>
-            Costeira, Araucária/PR
-          </address>
-          <p class="u-hours">Segunda a sexta-feira, das 09h às 17h</p>
-          <div class="btn-row">
-            <a class="btn btn--gold btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Manoel+Ribas%2C+3416+-+Costeira%2C+Arauc%C3%A1ria+-+PR"
-               target="_blank" rel="noopener noreferrer" data-ev="route_click" data-ev-local="costeira">Traçar rota</a>
-            <a class="btn btn--line btn--sm" href="https://www.google.com/maps?cid=5347423888633444923"
-               target="_blank" rel="noopener noreferrer" data-ev="google_reviews_click" data-ev-local="costeira">Abrir no Google</a>
-          </div>
-        </article>
-
-        <article class="unit unit--apoio">
-          <p class="u-index"><span>Segundo endereço</span><em>Capela Velha</em></p>
-          <h3>Unidade Capela Velha</h3>
-          <address>
-            Rua Avestruz, 30, Piso Superior<br>
-            Capela Velha, Araucária/PR
-          </address>
-          <p class="u-hours">Segunda a sexta-feira, das 09h às 17h</p>
-          <div class="btn-row">
-            <!-- Esta unidade ainda não tem perfil público próprio no Google. Enquanto
-                 não houver URL oficial dela, aqui fica só a rota: o perfil da sede não
-                 pode aparecer como se fosse o desta unidade. Ver README.md. -->
-            <a class="btn btn--line btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR"
-               target="_blank" rel="noopener noreferrer" data-ev="route_click" data-ev-local="capela-velha">Traçar rota</a>
-          </div>
-        </article>
-      </div>
-
-      <aside class="review-cta reveal">
-        <div class="rc-texto">
-          <h3>Já foi atendido pelo escritório?</h3>
-          <p>Seu relato no perfil público ajuda quem procura orientação jurídica em Araucária.
-            Avaliações refletem experiências individuais e não representam promessa de resultado.</p>
-        </div>
-        <div class="btn-row">
-          <!-- Link de avaliação direta da sede, fornecido pelo próprio Perfil da Empresa
-               no Google. Abre o formulário em um clique, sem passar pela ficha. Equivale a
-               writereview?placeid=ChIJbwYGMlsD3ZQROzpv4bHdNUo; a forma curta é preferida
-               porque sobrevive a uma troca de Place ID. Ver assets/config.js. -->
-          <a class="btn btn--gold btn--sm" href="https://g.page/r/CTs6b-Gx3TVKEBM/review"
-             target="_blank" rel="noopener noreferrer"
-             aria-label="Avaliar a Advocacia Lassen no Google"
-             data-ev="google_reviews_click" data-ev-local="deixar-avaliacao">
-            <svg class="ico-star" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-              <path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42 6.2 20.47l1.11-6.46-4.7-4.58 6.49-.95L12 2.6z"/>
-            </svg>
-            Avaliar no Google</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
   <!-- ================= FAQ ================= -->
-  <section id="faq" class="band-light" aria-labelledby="faq-titulo">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="sec-index">
-          <span class="sec-num">07</span>
-          <p class="sec-label">Perguntas frequentes</p>
-        </div>
-        <h2 id="faq-titulo" class="sec-title">Antes da <em>primeira conversa</em>.</h2>
-        <p class="sec-aside">Dúvidas que aparecem antes do primeiro contato, respondidas sem
-          promessa de resultado.</p>
+  <section id="faq" class="band-paper" aria-labelledby="faq-titulo">
+    <div class="wrap faq-grade">
+      <div class="faq-topo">
+        <p class="eyebrow">Perguntas frequentes</p>
+        <h2 id="faq-titulo" class="faq-titulo" data-split>Antes da <em>primeira conversa</em>.</h2>
+        <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20tenho%20uma%20d%C3%BAvida%20antes%20do%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
+           data-ev="whatsapp_click" data-ev-local="faq-cta">Enviar outra dúvida</a>
       </div>
 
-      <div class="faq reveal">
+      <div class="faq faq-lista" data-revela>
         <details>
           <summary>Como funciona o primeiro atendimento?</summary>
           <div class="panel">
@@ -940,10 +601,11 @@
           </div>
         </details>
         <details>
-          <summary>O escritório atende fora de Araucária?</summary>
+          <summary>O atendimento pode ser digital, mesmo fora de Araucária?</summary>
           <div class="panel">
             <p>Sim. A sede fica em Araucária/PR, e o atendimento digital alcança clientes em todo o
-              Brasil, com reuniões remotas e envio de documentos por meios eletrônicos.</p>
+              Brasil, com reuniões por vídeo ou telefone e envio de documentos por meios eletrônicos.
+              Alguns atos, como audiências presenciais, ainda exigem presença física.</p>
           </div>
         </details>
         <details>
@@ -951,9 +613,8 @@
           <div class="panel">
             <p>Documento de identidade, comprovante de endereço e tudo o que se relacione diretamente
               ao caso: contratos, notificações, boletins de ocorrência, holerites, exames, conversas e
-              comprovantes.</p>
-            <p>Se não tiver certeza do que é relevante, leve o que tiver. A triagem é feita junto com
-              o advogado.</p>
+              comprovantes. Se não tiver certeza do que é relevante, leve o que tiver. A triagem é
+              feita junto com o advogado.</p>
           </div>
         </details>
         <details>
@@ -965,22 +626,6 @@
           </div>
         </details>
         <details>
-          <summary>O atendimento pode ser digital?</summary>
-          <div class="panel">
-            <p>Pode. Reuniões por vídeo ou telefone, assinatura eletrônica e acompanhamento por
-              mensagem são possíveis em boa parte das demandas. Algumas situações, como audiências
-              presenciais e determinados atos, ainda exigem presença física.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Onde fica o escritório?</summary>
-          <div class="panel">
-            <p>O atendimento presencial acontece na sede, a <strong>Unidade Costeira</strong>, na Rua
-              Manoel Ribas, 3416, em Araucária/PR. O escritório mantém um segundo endereço na
-              <strong>Unidade Capela Velha</strong>, na Rua Avestruz, 30, Piso Superior.</p>
-          </div>
-        </details>
-        <details>
           <summary>Como agir em uma situação urgente?</summary>
           <div class="panel">
             <p>Em caso de urgência, ligue para <a href="tel:+554195826841" data-ev="phone_click" data-ev-local="faq">(41) 9582-6841</a>.
@@ -989,79 +634,36 @@
           </div>
         </details>
       </div>
-
-      <div class="cta-strip reveal">
-        <div class="cs-texto">
-          <p class="cs-titulo">Sua dúvida não está aqui?</p>
-          <p class="cs-sub">Pergunte diretamente ao escritório, de segunda a sexta-feira, das 09h às 17h.</p>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn--dark" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20tenho%20uma%20d%C3%BAvida%20antes%20do%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
-             data-ev="whatsapp_click" data-ev-local="faq-cta">Enviar minha dúvida</a>
-          <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="faq-cta">Ligar para o escritório</a>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ================= CONTATO E TRIAGEM ================= -->
-  <section id="contato" class="band-dark has-watermark" aria-labelledby="contato-titulo">
-    <span class="watermark" aria-hidden="true">Contato</span>
+  <!-- ================= CONTATO, TRIAGEM E UNIDADES =================
+       O fim da página junta o que antes eram quatro faixas (prazo e provas,
+       unidades, contato e confirmação de segurança). #unidades e #avaliacoes
+       continuam existindo porque o menu das outras páginas e links antigos
+       apontam para eles. -->
+  <section id="contato" class="band-dark conversa" aria-labelledby="contato-titulo">
     <div class="wrap">
-      <div class="triage-grid">
-        <div class="reveal">
+      <div class="conversa-grade">
+        <div class="conversa-texto">
           <p class="eyebrow">Contato</p>
-          <h2 id="contato-titulo" class="sec-title">Todo caso começa com uma conversa.</h2>
-          <p class="contato-intro">Conte brevemente o que está acontecendo. O
-            atendimento é pessoal, responsável e confidencial.</p>
+          <h2 id="contato-titulo" class="conversa-titulo" data-split>Todo caso começa com uma <em>conversa</em>.</h2>
+          <p class="conversa-intro">Atendimento pessoal e confidencial, de segunda a sexta-feira, das 09h às 17h.</p>
 
-          <ul class="contact-list">
-            <li>
-              <span class="ci" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.18-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.38-.27.29-1.04 1.01-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8h-.01a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89a9.82 9.82 0 0 1 9.88 9.9c0 5.45-4.43 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.8 11.8 0 0 0-3.48-8.42"/></svg>
-              </span>
-              <span>
-                <span class="cl-label">WhatsApp e telefone</span>
-                <a class="cl-value" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
-                   data-ev="whatsapp_click" data-ev-local="contato">(41) 9582-6841</a>
-              </span>
-            </li>
-            <li>
-              <span class="ci" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
-              </span>
-              <span>
-                <span class="cl-label">E-mail</span>
-                <a class="cl-value" href="mailto:advlassen@gmail.com">advlassen@gmail.com</a>
-              </span>
-            </li>
-            <li>
-              <span class="ci" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
-              </span>
-              <span>
-                <span class="cl-label">Horário de atendimento</span>
-                <span class="cl-value">Segunda a sexta-feira, das 09h às 17h</span>
-              </span>
-            </li>
-            <li>
-              <span class="ci" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              </span>
-              <span>
-                <span class="cl-label">Sede</span>
-                <span class="cl-value">Rua Manoel Ribas, 3416, Costeira, Araucária/PR</span>
-              </span>
-            </li>
+          <a class="conversa-numero" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer"
+             data-ev="whatsapp_click" data-ev-local="contato">
+            <span class="conversa-numero-rotulo">WhatsApp e telefone</span>
+            <span class="conversa-numero-valor">(41) 9582-6841</span>
+          </a>
+          <ul class="conversa-links">
+            <li><a href="tel:+554195826841" data-ev="phone_click" data-ev-local="contato">Ligar para o escritório</a></li>
+            <li><a href="mailto:advlassen@gmail.com">advlassen@gmail.com</a></li>
+            <li><a href="assets/advocacia-lassen.vcf" type="text/vcard" data-ev="contact_save" data-ev-local="contato">Salvar contato na agenda</a></li>
           </ul>
-
-          <p class="contato-urgencia">Em caso de urgência,
-            ligue para <a href="tel:+554195826841" data-ev="phone_click" data-ev-local="contato">(41) 9582-6841</a>.</p>
-          <a class="link-arrow contato-vcard" href="assets/advocacia-lassen.vcf" type="text/vcard"
-             data-ev="contact_save" data-ev-local="contato">Salvar contato na agenda</a>
+          <p class="conversa-nota">Guarde mensagens, imagens e documentos ligados ao caso: alguns direitos têm prazo.</p>
         </div>
 
-        <div class="triage reveal" id="triagem">
+        <div class="triage" id="triagem" data-revela>
           <div class="triage-head">
             <p class="eyebrow no-dash">Triagem inicial</p>
             <p>Responda uma pergunta por vez. Ao final, você poderá revisar as escolhas antes de abrir o WhatsApp.</p>
@@ -1133,19 +735,45 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- ================= CONFIRMAÇÃO DE SEGURANÇA ================= -->
-  <section class="tight" aria-labelledby="seguranca-titulo">
-    <div class="wrap">
-      <div class="security reveal">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-        <div>
-          <h2 id="seguranca-titulo">Confirmação de segurança.</h2>
-          <p>Antes de realizar pagamentos ou enviar documentos, confirme se o contato utilizado
-            corresponde aos canais oficiais informados neste site.</p>
-        </div>
+      <div class="unidades" id="unidades" data-stagger>
+        <span id="avaliacoes" class="anchor-alias" aria-hidden="true"></span>
+        <article class="unidade">
+          <p class="unidade-tipo">Sede</p>
+          <h3>Unidade Costeira</h3>
+          <address>Rua Manoel Ribas, 3416<br>Costeira, Araucária/PR</address>
+          <p class="unidade-links">
+            <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Manoel+Ribas%2C+3416+-+Costeira%2C+Arauc%C3%A1ria+-+PR"
+               target="_blank" rel="noopener noreferrer" data-ev="route_click" data-ev-local="costeira">Traçar rota</a>
+            <a class="link-arrow" href="https://www.google.com/maps?cid=5347423888633444923"
+               target="_blank" rel="noopener noreferrer" data-ev="google_reviews_click" data-ev-local="costeira">Abrir no Google</a>
+          </p>
+        </article>
+        <article class="unidade">
+          <p class="unidade-tipo">Segundo endereço</p>
+          <h3>Unidade Capela Velha</h3>
+          <address>Rua Avestruz, 30, Piso Superior<br>Capela Velha, Araucária/PR</address>
+          <p class="unidade-links">
+            <!-- Sem perfil público próprio no Google: aqui fica só a rota. O
+                 perfil da sede não pode aparecer como se fosse o desta unidade. -->
+            <a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR"
+               target="_blank" rel="noopener noreferrer" data-ev="route_click" data-ev-local="capela-velha">Traçar rota</a>
+          </p>
+        </article>
+        <article class="unidade unidade--avaliar">
+          <p class="unidade-tipo">Já foi atendido?</p>
+          <h3>Conte como foi</h3>
+          <p>Seu relato no perfil público ajuda quem procura orientação jurídica. Avaliações refletem
+            experiências individuais e não representam promessa de resultado.</p>
+          <p class="unidade-links">
+            <!-- Link de avaliação direta da sede, fornecido pelo Perfil da Empresa no
+                 Google. Ver assets/config.js. -->
+            <a class="link-arrow" href="https://g.page/r/CTs6b-Gx3TVKEBM/review"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Avaliar a Advocacia Lassen no Google"
+               data-ev="google_reviews_click" data-ev-local="deixar-avaliacao">Avaliar no Google</a>
+          </p>
+        </article>
       </div>
     </div>
   </section>
@@ -1160,7 +788,6 @@
         <img class="footer-logo" src="logo_lassen_footer.png" width="132" height="132" loading="lazy"
              alt="Advocacia Lassen, Escritório e Assessoria Jurídica">
         <p class="footer-tagline">Direito com estratégia.<br>Relações com presença.</p>
-        <p>Advocacia Lassen, Escritório e Assessoria Jurídica.<br>Atuação desde 2014, em Araucária/PR.</p>
         <div class="footer-socials">
           <a href="https://www.facebook.com/advocacialassen" target="_blank" rel="noopener noreferrer" aria-label="Facebook da Advocacia Lassen">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
@@ -1178,32 +805,14 @@
       </div>
 
       <div>
-        <p class="footer-title">Advogados</p>
-        <ul class="footer-list">
-          <li><span>Vitor Lassen · OAB/PR 71.257</span></li>
-          <li><span>Jackson Lassen · OAB/PR 104.381</span></li>
-        </ul>
-        <p class="footer-title">Áreas em destaque</p>
+        <p class="footer-title">Áreas</p>
         <ul class="footer-list">
           <li><a href="/advogado-criminal-araucaria">Advogado criminal em Araucária</a></li>
           <li><a href="/advogado-familia-araucaria">Advogado de família em Araucária</a></li>
           <li><a href="/advogado-trabalhista-araucaria">Advogado trabalhista em Araucária</a></li>
           <li><a href="/advogado-civel-araucaria">Advogado cível em Araucária</a></li>
           <li><a href="/advogado-empresarial-araucaria">Advogado empresarial em Araucária</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="footer-title">Endereços</p>
-        <ul class="footer-list">
-          <li>
-            <address><strong>Unidade Costeira (sede)</strong><br>
-              Rua Manoel Ribas, 3416, Araucária/PR</address>
-          </li>
-          <li>
-            <address><strong>Unidade Capela Velha</strong><br>
-              Rua Avestruz, 30, Piso Superior, Araucária/PR</address>
-          </li>
+          <li><a href="/notas-juridicas">Notas Jurídicas</a></li>
         </ul>
       </div>
 
@@ -1213,15 +822,16 @@
           <li><a href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer" data-ev="whatsapp_click" data-ev-local="rodape">WhatsApp (41) 9582-6841</a></li>
           <li><a href="mailto:advlassen@gmail.com">advlassen@gmail.com</a></li>
           <li><span>Segunda a sexta-feira, das 09h às 17h.</span></li>
-          <li><span>Em caso de urgência, ligue: <a href="tel:+554195826841" data-ev="phone_click" data-ev-local="rodape">(41) 9582-6841</a></span></li>
-        </ul>
-        <p class="footer-title">Conteúdo</p>
-        <ul class="footer-list">
-          <li><a href="/notas-juridicas">Notas Jurídicas</a></li>
-          <li><a href="/politica-de-privacidade">Política de Privacidade</a></li>
+          <li><address><strong>Unidade Costeira (sede)</strong><br>Rua Manoel Ribas, 3416, Araucária/PR</address></li>
+          <li><address><strong>Unidade Capela Velha</strong><br>Rua Avestruz, 30, Piso Superior, Araucária/PR</address></li>
         </ul>
       </div>
     </div>
+
+    <p class="footer-seguranca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      Antes de pagar ou enviar documentos, confirme se o contato corresponde aos canais oficiais deste site.
+    </p>
 
     <div class="footer-bottom">
       <p>© <span id="ano-corrente">2026</span> Advocacia Lassen · Responsável: Vitor Lassen, OAB/PR 71.257.
@@ -1230,7 +840,6 @@
         <a href="/politica-de-privacidade">Política de Privacidade</a>
         <button class="link-btn" type="button" data-cookie-prefs>Preferências de cookies</button>
         <a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">LGPD</a>
-        <a href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato." target="_blank" rel="noopener noreferrer" data-ev="whatsapp_click" data-ev-local="rodape-legal">Fale conosco</a>
       </div>
     </div>
   </div>
@@ -1259,8 +868,6 @@
     Como chegar
   </a>
 </nav>
-
-<!-- Cookies -->
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js" defer></script>
