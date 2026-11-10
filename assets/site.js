@@ -3,7 +3,8 @@
    JavaScript mínimo: navegação, revelação suave, FAQ nativo (details),
    triagem que apenas monta uma mensagem de WhatsApp, consentimento de
    cookies e eventos de medição.
-   O clique no WhatsApp registra apenas a origem no Lassen Hub.
+   Com o aceite, os eventos anônimos também vão ao Lassen Hub
+   (formato em RASTREAMENTO.md).
    ========================================================================= */
 (function () {
   'use strict';
@@ -97,19 +98,25 @@
 
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
-    var parametros = new URLSearchParams(window.location.search);
-    var dados = { pagina: window.location.pathname };
-    if (medicaoAtiva) {
+    /* Registro legado de cliques no Lassen Hub. Mesmo formato de antes (o Hub
+       ainda depende dele), mas só com o aceite do banner. Sai do site quando o
+       receptor de LASSENHUB_TRACK_URL estiver no ar e o Hub não depender mais
+       daqui. Quem recusa continua identificável só pelo "Ref:" da mensagem. */
+    if (lerPreferencia() === ACEITO) {
+      var parametros = new URLSearchParams(window.location.search);
+      var dados = { pagina: window.location.pathname };
       [['gclid', 'gclid'], ['fbclid', 'fbclid'], ['utm_source', 'utmSource'],
        ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'],
        ['utm_term', 'utmTerm'], ['utm_content', 'utmContent']].forEach(function (par) {
         if (parametros.has(par[0])) dados[par[1]] = parametros.get(par[0]);
       });
+      try {
+        fetch('https://app.lassenhub.tech/api/cliques', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dados), keepalive: true
+        }).catch(function () {});
+      } catch (e) { /* nunca impedir a abertura do WhatsApp */ }
     }
-    fetch('https://app.lassenhub.tech/api/cliques', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dados), keepalive: true
-    }).catch(function () {});
     var url = destino + '?text=' + encodeURIComponent(comRef(mensagem));
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;
@@ -275,6 +282,58 @@
      Só envia quando existe consentimento válido. Sem aceite, a função é um
      no-op: nada é enfileirado, nada é guardado.
      ---------------------------------------------------------------------- */
+  /* --- Lassen Hub -----------------------------------------------------------
+     Cópia anônima dos eventos para a medição própria do escritório. Formato
+     em RASTREAMENTO.md. Sem URL ou sem site_id no config, não faz nada.
+     Corpo JSON enviado como text/plain: é o único tipo que o sendBeacon manda
+     a outro domínio sem a checagem prévia de CORS, que ele não sabe fazer.
+     Nada de IP, user agent, nome, telefone, texto livre ou resposta da
+     triagem além de área e unidade — e só depois do aceite (track()). */
+  var EVENTOS_HUB = {
+    whatsapp_click: 1, phone_click: 1, triage_started: 1, triage_step: 1,
+    triage_completed: 1, route_click: 1, google_reviews_click: 1, legal_note_read: 1
+  };
+  var AREA_TRIAGEM = {
+    'Criminal': 'criminal', 'Família e Sucessões': 'familia-sucessoes', 'Trabalhista': 'trabalhista',
+    'Cível': 'civel', 'Empresarial': 'empresarial', 'Ainda não sei': 'nao-sei'
+  };
+  var UNIDADE_TRIAGEM = {
+    'Unidade Costeira (sede)': 'costeira', 'Unidade Capela Velha': 'capela-velha', 'Atendimento digital': 'digital'
+  };
+
+  function enviarAoHub(evento, dados) {
+    var destinoHub = ANALYTICS.LASSENHUB_TRACK_URL;
+    var siteId = ANALYTICS.LASSENHUB_SITE_ID;
+    if (!destinoHub || !siteId || !EVENTOS_HUB[evento]) return;
+    try {
+      var corpo = JSON.stringify({
+        site_id: String(siteId),
+        event: evento,
+        page_path: window.location.pathname,
+        area: dados.area ? (AREA_TRIAGEM[dados.area] || rotulo(dados.area)) : null,
+        unidade: dados.unidade ? (UNIDADE_TRIAGEM[dados.unidade] || rotulo(dados.unidade)) : null,
+        step: evento === 'triage_step' ? dados.step : null,
+        utm_source: ORIGEM.utm_source || null,
+        utm_medium: ORIGEM.utm_medium || null,
+        utm_campaign: ORIGEM.utm_campaign || null,
+        ref: REF,
+        timestamp: new Date().toISOString()
+      });
+      var enviado = false;
+      if (navigator.sendBeacon && window.Blob) {
+        try {
+          enviado = navigator.sendBeacon(destinoHub, new Blob([corpo], { type: 'text/plain;charset=UTF-8' }));
+        } catch (e) { enviado = false; }
+      }
+      if (!enviado && window.fetch) {
+        window.fetch(destinoHub, {
+          method: 'POST', body: corpo, keepalive: true, credentials: 'omit', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' }
+        }).catch(function () {});
+      }
+    } catch (e) { /* medição nunca pode quebrar a página */ }
+  }
+
   function track(evento, params) {
     if (lerPreferencia() !== ACEITO) return;
     var dados = {};
@@ -285,6 +344,7 @@
     // Só o caminho: a query string pode trazer gclid/fbclid e não segue adiante.
     if (!dados.page_path) dados.page_path = window.location.pathname;
     if (!('area' in dados) && AREA_PAGINA) dados.area = AREA_PAGINA;
+    enviarAoHub(evento, dados);
     try {
       /* Para a Meta, só um contato efetivo é sinal de conversão. Não enviamos
          texto, telefone, e-mail, área jurídica ou qualquer outro dado pessoal. */

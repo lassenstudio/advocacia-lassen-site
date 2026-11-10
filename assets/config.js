@@ -177,6 +177,17 @@ window.LASSEN = {
     conversoes: {
       whatsapp_click: 'AW-18353866361/F52MCNywvtccEPmM569E',
       phone_click: 'AW-18353866361/wcxUCLeOgekcEPmM569E'
-    }
+    },
+
+    /* Lassen Hub (medição própria do escritório). Com o aceite, cada evento
+       anônimo listado em RASTREAMENTO.md é enviado por POST para esta URL,
+       com o formato descrito lá. Os dois vazios = nada é enviado. Ficam aqui,
+       e não em variável de ambiente, porque o site não tem etapa de build.
+
+       LASSENHUB_TRACK_URL: endereço completo do receptor, ex.
+         'https://app.lassenhub.tech/api/<rota-do-receptor>'
+       LASSENHUB_SITE_ID: identificador deste site no Hub (definido no Hub). */
+    LASSENHUB_TRACK_URL: '',
+    LASSENHUB_SITE_ID: ''
   }
 };
