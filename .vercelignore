@@ -11,6 +11,8 @@ templates/
 dados/
 CLAUDE.md
 README.md
+RASTREAMENTO.md
+STATUS.md
 
 # Segredos e artefatos locais. O Vercel não serve dotfiles como estáticos,
 # mas a exclusão explícita evita depender desse comportamento.
