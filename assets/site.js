@@ -49,6 +49,52 @@
     return null;
   }
 
+  /* --- Origem do contato ---------------------------------------------------
+     Os utm_* da primeira página da visita ficam no sessionStorage: só neste
+     navegador, apagados ao fechar a aba, nunca enviados a ninguém por si sós.
+     Deles sai um código curto ("Ref: ig-bio") acrescentado ao FIM da mensagem
+     do WhatsApp — nunca na saudação — para a equipe ver a origem na conversa.
+     Convenção completa em RASTREAMENTO.md. */
+  var CHAVE_ORIGEM = 'lassen_origem';
+  var ABREV_FONTE = { instagram: 'ig', facebook: 'fb', google: 'g', whatsapp: 'wa', youtube: 'yt', tiktok: 'tt', linkedin: 'li' };
+  var MEIOS_PAGOS = /^(cpc|ppc|paid|ads)$/;
+
+  function rotulo(valor) {
+    var limpo = String(valor || '').toLowerCase();
+    if (limpo.normalize) limpo = limpo.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return limpo.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || null;
+  }
+
+  var ORIGEM = (function () {
+    try {
+      var salva = JSON.parse(sessionStorage.getItem(CHAVE_ORIGEM) || 'null');
+      if (salva && typeof salva === 'object') return salva;
+    } catch (e) {}
+    var busca = new URLSearchParams(window.location.search);
+    var nova = {
+      utm_source: rotulo(busca.get('utm_source')),
+      utm_medium: rotulo(busca.get('utm_medium')),
+      utm_campaign: rotulo(busca.get('utm_campaign'))
+    };
+    try { sessionStorage.setItem(CHAVE_ORIGEM, JSON.stringify(nova)); } catch (e) {}
+    return nova;
+  })();
+
+  var REF = (function (o) {
+    if (!o.utm_source) return 'site';
+    var fonte = ABREV_FONTE[o.utm_source] || o.utm_source;
+    var meio = o.utm_medium;
+    var campanha = o.utm_campaign ? '-' + o.utm_campaign : '';
+    if (meio === 'gbp') return ('gbp' + campanha).slice(0, 40);
+    if (meio && MEIOS_PAGOS.test(meio)) return (fonte + '-ads' + campanha).slice(0, 40);
+    return (meio ? fonte + '-' + meio : fonte).slice(0, 40);
+  })(ORIGEM);
+
+  function comRef(mensagem) {
+    if (/\nRef: [a-z0-9-]+$/.test(mensagem)) return mensagem;
+    return mensagem + '\n\nRef: ' + REF;
+  }
+
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
     var parametros = new URLSearchParams(window.location.search);
@@ -64,7 +110,7 @@
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(dados), keepalive: true
     }).catch(function () {});
-    var url = destino + '?text=' + encodeURIComponent(mensagem);
+    var url = destino + '?text=' + encodeURIComponent(comRef(mensagem));
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;
     else window.location.href = url;
@@ -181,7 +227,16 @@
     } else if (temGoogle) {
       injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
       window.gtag('js', new Date());
-      window.gtag('config', id);
+      /* Os links internos repassam os utm_*, mas se o aceite vier numa página
+         sem eles, a origem da primeira página segue para o GA4 — só agora,
+         depois do aceite. */
+      var configGa = {};
+      if (!/[?&]utm_source=/.test(window.location.search) && ORIGEM.utm_source) {
+        configGa.campaign_source = ORIGEM.utm_source;
+        if (ORIGEM.utm_medium) configGa.campaign_medium = ORIGEM.utm_medium;
+        if (ORIGEM.utm_campaign) configGa.campaign_name = ORIGEM.utm_campaign;
+      }
+      window.gtag('config', id, configGa);
       /* O mesmo gtag.js atende mais de um destino: não é preciso carregar um
          segundo script para o Google Ads. Sem ID configurado, nada disso roda,
          e o site continua medindo só a audiência. */
