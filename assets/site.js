@@ -14,6 +14,41 @@
   var MENSAGENS = CFG.mensagens || {};
   var WA = CONTATO.whatsapp || '554195826841';
 
+  /* --- Contexto anônimo dos eventos ----------------------------------------
+     Parâmetros que descrevem a página e o botão, nunca o visitante. As
+     páginas de área trazem data-area no <body>; as de tema são ligadas à
+     área pelo caminho, para não precisar mexer no HTML. */
+  var AREA_POR_CAMINHO = {
+    'advogado-criminal-araucaria': 'criminal',
+    'prisao-em-flagrante-araucaria': 'criminal',
+    'advogado-familia-araucaria': 'familia-sucessoes',
+    'pensao-alimenticia-araucaria': 'familia-sucessoes',
+    'uniao-estavel-araucaria': 'familia-sucessoes',
+    'advogado-trabalhista-araucaria': 'trabalhista',
+    'rescisao-indireta-araucaria': 'trabalhista',
+    'advogado-civel-araucaria': 'civel',
+    'advogado-empresarial-araucaria': 'empresarial'
+  };
+  var AREA_PAGINA = document.body.getAttribute('data-area') ||
+    AREA_POR_CAMINHO[window.location.pathname.replace(/^\/+|\.html$/g, '')] || null;
+
+  /* data-ev-local continua com o detalhe de sempre (série histórica no GA4);
+     "posicao" agrupa esses valores em poucas categorias comparáveis. */
+  function posicaoDe(local) {
+    if (local === 'cabecalho' || local === 'hero') return 'topo';
+    if (local === 'flutuante' || local === 'barra-mobile') return 'flutuante';
+    if (local === 'rodape') return 'rodape';
+    if (local === 'triagem') return 'triagem';
+    return AREA_PAGINA ? 'pagina_area' : 'conteudo';
+  }
+
+  // Unidade a que um link de rota ou de perfil no Google se refere.
+  function unidadeDoLink(href) {
+    if (/Avestruz/i.test(href)) return 'capela-velha';
+    if (/Manoel\+Ribas|cid=5347423888633444923|g\.page\/r\/CTs6b-Gx3TVKEBM/i.test(href)) return 'costeira';
+    return null;
+  }
+
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
     var parametros = new URLSearchParams(window.location.search);
@@ -187,7 +222,14 @@
      ---------------------------------------------------------------------- */
   function track(evento, params) {
     if (lerPreferencia() !== ACEITO) return;
-    var dados = params || {};
+    var dados = {};
+    var origemParams = params || {};
+    for (var p in origemParams) {
+      if (Object.prototype.hasOwnProperty.call(origemParams, p)) dados[p] = origemParams[p];
+    }
+    // Só o caminho: a query string pode trazer gclid/fbclid e não segue adiante.
+    if (!dados.page_path) dados.page_path = window.location.pathname;
+    if (!('area' in dados) && AREA_PAGINA) dados.area = AREA_PAGINA;
     try {
       /* Para a Meta, só um contato efetivo é sinal de conversão. Não enviamos
          texto, telefone, e-mail, área jurídica ou qualquer outro dado pessoal. */
@@ -225,6 +267,9 @@
     var params = {};
     if (alvo.dataset.evLabel) params.label = alvo.dataset.evLabel;
     if (alvo.dataset.evLocal) params.local = alvo.dataset.evLocal;
+    params.posicao = posicaoDe(alvo.dataset.evLocal || '');
+    var unidade = alvo.href ? unidadeDoLink(alvo.href) : null;
+    if (unidade) params.unidade = unidade;
     track(alvo.dataset.ev, params);
   });
 
@@ -526,7 +571,8 @@
     var lo = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (entrada) {
         if (entrada.isIntersecting) {
-          track('legal_note_read', { label: document.body.getAttribute('data-nota') || '' });
+          var slugNota = document.body.getAttribute('data-nota') || '';
+          track('legal_note_read', { label: slugNota, nota: slugNota });
           lo.disconnect();
         }
       });
@@ -642,6 +688,9 @@
       if (!e.target || e.target.type !== 'radio') return;
       if (!iniciada) { iniciada = true; track('triage_started'); }
       var nome = e.target.name;
+      /* Só o número da pergunta respondida. A resposta nunca vai junto. */
+      var etapa = passos.indexOf(nome) + 1;
+      if (etapa > 0) track('triage_step', { step: etapa });
       if (nome === 'area') proximo('momento');
       else if (nome === 'momento') {
         if (e.target.value === 'Busco planejamento preventivo') {
@@ -656,7 +705,7 @@
         } else proximo('unidade');
       }
       else if (nome === 'unidade') {
-        track('unit_selected', { label: e.target.value, local: 'triagem' });
+        track('unit_selected', { label: e.target.value, local: 'triagem', posicao: 'triagem' });
         proximo('resumo');
       }
     });
@@ -667,8 +716,10 @@
     });
     if (enviar) enviar.addEventListener('click', function () {
       if (atual !== 'resumo') return;
-      track('triage_completed', { area: valorDe('area'), momento: valorDe('momento'), prazo: valorDe('prazo'), unidade: valorDe('unidade') });
-      track('whatsapp_click', { local: 'triagem' });
+      /* Apenas área e unidade. Momento, prazo (urgência, prisão, audiência) e
+         as demais respostas ficam só na mensagem que o próprio visitante envia. */
+      track('triage_completed', { area: valorDe('area'), unidade: valorDe('unidade') });
+      track('whatsapp_click', { local: 'triagem', posicao: 'triagem' });
       abrirWhatsappComOrigem(montarMensagem());
     });
   }
