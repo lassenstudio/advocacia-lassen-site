@@ -688,7 +688,7 @@
     var atual = 'area';
     var historico = [];
     var iniciada = false;
-    var passos = ['area', 'momento', 'prazo', 'unidade', 'resumo'];
+    var passos = ['area', 'momento', 'prazo', 'unidade', 'conheceu', 'resumo'];
 
     function valorDe(nome) {
       var campo = triagem.querySelector('input[name="' + nome + '"]:checked');
@@ -701,6 +701,9 @@
       if (momento) partes.push('Momento: ' + momento);
       if (momento !== 'Busco planejamento preventivo' && prazo) partes.push('Prazo, audiência ou urgência: ' + prazo);
       if (unidade) partes.push('Preferência de atendimento: ' + unidade);
+      // Só vai na mensagem. Não entra em nenhum evento de medição.
+      var conheceu = valorDe('conheceu');
+      if (conheceu) partes.push('Como conheceu o escritório: ' + conheceu);
       return partes.join('\n');
     }
     function exibir(nome) {
@@ -712,8 +715,9 @@
       });
       var indice = passos.indexOf(nome);
       var preventivo = valorDe('momento') === 'Busco planejamento preventivo';
-      var total = preventivo ? 3 : 4;
-      var posicao = preventivo && nome === 'unidade' ? 3 : indice + 1;
+      // Quem busca planejamento preventivo pula a pergunta do prazo.
+      var total = preventivo ? 4 : 5;
+      var posicao = indice + 1 - (preventivo && indice > passos.indexOf('prazo') ? 1 : 0);
       contador.textContent = nome === 'resumo' ? 'Revise suas respostas' : 'Pergunta ' + posicao + ' de ' + total;
       progresso.style.width = (nome === 'resumo' ? 100 : posicao / (total + 1) * 100) + '%';
       voltar.hidden = historico.length === 0;
@@ -761,8 +765,9 @@
       }
       else if (nome === 'unidade') {
         track('unit_selected', { label: e.target.value, local: 'triagem', posicao: 'triagem' });
-        proximo('resumo');
+        proximo('conheceu');
       }
+      else if (nome === 'conheceu') proximo('resumo');
     });
     voltar.addEventListener('click', function () { if (historico.length) exibir(historico.pop()); });
     reiniciar.addEventListener('click', function () {
