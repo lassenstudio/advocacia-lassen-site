@@ -132,7 +132,7 @@ li { margin-bottom: .5rem; }
     animation-delay: 0s !important;
     transition-duration: .001ms !important;
   }
-  .reveal, .reveal-up { opacity: 1 !important; transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
 
 /* --- Estruturas base ---------------------------------------------------- */
@@ -140,9 +140,6 @@ li { margin-bottom: .5rem; }
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
 
 section { padding: clamp(3.75rem, 8vw, 7.5rem) 0; }
-section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
-
-.rule { height: 1px; background: var(--hairline); border: 0; margin: 0; }
 
 /* --- Faixas de cor -------------------------------------------------------
    Cada faixa redefine a camada semântica inteira. Nenhum componente precisa
@@ -184,24 +181,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   --surface-2: #dedad1;
 }
 
-.band-gold {
-  --bg:            var(--gold);
-  --fg:            var(--ink);
-  --fg-muted:      rgba(11, 11, 11, .80);
-  --fg-dim:        rgba(11, 11, 11, .62);
-  --surface:       rgba(11, 11, 11, .05);
-  --surface-2:     rgba(11, 11, 11, .09);
-  --hairline:      rgba(11, 11, 11, .30);
-  --hairline-soft: rgba(11, 11, 11, .18);
-  --accent:        var(--ink);
-  --accent-strong: var(--ink);
-  --accent-dim:    rgba(11, 11, 11, .38);
-  --accent-wash:   rgba(11, 11, 11, .07);
-  --ghost-fill:    rgba(11, 11, 11, .62);
-  --stroke-ghost:  rgba(11, 11, 11, .80);
-  background: var(--bg); color: var(--fg);
-}
-
 /* --- Cabeçalhos de seção -------------------------------------------------- */
 
 .eyebrow {
@@ -214,50 +193,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   content: ""; width: 28px; height: 1px; background: currentColor; flex: none;
 }
 .eyebrow.no-dash::before { display: none; }
-
-.section-head { max-width: 760px; margin-bottom: clamp(2.25rem, 4vw, 3.25rem); }
-.section-head h2 { font-size: clamp(1.85rem, 4vw, 2.9rem); }
-.section-head p { color: var(--fg-muted); margin-top: 1.1rem; font-size: 1.02rem; }
-.section-head em { font-style: italic; color: var(--accent-strong); }
-
-.head-split {
-  display: flex; flex-wrap: wrap; gap: 1.75rem 2.5rem;
-  align-items: flex-end; justify-content: space-between;
-  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
-}
-.head-split .section-head { margin-bottom: 0; }
-.head-split p.aside { max-width: 340px; color: var(--fg-muted); font-size: .95rem; }
-
-/* Cabeçalho editorial em três colunas: índice numerado à esquerda, título
-   grande ao centro e nota curta à direita. É o ritmo que dá a leitura de
-   revista às seções da home. */
-.sec-head {
-  display: grid;
-  grid-template-columns: minmax(0, .28fr) minmax(0, 1.05fr) minmax(0, .42fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: start;
-  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
-}
-.sec-index { display: flex; flex-direction: column; gap: 1.6rem; }
-.sec-num {
-  font-family: var(--serif); font-style: italic; font-size: 1.05rem;
-  color: var(--accent); line-height: 1;
-}
-.sec-label {
-  font-size: .7rem; font-weight: 600; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--accent); margin: 0;
-}
-.sec-title {
-  font-size: clamp(2rem, 4.6vw, 3.5rem);
-  letter-spacing: -.022em; line-height: 1.06;
-}
-.sec-title em { font-style: italic; color: var(--accent-strong); }
-.sec-aside { color: var(--fg-muted); font-size: .9rem; line-height: 1.75; margin: 0; }
-
-@media (max-width: 900px) {
-  .sec-head { grid-template-columns: 1fr; gap: 1.1rem; }
-  .sec-index { flex-direction: row; align-items: baseline; gap: 1rem; }
-}
 
 /* --- Botões -------------------------------------------------------------- */
 
@@ -280,9 +215,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 
 .btn--ghost { background: transparent; color: var(--accent); border-color: var(--accent-dim); }
 .btn--ghost:hover { background: var(--accent-wash); border-color: var(--accent); }
-
-.btn--dark { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
-.btn--dark:hover { background: var(--ink-3); }
 
 .btn--sm { min-height: 44px; padding: .6rem 1.1rem; font-size: .76rem; }
 .btn--block { width: 100%; }
@@ -450,40 +382,12 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   transform: translateY(calc(-50% + var(--py, 0px)));
   width: min(880px, 96vw); aspect-ratio: 1; pointer-events: none;
 }
-.hero-ring {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 1px solid rgba(205, 168, 81, .13);
-  /* Um trecho mais claro do aro: é ele que torna a rotação perceptível, já que
-     um círculo de cor uniforme giraria sem parecer que gira. */
-  border-top-color: rgba(205, 168, 81, .34);
-  animation: ring-spin 140s linear infinite;
-}
+
 /* Cada anel carrega um ponto dourado na própria borda; a rotação do anel é que
    leva o ponto pela órbita. */
-.hero-ring::after {
-  content: ""; position: absolute; top: -4px; left: 50%;
-  width: 7px; height: 7px; margin-left: -3.5px;
-  border-radius: 50%; background: var(--gold); opacity: .8;
-}
-.hero-ring--b {
-  inset: 14%; border-color: rgba(205, 168, 81, .09);
-  border-left-color: rgba(205, 168, 81, .26);
-  animation-duration: 96s; animation-direction: reverse;
-}
-.hero-ring--b::after { width: 5px; height: 5px; margin-left: -2.5px; top: -3px; opacity: .55; }
-.hero-ring--c {
-  inset: 31%; border-color: rgba(205, 168, 81, .07);
-  border-right-color: rgba(205, 168, 81, .2);
-  animation-duration: 188s;
-}
-.hero-ring--c::after { width: 4px; height: 4px; margin-left: -2px; top: -2.5px; opacity: .45; }
+
 @keyframes ring-spin { to { transform: rotate(360deg); } }
 
-.hero-grid {
-  display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, .86fr);
-  gap: clamp(1.75rem, 3.2vw, 3.25rem); align-items: center;
-  position: relative; z-index: 1;
-}
 /* As três linhas do título têm o mesmo corpo, como na composição de capa da
    referência: só mudam o estilo (romano, itálico dourado, itálico vazado).
 
@@ -500,54 +404,13 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   line-height: .93; letter-spacing: -.03em;
   margin-bottom: .35rem;
 }
-.hero .hero-line { display: block; }
-.hero .hero-complement {
-  display: block; font-family: var(--serif); font-style: italic;
-  font-size: inherit; line-height: inherit;
-  color: var(--gold-light);
-}
-/* Terceira linha: preenchimento marfim discreto com o contorno por cima, como
-   uma letra gravada. O vazado puro que havia antes rendia só o traço e ficava
-   parcialmente ilegível em monitor de brilho baixo e no celular.
 
-   Contraste sobre a tinta #0b0b0b: o preenchimento de .58 rende 6.0:1 e o
-   traço de .78 rende 11.6:1 — passam em AA com folga, e ainda assim a linha
-   fica abaixo de "Advocacia em" (17.0:1) e de "Araucária." (12.3:1), que
-   continuam sendo o que se lê primeiro. Onde -webkit-text-stroke não existir,
-   sobra o preenchimento sozinho, que já é legível. */
-.hero .hero-ghost {
-  display: block; font-family: var(--serif); font-style: italic;
-  font-size: inherit; line-height: inherit;
-  color: var(--ghost-fill); margin-bottom: 1.5rem;
-}
-@supports ((-webkit-text-stroke: 1px currentColor) or (text-stroke: 1px currentColor)) {
-  .hero .hero-ghost {
-    -webkit-text-stroke: 1px var(--stroke-ghost);
-    text-stroke: 1px var(--stroke-ghost);
-  }
-}
-/* No celular o corpo do título cai para perto de 2.5rem e o traço de 1px passa
-   a pesar demais sobre a letra. Aqui o preenchimento sobe (8.9:1) e o contorno
-   afina, porque nessa largura o que importa é ler, não o efeito. */
-@media (max-width: 700px) {
-  .hero .hero-ghost { color: rgba(240, 238, 232, .72); }
-  @supports ((-webkit-text-stroke: 1px currentColor) or (text-stroke: 1px currentColor)) {
-    .hero .hero-ghost {
-      -webkit-text-stroke-width: .6px;
-      text-stroke-width: .6px;
-    }
-  }
-}
 /* Entrelinha medida na referência: 24,5px para um corpo de 16,5px. A daqui
    estava em 1.85, e era o que mais abria o bloco de texto da capa em relação
    à composição da demo. */
 .hero p.lead {
   color: var(--muted); font-size: 1.03rem; line-height: 1.55;
   max-width: 52ch; margin-bottom: 1.9rem;
-}
-.hero-since {
-  margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line-soft);
-  font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2);
 }
 
 /* --- Entrada da capa ------------------------------------------------------
@@ -565,137 +428,49 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   from { opacity: 0; transform: translateY(26px); }
   to   { opacity: 1; transform: none; }
 }
-@keyframes hero-title {
-  from { opacity: 0; transform: translateY(34px); filter: blur(5px); }
-  to   { opacity: 1; transform: none; filter: blur(0); }
-}
+
 @keyframes hero-side {
   from { opacity: 0; transform: translateX(-20px); }
   to   { opacity: 1; transform: none; }
 }
-@keyframes hero-photo {
-  from { opacity: 0; transform: translateY(40px) scale(.98); }
-  to   { opacity: 1; transform: none; }
-}
-@keyframes hero-seal {
-  from { opacity: 0; transform: scale(.55) rotate(-20deg); }
-  to   { opacity: 1; transform: none; }
-}
+
 @keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero .eyebrow,
   .hero h1 > span,
   .hero p.lead,
-  .hero .btn-row,
-  .hero-since,
-  .hero .portrait,
-  .hero .years-badge {
+  .hero .btn-row {
     animation: hero-rise .85s cubic-bezier(.22, .68, .3, 1) both;
     animation-delay: var(--in, 0s);
   }
   .hero .eyebrow      { animation-name: hero-side;  --in: .06s; }
-  .hero .hero-line    { animation-name: hero-title; --in: .16s; }
-  .hero .hero-complement { animation-name: hero-title; --in: .28s; }
-  .hero .hero-ghost   { animation-name: hero-title; --in: .40s; }
+  
+  
+  
   .hero p.lead        { --in: .54s; }
   .hero .btn-row      { --in: .64s; }
-  .hero-since         { --in: .74s; }
+  
   /* O retrato da direita entra primeiro: é o que está mais alto na composição. */
-  .hero .portrait:nth-child(2) { animation-name: hero-photo; --in: .34s; }
-  .hero .portrait:nth-child(1) { animation-name: hero-photo; --in: .46s; }
-  .hero .years-badge  { animation-name: hero-seal; --in: .88s; animation-duration: .7s; }
+  
+  
+  
   .hero-decor         { animation: hero-fade 2.2s ease .2s both; }
 }
 
-.portraits-wrap {
-  position: relative;
-  /* O recuo do retrato da esquerda abre um vazio no alto da composição, e é
-     nesse vazio que o selo dos anos de atuação se encaixa. As duas medidas
-     andam juntas: mexer em uma sem a outra joga o selo por cima da foto. */
-  --recuo: clamp(2.5rem, 7vw, 6rem);
-  --selo: clamp(96px, 11vw, 124px);
-}
-
-/* Os retratos ficam escalonados, como na composição de capa: o da direita
-   sobe, o da esquerda desce. */
-.portraits { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.75rem, 1.6vw, 1.25rem); align-items: start; }
-.portrait {
-  background: var(--ink-3); border: 1px solid var(--line-soft);
-  display: flex; flex-direction: column;
-}
-.portrait figure { margin: 0; overflow: hidden; background: var(--ink-4); }
-.portrait img {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%;
-  /* Retratos em cor. O ajuste fino serve só para casar com o fundo escuro da
-     capa, sem lavar o tom de pele. */
-  filter: contrast(1.03) saturate(1.02);
-  transition: filter .45s ease;
-}
-.portrait:hover img { filter: contrast(1.05) saturate(1.08) brightness(1.03); }
-.portrait figcaption { padding: .95rem 1rem 1.05rem; }
-.portrait .p-name {
-  font-family: var(--serif); font-size: 1.02rem; line-height: 1.25; color: var(--ivory);
-}
-.portrait .p-oab {
-  display: block; margin-top: .3rem; font-size: .7rem; font-weight: 600;
-  letter-spacing: .13em; text-transform: uppercase; color: var(--gold);
-}
-
-@media (min-width: 901px) {
-  .portrait:first-child { margin-top: var(--recuo); }
-}
-
-/* Selo circular com o tempo de atuação. O número vem de "atuação desde 2014"
-   e é atualizado pelo site.js, não fixado no HTML.
-
-   Fica no vazio do alto, encostando na quina do retrato da esquerda: ali o
-   único que ele encobre é o topo da foto, acima da cabeça. No rodapé da
-   composição, que é onde ele ficava antes, o selo caía em cima da legenda com
-   o nome e a OAB. */
-.years-badge {
-  position: absolute; left: -1.5rem; top: calc(var(--recuo) - var(--selo) + .5rem); z-index: 2;
-  width: var(--selo); aspect-ratio: 1; border-radius: 50%;
-  background: var(--gold); color: var(--ink);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; line-height: 1.05;
-}
-.years-badge .yb-label {
-  font-size: .5rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  opacity: .78;
-}
 /* Quatro dígitos, não dois: a escala fica um pouco abaixo da do número de
    anos que ficava aqui antes, para "2014" não encostar na borda do círculo. */
-.years-badge .yb-num {
-  font-family: var(--serif); font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  letter-spacing: .01em;
-}
-.years-badge .yb-unit {
-  font-size: .52rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-  opacity: .78;
-}
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
+  
   .hero { padding-top: calc(var(--nav-h) + 2rem); }
-  .portraits { max-width: 520px; }
+  
   /* Sem o escalonamento não sobra vazio nenhum, e qualquer canto que o selo
      ocupasse cairia sobre uma legenda ou sobre um rosto. Ele desce para o
      fluxo, centrado abaixo dos dois retratos. */
-  .years-badge { position: static; margin: 1.1rem auto 0; }
+  
   .hero-decor { right: -40%; opacity: .7; }
 }
-
-/* --- Faixa de credenciais ------------------------------------------------ */
-
-.credbar { border-block: 1px solid var(--hairline-soft); padding: 1.6rem 0; background: var(--ink); }
-.credbar ul {
-  list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; gap: .7rem 2rem;
-  font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-2);
-}
-.credbar li { margin: 0; display: inline-flex; align-items: center; gap: .6rem; }
-.credbar li::before { content: ""; width: 5px; height: 5px; background: var(--gold); flex: none; }
 
 /* --- Marquise dourada ----------------------------------------------------- */
 
@@ -719,248 +494,31 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   .marquee__track { animation: none; }
 }
 
-/* --- Áreas: lista editorial ----------------------------------------------- */
-
-.area-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr));
-  gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft);
-}
-.area-card {
-  background: var(--bg); padding: clamp(1.6rem, 2.6vw, 2.4rem);
-  display: flex; flex-direction: column; gap: .85rem;
-  text-decoration: none; color: inherit;
-  transition: background-color .3s;
-}
-.area-card:hover { background: var(--surface); }
-.area-card .a-num {
-  font-family: var(--serif); font-style: italic; font-size: .86rem;
-  letter-spacing: .06em; color: var(--accent);
-}
-.area-card h3 { font-size: 1.4rem; transition: color .25s; }
-.area-card p { color: var(--fg-muted); font-size: .93rem; margin: 0; }
-.area-card .a-go {
-  margin-top: auto; padding-top: .9rem;
-  font-size: .74rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* A partir de 900px a grade vira uma lista de linhas com filetes finos, que é
-   a forma como a referência apresenta as quatro frentes principais. */
-@media (min-width: 900px) {
-  .area-grid {
-    grid-template-columns: 1fr; gap: 0;
-    background: none; border: 0; border-top: 1px solid var(--hairline-soft);
-  }
-  .area-card {
-    display: grid; align-items: center;
-    grid-template-columns: 76px minmax(0, .85fr) minmax(0, 1.25fr) 32px;
-    gap: 1.75rem; padding: 1.75rem .25rem;
-    background: transparent; border-bottom: 1px solid var(--hairline-soft);
-  }
-  .area-card:hover { background: transparent; }
-  .area-card:hover h3 { color: var(--accent); }
-  .area-card h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); }
-  .area-card p { font-size: .9rem; }
-  .area-card .a-go {
-    margin: 0; padding: 0; text-align: right;
-    font-size: 0; color: var(--accent);
-  }
-  .area-card .a-go::after { content: "\2192"; font-size: 1.1rem; letter-spacing: 0; }
-}
-
-/* --- Páginas de tema ------------------------------------------------------
-   As áreas são cinco linhas largas; os temas são recortes dentro delas e
-   precisam de peso visual menor, senão a home passa a ter duas listas
-   competindo pela mesma atenção. Daí a grade compacta, que continua em
-   colunas mesmo no desktop em vez de virar lista de linhas. */
-
-.temas {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-  gap: 1px; background: var(--hairline-soft); border: 1px solid var(--hairline-soft);
-}
-.tema-card {
-  background: var(--bg); padding: clamp(1.35rem, 2.2vw, 1.85rem);
-  display: flex; flex-direction: column; gap: .55rem;
-  text-decoration: none; color: inherit;
-  transition: background-color .3s;
-}
-.tema-card:hover { background: var(--surface); }
-.tema-card:hover h3 { color: var(--accent); }
-.tema-card .t-cat {
-  font-size: .68rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--accent);
-}
-.tema-card h3 { font-size: 1.14rem; transition: color .25s; }
-.tema-card p { color: var(--fg-muted); font-size: .88rem; margin: 0; line-height: 1.7; }
-.tema-card .a-go {
-  margin-top: auto; padding-top: .9rem;
-  font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Linha de expectativa logo abaixo dos botões do topo das páginas internas:
-   horário real do escritório e o que a primeira conversa é. Fica junto do
-   botão de propósito — é ali que a dúvida aparece. */
-.cta-note {
-  margin-top: 1rem; max-width: 62ch;
-  color: var(--fg-dim); font-size: .87rem; line-height: 1.7;
-}
-.cta-note strong { color: var(--fg-muted); font-weight: 600; }
-
 /* --- Explorador (accordion) ---------------------------------------------- */
-
-/* Título fixo à esquerda e a lista abrindo à direita, como no mapa de atuação
-   da referência. */
-.explorer-split {
-  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
-  gap: clamp(2rem, 5vw, 4.5rem); align-items: start;
-}
-.explorer-split .section-head { margin-bottom: 0; }
-@media (max-width: 900px) {
-  .explorer-split { grid-template-columns: 1fr; gap: 2rem; }
-}
-@media (min-width: 901px) {
-  .explorer-split .section-head { position: sticky; top: calc(var(--nav-h) + 2rem); }
-  .explorer-split .section-head h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
-}
-
-.explorer { border-top: 1px solid var(--hairline-soft); }
-.explorer details { border-bottom: 1px solid var(--hairline-soft); }
-.explorer summary {
-  list-style: none; cursor: pointer;
-  display: grid; grid-template-columns: 46px minmax(0, 1fr) 34px;
-  align-items: center; gap: 1rem;
-  padding: 1.25rem .25rem; min-height: 48px;
-  font-family: var(--serif); font-size: 1.16rem; color: var(--fg);
-  transition: color .25s;
-}
-.explorer summary::-webkit-details-marker { display: none; }
-.explorer summary::before {
-  content: attr(data-num);
-  font-style: italic; font-size: .82rem; color: var(--accent);
-}
-.explorer summary::after {
-  content: "+"; justify-self: end;
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; border-radius: 50%;
-  border: 1px solid var(--accent-dim);
-  font-family: var(--sans); font-size: 1rem; line-height: 1; color: var(--accent);
-}
-.explorer details[open] summary::after { content: "\2013"; }
-.explorer summary:hover { color: var(--accent); }
-.explorer .panel { padding: 0 .25rem 1.5rem 3.9rem; color: var(--fg-muted); font-size: .95rem; }
-.explorer .panel ul {
-  list-style: none; padding: 0; margin: .9rem 0 0;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: .45rem 1.5rem;
-}
-.explorer .panel li { position: relative; padding-left: 1rem; font-size: .9rem; }
-.explorer .panel li::before {
-  content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 1px; background: var(--accent);
-}
-@media (max-width: 560px) {
-  .explorer summary { grid-template-columns: 34px minmax(0, 1fr) 30px; gap: .6rem; }
-  .explorer .panel { padding-left: .25rem; }
-}
 
 /* --- Método -------------------------------------------------------------- */
 
-.steps {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  gap: 0; border-top: 1px solid var(--hairline-soft);
-}
 .step {
   background: transparent; padding: clamp(1.75rem, 2.8vw, 2.6rem) clamp(1.25rem, 2.2vw, 2rem);
   border-left: 1px solid var(--hairline-soft);
 }
 .step:first-child { border-left: 0; padding-left: .25rem; }
-.step .s-num {
-  font-family: var(--serif); font-style: italic; font-size: .86rem; color: var(--accent);
-  line-height: 1; display: block; margin-bottom: 2.5rem;
-}
+
 .step h3 { font-size: 1.32rem; margin-bottom: .6rem; }
 .step p { color: var(--fg-muted); font-size: .95rem; margin: 0; }
 @media (max-width: 780px) {
   .step { border-left: 0; border-top: 1px solid var(--hairline-soft); padding-inline: .25rem; }
   .step:first-child { border-top: 0; }
-  .step .s-num { margin-bottom: 1rem; }
+  
 }
 
-/* --- Advogados (perfil completo) ----------------------------------------- */
-
-.lawyers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem); }
-.lawyer {
-  border: 1px solid var(--hairline-soft); background: var(--surface);
-  display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-}
 /* A imagem é a primeira célula do grid e precisa esticar até o fim do card;
    com o <picture> no meio, a altura tem que atravessar os dois. */
-.lawyer picture { height: 100%; }
-.lawyer img {
-  width: 100%; height: 100%; min-height: 100%;
-  aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 12%;
-  filter: contrast(1.03) saturate(1.02);
-}
-.lawyer .l-body { padding: clamp(1.4rem, 2.4vw, 2.1rem); }
-.lawyer h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.05; }
-.lawyer .l-role {
-  margin: 0 0 .9rem; font-size: .68rem; font-weight: 600;
-  letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
-  order: -1;
-}
-.lawyer .l-body { display: flex; flex-direction: column; }
-.lawyer .l-oab {
-  display: block; margin-top: .55rem;
-  color: var(--fg-muted);
-  font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
-}
-.lawyer .l-bio {
-  margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--hairline-soft);
-  color: var(--fg-muted); font-size: .93rem;
-}
+
 .tags { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: 1.2rem; }
 .tag {
   font-size: .72rem; letter-spacing: .06em; padding: .35rem .7rem;
   border: 1px solid var(--hairline); color: var(--fg-dim);
-}
-@media (max-width: 720px) {
-  .lawyer { grid-template-columns: 1fr; }
-  .lawyer img { aspect-ratio: 4 / 3; object-position: 50% 22%; }
-}
-
-/* --- Linha do tempo ------------------------------------------------------ */
-
-.timeline { display: grid; gap: 0; border-top: 1px solid var(--hairline-soft); }
-.tl-item {
-  display: grid; grid-template-columns: 92px minmax(0, 1fr);
-  gap: 1.25rem clamp(1rem, 3vw, 2.5rem);
-  padding: 1.7rem 0; border-bottom: 1px solid var(--hairline-soft);
-}
-.tl-year { font-family: var(--serif); font-size: 1.5rem; color: var(--accent); line-height: 1; }
-.tl-title { font-family: var(--serif); font-size: 1.22rem; margin-bottom: .5rem; }
-.tl-desc { color: var(--fg-muted); font-size: .95rem; margin: 0; }
-@media (max-width: 560px) { .tl-item { grid-template-columns: 1fr; gap: .5rem; } }
-
-/* Acima de 900px a mesma marcação vira uma régua horizontal com marcadores
-   dourados sobre a linha superior. */
-@media (min-width: 900px) {
-  .timeline { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .tl-item {
-    display: block; position: relative;
-    padding: 2.4rem clamp(1rem, 1.8vw, 1.6rem) .5rem;
-    border-bottom: 0; border-left: 1px solid var(--hairline-soft);
-  }
-  .tl-item:first-child { border-left: 0; padding-left: 0; }
-  .tl-item::before {
-    content: ""; position: absolute; top: -5px; left: clamp(1rem, 1.8vw, 1.6rem);
-    width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
-  }
-  .tl-item:first-child::before { left: 0; }
-  .tl-year {
-    font-style: italic; font-size: clamp(1.5rem, 2.4vw, 2rem);
-    margin-bottom: clamp(2rem, 4vw, 3.5rem);
-  }
-  .tl-title { font-size: 1.28rem; margin-bottom: .6rem; }
-  .tl-desc { font-size: .88rem; }
 }
 
 /* --- Notas jurídicas ----------------------------------------------------- */
@@ -1009,104 +567,23 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   color: var(--accent);
 }
 
-.pending-flag {
-  display: inline-block; margin-top: .4rem; padding: .25rem .6rem;
-  border: 1px dashed var(--accent-dim); color: var(--accent);
-  font-size: .66rem; letter-spacing: .1em; text-transform: uppercase;
-}
-
 /* --- Avaliações no Google ------------------------------------------------ */
 
 /* Âncora só de compatibilidade: #avaliacoes era uma seção própria e pode
    existir em links antigos. Não ocupa espaço nem entra na leitura. */
 .anchor-alias { display: block; height: 0; overflow: hidden; }
 
-/* Faixa única embaixo das duas unidades, em contraste com os cartões claros.
-   Deitada no desktop (texto à esquerda, botão à direita) e empilhada no
-   celular, onde o botão passa a ocupar a largura toda. */
-.review-cta {
-  margin-top: 1.25rem; padding: clamp(1.4rem, 2.6vw, 2rem);
-  background: var(--ink); border: 1px solid var(--ink);
-  --fg: var(--ivory); --fg-muted: rgba(240, 238, 232, .70);
-  --accent: var(--gold); --accent-strong: var(--gold-light);
-  --accent-dim: var(--gold-dim); --hairline: rgba(255, 255, 255, .14);
-  color: var(--fg);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1rem 1.75rem;
-}
-.review-cta .rc-texto { flex: 1 1 22rem; }
-.review-cta h3 { font-size: 1.16rem; margin-bottom: .35rem; }
-.review-cta p { color: var(--fg-muted); font-size: .9rem; margin: 0; max-width: 48ch; }
-.review-cta .btn-row { margin: 0; }
-
-@media (max-width: 560px) {
-  .review-cta .btn-row { width: 100%; }
-  .review-cta .btn-row .btn { width: 100%; justify-content: center; }
-}
-
 /* --- Unidades ------------------------------------------------------------ */
 
-.units { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 1.25rem; }
 .unit {
   border: 1px solid var(--hairline-soft); background: var(--surface);
   padding: clamp(1.5rem, 2.6vw, 2.2rem); display: flex; flex-direction: column; gap: .55rem;
 }
-.unit .u-index {
-  display: flex; justify-content: space-between; align-items: baseline;
-  font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--accent);
-  margin-bottom: 1.5rem;
-}
-.unit .u-index em { font-family: var(--serif); font-style: italic; letter-spacing: .04em; }
+
 .unit h3 { font-size: 1.32rem; margin-bottom: .3rem; }
 .unit address { font-style: normal; color: var(--fg-muted); font-size: .95rem; }
-.unit .u-hours { color: var(--fg-dim); font-size: .86rem; }
+
 .unit .btn-row { margin-top: 1.1rem; }
-
-/* Hierarquia entre a sede e a segunda unidade. A sede fica na coluna maior,
-   com o cartão claro e o filete dourado; a segunda perde o fundo e recua para
-   o papel da faixa — continua acessível, só não disputa a atenção. Abaixo de
-   900px a grade volta a uma coluna e a ordem do HTML, que já traz a sede
-   primeiro, resolve sozinha. */
-@media (min-width: 900px) {
-  .units--sede { grid-template-columns: 1.35fr 1fr; align-items: start; }
-}
-.unit--sede {
-  border-color: var(--accent-dim);
-  padding: clamp(1.7rem, 3vw, 2.6rem);
-}
-.unit--sede h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); }
-.unit--sede address { font-size: 1.02rem; }
-.unit--apoio { background: transparent; border-color: var(--hairline-soft); }
-.unit--apoio h3 { font-size: 1.12rem; }
-.unit--apoio address, .unit--apoio .u-hours { font-size: .9rem; }
-
-/* --- Faixa de destaque (prazo e provas) ---------------------------------- */
-
-.highlight {
-  background: var(--gold); color: var(--ink);
-  --fg: var(--ink);
-  --fg-muted: rgba(11, 11, 11, .80);
-  --fg-dim: rgba(11, 11, 11, .62);
-  --hairline: rgba(11, 11, 11, .30);
-  --hairline-soft: rgba(11, 11, 11, .18);
-  --accent: var(--ink);
-  --accent-strong: var(--ink);
-  --accent-dim: rgba(11, 11, 11, .38);
-}
-.highlight h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); max-width: 22ch; }
-.highlight p { color: rgba(11, 11, 11, .82); max-width: 60ch; margin-top: 1.1rem; font-size: 1rem; }
-.highlight .btn-row { margin-top: 1.9rem; }
-.highlight .eyebrow { color: rgba(11, 11, 11, .72); }
-
-/* Selo circular de alerta usado na faixa dourada. */
-.badge-alert {
-  width: 52px; height: 52px; border-radius: 50%; flex: none;
-  border: 1px solid rgba(11, 11, 11, .45);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: 1.3rem;
-}
-.alert-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-.alert-head .eyebrow { margin: 0; }
 
 /* --- FAQ ------------------------------------------------------------------ */
 
@@ -1133,9 +610,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .faq .panel p:last-child { margin-bottom: 0; }
 
 /* --- Triagem -------------------------------------------------------------- */
-
-.triage-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
-@media (max-width: 900px) { .triage-grid { grid-template-columns: 1fr; } }
 
 .triage { border: 1px solid var(--hairline); background: transparent; }
 .triage-head { padding: clamp(1.5rem, 3vw, 2.2rem); border-bottom: 1px solid var(--hairline); }
@@ -1182,22 +656,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
   border: 1px dashed var(--hairline); padding: 1rem; margin: 0 0 1.4rem;
   color: var(--fg-muted); font-size: .87rem; white-space: pre-wrap; word-break: break-word;
 }
-
-.contact-list { list-style: none; padding: 0; margin: 1.75rem 0 0; }
-.contact-list li {
-  display: grid; grid-template-columns: 26px minmax(0, 1fr);
-  gap: .9rem; align-items: start;
-  padding: 1.1rem 0; border-top: 1px solid var(--hairline-soft);
-}
-.contact-list li:first-child { border-top: 0; }
-.contact-list .ci { display: flex; padding-top: .2rem; color: var(--accent); }
-.contact-list .cl-label {
-  display: block; margin-bottom: .2rem;
-  font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-dim);
-}
-.contact-list .cl-value { display: block; color: var(--fg); font-size: 1rem; text-decoration: none; }
-.contact-list a.cl-value { color: var(--accent); }
-.contact-list a.cl-value:hover { color: var(--accent-strong); }
 
 /* --- Aviso de segurança --------------------------------------------------- */
 
@@ -1270,25 +728,6 @@ section.tight { padding: clamp(3rem, 6vw, 5rem) 0; }
 .share { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
 
 /* --- Marca d'água --------------------------------------------------------- */
-
-/* Palavra gigante em contorno atrás das faixas escuras. Decorativa: fica fora
-   da árvore de acessibilidade e não recebe eventos. */
-.has-watermark { position: relative; overflow: hidden; }
-.has-watermark > .wrap { position: relative; z-index: 1; }
-.watermark {
-  position: absolute; inset: 0; z-index: 0;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-size: clamp(5rem, 21vw, 19rem);
-  letter-spacing: .1em; line-height: 1; white-space: nowrap;
-  color: transparent; pointer-events: none; user-select: none;
-  opacity: .55;
-}
-@supports ((-webkit-text-stroke: 1px currentColor) or (text-stroke: 1px currentColor)) {
-  .watermark {
-    -webkit-text-stroke: 1px rgba(240, 238, 232, .055);
-    text-stroke: 1px rgba(240, 238, 232, .055);
-  }
-}
 
 /* --- Rodapé --------------------------------------------------------------- */
 
@@ -1445,36 +884,23 @@ body.consent-aberto .wa-float { display: none; }
      conteúdo nem alvo de toque — é a segunda linha do lockup, e o nome
      acessível do link já vem do aria-label. Tamanho dela: bloco acima. */
   .eyebrow,
-  .sec-label,
   .note-cat,
-  .contact-list .cl-label,
-  .portrait .p-oab,
-  .lawyer .l-role,
-  .lawyer .l-oab,
-  .unit .u-index,
   .security h2 { font-size: .75rem; letter-spacing: .13em; }
   .tag,
-  .area-card .a-go,
   .note-card .a-go,
   .footer-list,
   .footer-legal a,
   .footer-bottom p { font-size: .8rem; }
   .action-bar a { font-size: .76rem; }
   .triage legend { font-size: .78rem; }
-  .triage-foot .tf-num,
-  .steps-list .sl-num,
-  .step .s-num,
-  .area-card .a-num,
-  .sec-num { font-size: .9rem; }
+  
   .callout .c-label { font-size: .76rem; letter-spacing: .13em; }
-  .pending-flag { font-size: .75rem; letter-spacing: .08em; }
-  .years-badge .yb-label,
-  .years-badge .yb-unit { font-size: .58rem; }
+  
+  
   .wa-float { font-size: .76rem; }
 
   .link-arrow { min-height: 44px; }
   .footer-socials a { min-height: 44px; min-width: 44px; }
-  .contact-list a,
   .aside-box a,
   .footer-list a,
   .footer-legal a { display: inline-block; padding-block: .7rem; }
@@ -1498,11 +924,11 @@ body.consent-aberto .wa-float { display: none; }
   .btn { width: 100%; }
   .btn-row { flex-direction: column; align-items: stretch; }
   .hero .btn-row .btn { width: 100%; }
-  .credbar ul { gap: .55rem 1.25rem; font-size: .78rem; }
-  .portraits { gap: .6rem; }
-  .portrait figcaption { padding: .75rem .8rem .85rem; }
-  .portrait .p-name { font-size: .92rem; }
-  .years-badge { width: 88px; }
+  
+  
+  
+  
+  
   .opt-grid { grid-template-columns: 1fr; }
 }
 
@@ -1511,11 +937,10 @@ body.consent-aberto .wa-float { display: none; }
 }
 
 @media print {
-  .site-header, .action-bar, .wa-float, .cookie-banner, .share, .watermark, .hero-decor, .marquee { display: none !important; }
+  .site-header, .action-bar, .wa-float, .cookie-banner, .share, .hero-decor, .marquee { display: none !important; }
   body { background: #fff; color: #111; }
-  .band-dark, .band-light, .band-paper, .band-gold, .hero, .site-footer { background: #fff !important; color: #111 !important; }
+  .band-dark, .band-light, .band-paper, .hero, .site-footer { background: #fff !important; color: #111 !important; }
 }
-
 
 /* Refinamento tipográfico e da marca — preserva a composição original.
 
@@ -1560,11 +985,6 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: .085em; }
 .brand-sub { font-family: var(--sans); font-size: .58rem; letter-spacing: .135em; }
 .hero h1 { line-height: .99; }
-.hero .hero-ghost { text-shadow: none; }
-.years-badge { background: #cda851; box-shadow: 0 12px 30px rgba(0,0,0,.2); }
-.years-badge .yb-label, .years-badge .yb-unit { font-family: var(--sans); font-size: .58rem; line-height: 1.25; letter-spacing: .11em; }
-.years-badge .yb-label, .years-badge .yb-unit { font-size: .66rem; letter-spacing: .07em; }
-.years-badge .yb-num { font-family: var(--serif); font-weight: 600; font-size: clamp(1.85rem, 2.7vw, 2.35rem); line-height: 1; margin-top: .2rem; }
 
 /* Triagem em cartões sequenciais. */
 .triage { border-color: rgba(205,168,81,.32); background: var(--surface); box-shadow: 0 20px 55px rgba(0,0,0,.14); }
@@ -1592,7 +1012,6 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 .triage .triage-foot { padding-top: 1.7rem; }
 @media (max-width: 600px) { .triage .opt-grid { grid-template-columns: 1fr; } .brand-name { font-size: .98rem; } }
 
-
 /* =========================================================================
    CAMADA 2026 — tipografia variável, chamadas de contato e acabamento
    -------------------------------------------------------------------------
@@ -1607,12 +1026,8 @@ h1, h2, h3, h4 { letter-spacing: -.02em; }
 
 h1, h2, h3, h4 { font-optical-sizing: auto; text-wrap: balance; }
 p, li, .lead { text-wrap: pretty; }
-.sec-title,
-.section-head h2,
-.page-head h1,
-.highlight h2 { font-weight: 380; }
-.sec-title em,
-.section-head em { font-weight: 360; }
+.page-head h1 { font-weight: 380; }
+
 /* O nome do escritório no cabeçalho: a Fraunces é mais larga que a serifada
    anterior, e o cabeçalho completo já trabalha no limite em 1200px. */
 .brand-name { font-size: 1.02rem; font-weight: 560; letter-spacing: .075em; }
@@ -1633,18 +1048,6 @@ p, li, .lead { text-wrap: pretty; }
     var(--ink);
 }
 .hero h1 { font-size: clamp(2.6rem, 7vw, 6.1rem); font-weight: 360; line-height: 1; letter-spacing: -.026em; }
-/* Selo dos anos: a Geist é mais larga que a fonte anterior e o rótulo em uma
-   linha só encostava na borda do círculo. Em duas linhas ele cabe na corda. */
-.years-badge .yb-label { max-width: 76%; letter-spacing: .1em; line-height: 1.15; margin-bottom: .1rem; }
-@media (max-width: 600px) { .years-badge { width: 98px; } }
-.hero .hero-complement { font-weight: 400; }
-/* Terceira linha sem contorno. Em fonte variável o traço desenha também as
-   sobreposições internas dos contornos das letras, e aparecem nós e riscos
-   dentro dos glifos. O preenchimento sozinho a .70 rende 8.6:1. */
-.hero .hero-ghost {
-  font-weight: 300; color: var(--ghost-fill);
-  -webkit-text-stroke: 0;
-}
 
 /* Fila de rostos: só no celular e no tablet, onde os retratos grandes caem
    abaixo da primeira tela. Liga a chamada às duas pessoas que atendem. */
@@ -1663,14 +1066,7 @@ p, li, .lead { text-wrap: pretty; }
 }
 /* No celular o terceiro botão vira link de texto: três botões de largura
    inteira empilhados empurravam todo o resto para fora da tela. */
-@media (max-width: 600px) {
-  .hero .btn-row .hero-scroll {
-    width: auto; min-height: 44px; padding: .35rem 0;
-    background: none; border-color: transparent;
-    color: var(--muted); font-size: .76rem; letter-spacing: .14em;
-  }
-  .hero .btn-row .hero-scroll:hover { color: var(--gold-light); }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-people { animation: hero-rise .85s cubic-bezier(.22, .68, .3, 1) .6s both; }
 }
@@ -1697,22 +1093,6 @@ p, li, .lead { text-wrap: pretty; }
 .link-arrow:hover::after,
 .link-arrow:focus-visible::after { transform: translateX(4px); }
 
-/* Áreas: um filete dourado percorre a linha no hover e a seta avança. */
-@media (min-width: 900px) and (hover: hover) {
-  .area-card { position: relative; }
-  .area-card::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
-    background: var(--accent); transform: scaleX(0); transform-origin: 0 50%;
-    transition: transform .55s cubic-bezier(.22, .68, .3, 1);
-  }
-  .area-card:hover::after,
-  .area-card:focus-visible::after { transform: scaleX(1); }
-  .area-card .a-go::after { display: inline-block; transition: transform .3s ease; }
-  .area-card:hover .a-go::after { transform: translateX(6px); }
-}
-.tema-card .a-go { transition: letter-spacing .3s ease; }
-.tema-card:hover .a-go { letter-spacing: .16em; }
-
 /* --- Notas --------------------------------------------------------------- */
 
 /* O anel maior da capa (74% da largura, quadrado) é mais alto que a capa em
@@ -1726,60 +1106,6 @@ p, li, .lead { text-wrap: pretty; }
 .note-card:hover .note-cover::before { transform: scale(1.08); }
 .note-card:hover .note-cover::after { transform: scale(.94); }
 
-/* Marca-d'água em preenchimento baixo, pelo mesmo motivo da terceira linha
-   da capa: o traço em fonte variável desenha os nós internos das letras. */
-.watermark {
-  font-weight: 300; font-style: italic;
-  color: rgba(240, 238, 232, .07);
-  -webkit-text-stroke: 0;
-}
-
-/* --- Faixas de chamada ----------------------------------------------------
-   Uma chamada curta no fim das seções em que a pessoa costuma decidir: depois
-   das áreas, do método e das perguntas frequentes. O filete dourado à
-   esquerda é o mesmo das citações das notas. */
-.cta-strip {
-  position: relative;
-  margin-top: clamp(2rem, 4vw, 3rem);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 1.25rem 2rem;
-  padding: clamp(1.4rem, 2.6vw, 2rem) clamp(1.4rem, 3vw, 2.25rem);
-  border: 1px solid var(--hairline); background: var(--surface);
-}
-.cta-strip::before {
-  content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 2px;
-  background: var(--accent);
-}
-.cta-strip .cs-texto { flex: 1 1 20rem; }
-.cta-strip .cs-titulo {
-  margin: 0; font-family: var(--serif); font-weight: 400;
-  font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.015em;
-  color: var(--fg); text-wrap: balance;
-}
-.cta-strip .cs-sub { margin: .45rem 0 0; color: var(--fg-muted); font-size: .92rem; }
-.cta-strip .btn-row { flex: 0 0 auto; }
-@media (max-width: 600px) {
-  .cta-strip .btn-row { width: 100%; flex-direction: column; align-items: stretch; }
-  .cta-strip .btn { width: 100%; }
-}
-
-/* Atalho no fim de cada painel do mapa de atuação. */
-.explorer .panel .panel-cta { margin-top: 1.2rem; }
-
-/* Atalho no cartão de cada advogado. */
-.lawyer .l-cta { margin-top: 1.4rem; align-self: flex-start; }
-
-/* Faixa dourada: o telefone entra ao lado do botão principal. */
-.highlight .btn--line { border-color: rgba(11, 11, 11, .45); }
-.highlight .btn--line:hover { border-color: var(--ink); color: var(--ink); background: rgba(11, 11, 11, .06); }
-
-/* --- Contato ------------------------------------------------------------- */
-
-.contato-intro { color: var(--fg-muted); margin-top: 1.1rem; }
-.contato-urgencia { color: var(--fg-dim); font-size: .88rem; margin-top: 1.5rem; }
-.contato-urgencia a { color: var(--accent); }
-.contato-vcard { margin-top: .4rem; }
-
 /* --- Carrosséis no celular -------------------------------------------------
    A linha do tempo e as notas eram listas longas no celular (cerca de 1.300px
    e 2.000px de rolagem). Abaixo do corte elas viram faixas de rolagem lateral
@@ -1787,23 +1113,7 @@ p, li, .lead { text-wrap: pretty; }
    O contêiner sangra até a borda da tela e o primeiro cartão continua
    alinhado com o texto da página. */
 .carrossel-dica { display: none; }
-@media (max-width: 899px) {
-  .timeline[data-carrossel] {
-    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 340px);
-    gap: .9rem; border-top: 0;
-    overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad);
-    margin-inline: calc(var(--pad) * -1); padding: .25rem var(--pad) 1.1rem;
-    scrollbar-width: thin; scrollbar-color: rgba(205, 168, 81, .35) transparent;
-  }
-  .timeline[data-carrossel] .tl-item {
-    display: block; scroll-snap-align: start;
-    padding: 1.5rem 1.4rem 1.6rem;
-    border: 1px solid var(--hairline-soft); background: var(--surface);
-  }
-  .timeline[data-carrossel] .tl-year { font-style: italic; font-size: 2rem; margin-bottom: 1.4rem; }
-  .timeline[data-carrossel] + .carrossel-dica { display: block; }
-}
+
 @media (max-width: 767px) {
   .notes[data-carrossel] {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(84%, 330px);
@@ -1854,49 +1164,6 @@ p, li, .lead { text-wrap: pretty; }
    atalho para a triagem. Abaixo de 1100px ele some — o horário já está na
    linha logo abaixo dos botões. */
 .page-head .btn-row { margin-top: 1.75rem; }
-.ph-card { display: none; }
-@media (min-width: 1100px) {
-  .page-head > .wrap:has(> .ph-card) {
-    display: grid; grid-template-columns: minmax(0, 1fr) 330px;
-    column-gap: clamp(3rem, 6vw, 6rem); align-items: start;
-  }
-  .page-head > .wrap:has(> .ph-card) > * { grid-column: 1; }
-  .page-head > .wrap:has(> .ph-card) .lead { margin-bottom: 0; }
-  .page-head > .wrap > .ph-card {
-    display: block; grid-column: 2; grid-row: 1 / span 6; align-self: center;
-    position: relative;
-    padding: 1.6rem 1.6rem 1.5rem;
-    border: 1px solid var(--hairline); background: var(--surface);
-  }
-  .ph-card::before {
-    content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 2px;
-    background: var(--accent);
-  }
-}
-.ph-card .ph-label {
-  margin: 0 0 1rem; color: var(--accent);
-  font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
-}
-.ph-card ul { list-style: none; margin: 0; padding: 0; }
-.ph-card li { display: flex; align-items: center; gap: .85rem; margin: 0 0 .85rem; }
-.ph-card img {
-  width: 48px; height: 48px; flex: none; border-radius: 50%;
-  object-fit: cover; object-position: 50% 14%;
-  box-shadow: 0 0 0 1px rgba(205, 168, 81, .45);
-}
-.ph-card li span {
-  display: flex; flex-direction: column; line-height: 1.4;
-  color: var(--fg-dim); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
-}
-.ph-card li strong {
-  color: var(--fg); font-family: var(--serif); font-weight: 400;
-  font-size: 1.05rem; letter-spacing: 0; text-transform: none;
-}
-.ph-card .ph-linha {
-  margin: 0; padding: .75rem 0; border-top: 1px solid var(--hairline-soft);
-  color: var(--fg-muted); font-size: .86rem; line-height: 1.5;
-}
-.ph-card .link-arrow { margin-top: .6rem; }
 
 /* --- Classes que substituem estilos inline -------------------------------- */
 
@@ -2255,9 +1522,6 @@ p, li, .lead { text-wrap: pretty; }
   box-shadow: 0 8px 18px -10px rgba(11, 11, 11, .55);
 }
 
-/* Faixa de segurança da lista: na mesma chave clara da página, colada à
-   lista em vez de abrir outra faixa. */
-[data-pagina="notas"] section.tight.band-light { padding-top: 0; }
 /* Na lista, o cartão de segurança vem logo depois do aviso: sobra menos ar. */
 [data-pagina="notas"] .page-head.band-light + .band-light { padding-bottom: clamp(1.75rem, 3.5vw, 3rem); }
 [data-pagina="notas"] .security {
@@ -2287,7 +1551,6 @@ p, li, .lead { text-wrap: pretty; }
   .leitura-mais, .notes-filtro { display: none !important; }
   .note-card, .aside-box, .callout { box-shadow: none !important; }
 }
-
 
 /* =========================================================================
    CAMADA 2026-11 — REMODELAÇÃO
@@ -3099,3 +2362,57 @@ p, li, .lead { text-wrap: pretty; }
 @media print {
   .mov .checklist > li::before { animation: none !important; transform: none !important; }
 }
+
+/* =========================================================================
+   PÁGINAS DE ÁREA — COMPLEMENTOS
+   -------------------------------------------------------------------------
+   Rótulo de grupo (situações e documentos), fechamento em três colunas,
+   leitura em tópicos das páginas de tema e capa sem retratos (lista de
+   notas e página não encontrada).
+   ========================================================================= */
+
+.area-grupo-rotulo {
+  margin: clamp(1.75rem, 3.5vw, 2.25rem) 0 .9rem;
+  font-family: inherit; font-size: .68rem; font-weight: 600; line-height: 1.4;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+}
+.area-grupo-rotulo:first-child,
+.area-intro + .area-grupo-rotulo { margin-top: 0; }
+
+.area-mais--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) {
+  .area-mais--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .area-mais--3 { grid-template-columns: 1fr; }
+}
+
+/* Temas: o texto da página, em tópicos separados por fio. */
+.tema-intro { margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem); }
+.tema-intro .area-intro { margin-bottom: 1rem; }
+.tema-intro .area-intro:last-child { margin-bottom: 0; }
+.tema-topicos { border-top: 1px solid var(--hairline-soft); }
+.tema-topico { padding: clamp(1.5rem, 3vw, 2rem) 0; border-bottom: 1px solid var(--hairline-soft); }
+.tema-topico h3 {
+  margin: 0 0 .9rem; font-size: clamp(1.3rem, 2.1vw, 1.6rem);
+  font-weight: 380; line-height: 1.2;
+}
+.tema-topico p { max-width: 42rem; margin: 0 0 .9rem; color: var(--fg-muted); line-height: 1.7; }
+.tema-topico p:last-child { margin-bottom: 0; }
+.tema-lista { list-style: none; max-width: 42rem; padding: 0; margin: 0; }
+.tema-lista li {
+  position: relative; margin: 0 0 .6rem; padding-left: 1.5rem;
+  color: var(--fg-muted); line-height: 1.65;
+}
+.tema-lista li:last-child { margin-bottom: 0; }
+.tema-lista li::before {
+  content: ""; position: absolute; left: 0; top: .82em;
+  width: .7rem; height: 1px; background: var(--accent);
+}
+
+/* Capa sem retratos: só o texto, um pouco menor. */
+.capa-simples .area-capa-texto { max-width: 56rem; }
+.capa-simples .area-titulo { font-size: clamp(2.2rem, 5.2vw, 4.3rem); }
+
+/* Fechamento dos temas: a frase de garantia em destaque. */
+.conversa-intro strong { color: var(--ivory); font-weight: 600; }
