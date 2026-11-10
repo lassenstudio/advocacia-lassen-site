@@ -83,6 +83,10 @@
         { "@id": "https://advocacialassen.com/#vitor-lassen" },
         { "@id": "https://advocacialassen.com/#jackson-lassen" }
       ],
+      "department": [
+        { "@id": "https://advocacialassen.com/#unidade-costeira" },
+        { "@id": "https://advocacialassen.com/#unidade-capela-velha" }
+      ],
       "location": [
         { "@id": "https://advocacialassen.com/#unidade-costeira" },
         { "@id": "https://advocacialassen.com/#unidade-capela-velha" }
@@ -97,28 +101,53 @@
       ]
     },
     {
-      "@type": "Place",
+      "@type": "LegalService",
       "@id": "https://advocacialassen.com/#unidade-costeira",
       "name": "Advocacia Lassen, Unidade Costeira (sede)",
+      "url": "https://advocacialassen.com/#unidades",
+      "image": "https://advocacialassen.com/assets/og-advocacia-lassen.jpg",
+      "telephone": "+55-41-9582-6841",
+      "parentOrganization": { "@id": "https://advocacialassen.com/#escritorio" },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Rua Manoel Ribas, 3416",
         "addressLocality": "Araucária",
         "addressRegion": "PR",
         "addressCountry": "BR"
-      }
+      },
+      "hasMap": "https://www.google.com/maps?cid=5347423888633444923",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ]
     },
     {
-      "@type": "Place",
+      "@type": "LegalService",
       "@id": "https://advocacialassen.com/#unidade-capela-velha",
       "name": "Advocacia Lassen, Unidade Capela Velha",
+      "url": "https://advocacialassen.com/#unidades",
+      "image": "https://advocacialassen.com/assets/og-advocacia-lassen.jpg",
+      "telephone": "+55-41-9582-6841",
+      "parentOrganization": { "@id": "https://advocacialassen.com/#escritorio" },
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Rua Avestruz, 30, Piso Superior",
         "addressLocality": "Araucária",
         "addressRegion": "PR",
         "addressCountry": "BR"
-      }
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "09:00",
+          "closes": "17:00"
+        }
+      ]
     },
     {
       "@type": "Person",
