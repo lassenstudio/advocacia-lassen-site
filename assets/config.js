@@ -187,7 +187,7 @@ window.LASSEN = {
        LASSENHUB_TRACK_URL: endereço completo do receptor, ex.
          'https://app.lassenhub.tech/api/<rota-do-receptor>'
        LASSENHUB_SITE_ID: identificador deste site no Hub (definido no Hub). */
-    LASSENHUB_TRACK_URL: '',
-    LASSENHUB_SITE_ID: ''
+    LASSENHUB_TRACK_URL: 'https://app.lassenhub.tech/api/site/eventos',
+    LASSENHUB_SITE_ID: 'advocacialassen'
   }
 };
