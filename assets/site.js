@@ -98,25 +98,6 @@
 
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
-    /* Registro legado de cliques no Lassen Hub. Mesmo formato de antes (o Hub
-       ainda depende dele), mas só com o aceite do banner. Sai do site quando o
-       receptor de LASSENHUB_TRACK_URL estiver no ar e o Hub não depender mais
-       daqui. Quem recusa continua identificável só pelo "Ref:" da mensagem. */
-    if (lerPreferencia() === ACEITO) {
-      var parametros = new URLSearchParams(window.location.search);
-      var dados = { pagina: window.location.pathname };
-      [['gclid', 'gclid'], ['fbclid', 'fbclid'], ['utm_source', 'utmSource'],
-       ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'],
-       ['utm_term', 'utmTerm'], ['utm_content', 'utmContent']].forEach(function (par) {
-        if (parametros.has(par[0])) dados[par[1]] = parametros.get(par[0]);
-      });
-      try {
-        fetch('https://app.lassenhub.tech/api/cliques', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(dados), keepalive: true
-        }).catch(function () {});
-      } catch (e) { /* nunca impedir a abertura do WhatsApp */ }
-    }
     var url = destino + '?text=' + encodeURIComponent(comRef(mensagem));
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;

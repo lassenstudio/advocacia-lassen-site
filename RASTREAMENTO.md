@@ -184,10 +184,7 @@ Não há identificador de visitante, de sessão nem de dispositivo.
 
 ### Envio legado (`/api/cliques`)
 
-Continua ativo até o receptor novo estar no ar e o dono confirmar a remoção.
-Desde o commit `b13e881`, também só sai com aceite. Dispara no clique do
-WhatsApp com `{ pagina, gclid, fbclid, utmSource, utmMedium, utmCampaign,
-utmTerm, utmContent }` em JSON para `https://app.lassenhub.tech/api/cliques`.
+Removido em 12/11/2026 por decisão do dono: o receptor `/api/site/eventos` cobre a medição. gclid/fbclid continuam só na URL, para GA4 e Ads.
 
 ## 6. GA4, Ads e Search Console — configuração no painel
 
@@ -219,7 +216,7 @@ Em janela anônima, com DevTools aberto (aba Rede, filtro
 2. **Recusar:** mesma coisa → nenhuma linha. Reabrir "Preferências de
    cookies" no rodapé e conferir que a escolha foi lembrada.
 3. **Aceitar:** aparecem `gtag/js`, `fbevents.js` e, ao clicar no WhatsApp,
-   `/api/cliques` (e o Hub, quando configurado).
+   o envio ao Hub (`/api/site/eventos`), quando configurado.
 4. **Tag Assistant** (tagassistant.google.com): conectar ao site, aceitar
    cookies e conferir GA4 + Ads disparando; no GA4, **DebugView** mostra
    cada evento com `page_path`, `area`, `local`, `posicao`.
