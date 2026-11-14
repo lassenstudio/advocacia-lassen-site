@@ -2416,3 +2416,12 @@ p, li, .lead { text-wrap: pretty; }
 
 /* Fechamento dos temas: a frase de garantia em destaque. */
 .conversa-intro strong { color: var(--ivory); font-weight: 600; }
+
+/* Assinatura Lassen Studio no rodapé (logo em miniatura, sem fundo, cor herdada) */
+.credito-lassen{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35em .6em;color:inherit;text-decoration:none;border:0;opacity:.8;transition:opacity .2s}
+.credito-lassen:hover,.credito-lassen:focus-visible{opacity:1}
+.credito-lassen__logo{display:inline-flex;align-items:center;gap:.4em}
+.credito-lassen__logo svg{height:11px;width:auto;display:block}
+.credito-lassen__logo span{font-size:8.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;line-height:1}
+.footer-bottom .site-credit a.credito-lassen{color:inherit;text-decoration:none}
+.footer-bottom .site-credit a.credito-lassen:hover{color:var(--gold-light)}
