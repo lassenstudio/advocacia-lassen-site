@@ -1,0 +1,50 @@
+# Estado técnico — advocacia-lassen
+
+## 03/12/2026 — reforma editorial no ar (main f77c836)
+- Home com título "Advogado em Araucária/PR" (7cf4f39) e reforma editorial: Libre Caslon + Libre Franklin em todo o site (Fraunces/Geist saíram), capa de folha impressa, áreas em sumário, rótulos na margem (.rubrica/.secao-grade), sem marquise, selo, órbitas, numeração e animações de enfeite. Camada CSS "Reforma editorial (12/2026)" no fim do site.css.
+- Validador: 0 erros. Conferência visual feita pelo usuário no preview (Playwright bloqueado no modo auto).
+- Próximo: levar o mesmo estilo às páginas internas (áreas, temas, notas), que só trocaram as fontes.
+
+Atualizado em: 12/11/2026 (Brasília)
+Responsável pelo registro: Claude Code, medição (GA4/Consent Mode, UTM + Ref, 5ª pergunta, SEO local, Lassen Hub).
+Situação: 8 commits **locais, sem push** sobre `487f6ff` (último publicado). Push na main publica na hora — só com ordem do usuário.
+
+## Objetivo atual
+
+Medir visitas, origem e conversões sem mudar visual nem texto, dentro da LGPD e do Provimento OAB 205/2021. Briefing e decisões do usuário de 10/11/2026: não renomear eventos; nada de dado pessoal ou resposta da triagem em lugar nenhum (exceção aprovada: área + unidade no `triage_completed`); nada a terceiros antes do aceite.
+
+## Commits locais (ordem)
+
+- `a0a2ea2` rollout da remodelação (áreas, temas, notas, política, 404) + limpeza do CSS — era a pendência de 02/11.
+- `46b6750` eventos: `triage_completed` só com área/unidade; `page_path`, `area`, `posicao`, `unidade` em todos; `triage_step`.
+- `98332b5` origem: UTM de primeiro toque em sessionStorage `lassen_origem`; linha `Ref: <código>` no fim da mensagem do WhatsApp.
+- `ea00120` 5ª pergunta da triagem ("Como você conheceu o escritório?"); chamadas "4 perguntas" → "5 perguntas".
+- `b13e881` Lassen Hub: `enviarAoHub()` (sendBeacon text/plain) só com aceite e com `LASSENHUB_TRACK_URL`/`LASSENHUB_SITE_ID` preenchidos (hoje vazios = desligado); `/api/cliques` legado passa a exigir aceite.
+- `24caa6b` SEO: unidades Costeira e Capela Velha como `LegalService` no JSON-LD da home.
+- `43289a0` (12/11) `config.js` aponta para `https://app.lassenhub.tech/api/site/eventos`, site_id `advocacialassen`.
+- `9efea7f` `RASTREAMENTO.md` (eventos, UTM, Ref, payload do Hub, testes); `RASTREAMENTO.md` e `STATUS.md` no `.vercelignore`.
+
+- `dcb5026` (12/11) textos aprovados pelo usuário: nota da triagem e política citando o Lassen Hub (Hostinger, Brasil; sem descarte automático por ora).
+
+## Verificações
+
+- `node scripts/validar.mjs .`: 0 erros, 1 aviso (404 noindex, esperado).
+- Playwright (scripts no scratchpad da sessão, servidor local com cleanUrls, pedidos externos abortados e registrados): cenários eventos, ref, quinta e hub — TUDO OK (hub repetido 10x). Sem decisão e recusa: zero pedidos externos; aceite: gtag + Pixel + `/api/cliques`; corpo do Hub só com os 11 campos, `text/plain`, sem cookie, sem momento/prazo/5ª resposta; wa.me e número intactos; console limpo; 375 px sem rolagem lateral.
+- Title/description/canonical únicos nas 18 páginas indexáveis; sitemap = 18 URLs; robots sem bloqueio.
+
+## Pendências
+
+- Hub 0.2.87 (build rk6MDSCMVB2Mz20lzqoc2, migration 0367): o envio só é gravado para site **vinculado** em Leads e métricas → Métricas do site → Sites vinculados (chave por escritório, só aceita Origin do domínio cadastrado). A chave `advocacialassen` do config.js NÃO está vinculada (produção tem 7 escritórios; a semente da 0367 não rodou). Falta: admin do escritório vincular o site, trocar `LASSENHUB_SITE_ID` no `assets/config.js` pela chave gerada e publicar. Com confirmação do usuário, remover o `/api/cliques` legado.
+- Painel (fora do código): eventos-chave e dimensões personalizadas no GA4, sufixo de URL final no Google Ads, envio do `sitemap.xml` no Search Console, UTMs na bio do Instagram e nos dois perfis do Google.
+- Frase "ligue mesmo fora do horário comercial" (criminal e prisão em flagrante) — continua por confirmar com o escritório.
+
+## Hub 0.2.88 (12/11, build WqJ8vUJ5PRGHi5Mx7UCW4, migration 0368)
+
+- Rotina diária `site-eventos` (crontab 08:30 UTC): apaga eventos com mais de 13 meses, avisa admins quando site vinculado completa 7 dias sem enviar, resumo do mês anterior no dia 1. Primeira chamada: HTTP 200, apagados=0.
+- Lead aberto de conversa do WhatsApp grava `campanha = ref:<código>` quando a primeira mensagem termina em `Ref:`.
+- Aba Métricas: comparação com período anterior, contatos por dia, leads por origem (com convertidos), "último evento há X dias" por site.
+- Pacote e reverter: `/root/publicacao-20261112-rotinas-site`.
+
+## Próximo passo
+
+Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/config.js` → validar → push → conferir md5 de `assets/config.js` no ar e um evento chegando em Métricas do site.
