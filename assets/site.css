@@ -955,26 +955,31 @@ body.consent-aberto .wa-float { display: none; }
    Arial redimensionadas para ocupar a mesma largura média, o que evita o
    salto de linha quando a troca acontece. */
 @font-face {
-  font-family: "Fraunces"; font-style: normal; font-weight: 300 600; font-display: swap;
-  src: url("fonts/fraunces-latin.woff2") format("woff2");
+  font-family: "Libre Caslon Text"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fonts/caslon-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Fraunces"; font-style: italic; font-weight: 300 600; font-display: swap;
-  src: url("fonts/fraunces-italic-latin.woff2") format("woff2");
+  font-family: "Libre Caslon Text"; font-style: italic; font-weight: 400; font-display: swap;
+  src: url("fonts/caslon-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Geist"; font-style: normal; font-weight: 300 700; font-display: swap;
-  src: url("fonts/geist-latin.woff2") format("woff2");
+  font-family: "Libre Caslon Text"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/caslon-bold-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face { font-family: "Fraunces Reserva"; src: local("Georgia"); size-adjust: 88%; }
-@font-face { font-family: "Geist Reserva"; src: local("Arial"); size-adjust: 100.6%; }
+@font-face {
+  font-family: "Libre Franklin"; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url("fonts/franklin-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { font-family: "Caslon Reserva"; src: local("Georgia"); size-adjust: 96%; }
+@font-face { font-family: "Franklin Reserva"; src: local("Arial"); size-adjust: 104%; }
 
 :root {
-  --serif: "Fraunces", "Fraunces Reserva", Georgia, "Times New Roman", serif;
-  --sans: "Geist", "Geist Reserva", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Libre Caslon Text", "Caslon Reserva", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Franklin Reserva", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   /* A terceira linha do título perdeu o contorno (ver Camada 2026): fica só
      o preenchimento, que a .70 rende 8.6:1 sobre a tinta. */
   --ghost-fill: rgba(240, 238, 232, .70);
@@ -2429,3 +2434,106 @@ p, li, .lead { text-wrap: pretty; }
 /* Araucária: bloco de vínculo com a cidade */
 .cidade .passo-num{font-variant-numeric:lining-nums}
 .cidade-acoes{margin-top:2rem}
+
+/* =========================================================================
+   Reforma editorial (12/2026)
+   A home vira uma folha impressa: Libre Caslon nos títulos, Libre Franklin no
+   texto, fios finos, rótulo de seção na margem e áreas em forma de sumário.
+   Nada de itálico dourado em título, numeração decorativa ou animação de
+   enfeite. Esta camada vem por último e vence as anteriores.
+   ========================================================================= */
+
+h1, h2, h3, h4 { letter-spacing: -.005em; font-weight: 400; }
+h1 em, h2 em, h3 em { font-style: normal; color: inherit; }
+.eyebrow { letter-spacing: .14em; font-weight: 500; }
+.eyebrow::before { display: none; }
+.brand-name { font-weight: 700; letter-spacing: .04em; }
+
+/* --- Capa ---------------------------------------------------------------- */
+.capa--folha { padding: clamp(5.5rem, 10vw, 7.5rem) 0 clamp(3rem, 6vw, 5rem); min-height: 0; }
+.capa--folha .folha-cabeca {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem;
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem); padding: .7rem 0;
+  border-top: 3px double var(--hairline, rgba(240,238,232,.3));
+  border-bottom: 1px solid var(--hairline, rgba(240,238,232,.3));
+  font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-muted, rgba(240,238,232,.72));
+}
+.capa--folha .capa-grade { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: end; }
+.capa--folha .capa-titulo {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 7.2vw, 5.6rem);
+  line-height: 1.02; margin: 0 0 1.4rem; letter-spacing: -.015em;
+}
+.capa--folha .capa-lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6; max-width: 34em; }
+.capa--folha .capa-retratos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; position: static; }
+.capa--folha .capa-retrato { margin: 0; transform: none !important; }
+.capa--folha .capa-retrato img { filter: grayscale(1) contrast(1.05); border-radius: 0; }
+.capa--folha .capa-retrato figcaption { position: static; padding: .6rem 0 0; border-top: 1px solid var(--hairline, rgba(240,238,232,.3)); margin-top: .6rem; background: none; }
+@media (max-width: 900px) {
+  .capa--folha .capa-grade { grid-template-columns: 1fr; }
+  .capa--folha .capa-retratos { display: none; }
+}
+
+/* --- Seções com rótulo na margem ---------------------------------------- */
+.secao { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.secao-grade { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 4rem); }
+.rubrica {
+  font-family: var(--sans); font-size: .8rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--accent); line-height: 1.4;
+  margin: 0; padding-top: .9rem; border-top: 1px solid currentColor; align-self: start;
+}
+.secao-corpo { border-top: 1px solid var(--hairline); padding-top: .9rem; min-width: 0; }
+.secao-abre {
+  font-family: var(--serif); font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.18;
+  margin: 0 0 2rem; max-width: 24em;
+}
+@media (max-width: 760px) {
+  .secao-grade { grid-template-columns: 1fr; gap: 1.2rem; }
+  .secao-corpo { border-top: 0; padding-top: 0; }
+}
+
+/* Notas, FAQ e contato usam o mesmo rótulo, mas mantêm a grade própria. */
+.notas-topo .rubrica, .faq-topo .rubrica, .conversa-texto .rubrica { display: inline-block; margin-bottom: 1.5rem; }
+
+/* --- Sumário das áreas -------------------------------------------------- */
+.sumario { list-style: none; margin: 0; padding: 0; }
+.sumario li { padding: 1.1rem 0; border-bottom: 1px solid var(--hairline); }
+.sumario-linha {
+  display: grid; grid-template-columns: auto 1fr minmax(0, 22rem); align-items: baseline; gap: 1rem;
+  color: inherit; text-decoration: none;
+}
+.sumario-linha::after { content: "→"; grid-column: 4; color: var(--accent); transition: transform .2s ease; }
+.sumario-nome { font-family: var(--serif); font-size: clamp(1.45rem, 2.8vw, 2.1rem); line-height: 1.15; }
+.sumario-linha::before {
+  content: ""; grid-column: 2; grid-row: 1; align-self: end; margin-bottom: .45rem;
+  border-bottom: 1px dotted var(--fg-dim);
+}
+.sumario-desc { grid-column: 3; grid-row: 1; color: var(--fg-muted); font-size: .98rem; line-height: 1.5; }
+.sumario-nome { grid-column: 1; grid-row: 1; }
+.sumario-linha:hover .sumario-nome, .sumario-linha:focus-visible .sumario-nome { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.sumario-linha:hover::after { transform: translateX(4px); }
+.sumario-temas { margin: .5rem 0 0; font-size: .9rem; color: var(--fg-dim); }
+.sumario-temas a { color: var(--accent); }
+@media (max-width: 760px) {
+  .sumario-linha { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
+  .sumario-linha::before { display: none; }
+  .sumario-nome { grid-column: 1; }
+  .sumario-linha::after { grid-column: 2; grid-row: 1; }
+  .sumario-desc { grid-column: 1 / -1; grid-row: 2; }
+}
+.secao .frentes-mais { margin-top: 2.5rem; }
+
+/* --- Verbetes (como trabalhamos, Araucária) ----------------------------- */
+.verbetes { margin: 0; display: grid; gap: 0; }
+.verbetes > div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--hairline); }
+.verbetes dt { font-family: var(--serif); font-size: 1.25rem; }
+.verbetes dd { margin: 0; color: var(--fg-muted); line-height: 1.6; max-width: 36em; }
+.verbetes a { color: var(--accent); }
+@media (max-width: 560px) { .verbetes > div { grid-template-columns: 1fr; gap: .3rem; } }
+
+/* --- Advogados ---------------------------------------------------------- */
+.equipe .equipe-grade { margin: 0; }
+.equipe .advogado-foto img { filter: grayscale(1) contrast(1.05); border-radius: 0; }
+
+/* --- Notas na home: sem capa numerada ----------------------------------- */
+[data-pagina="home"] .note-cover { display: none; }
+[data-pagina="home"] .note-card { border-radius: 0; border: 0; border-top: 1px solid var(--hairline); background: none; box-shadow: none; }
