@@ -2434,3 +2434,17 @@ p, li, .lead { text-wrap: pretty; }
 /* Araucária: bloco de vínculo com a cidade */
 .cidade .passo-num{font-variant-numeric:lining-nums}
 .cidade-acoes{margin-top:2rem}
+
+/* Refino tipográfico (03/12/2026): acabamento sobre o layout aprovado */
+html{font-kerning:normal;text-rendering:optimizeLegibility}
+body{font-feature-settings:"kern","liga","clig"}
+::selection{background:var(--accent);color:#0b0b0b}
+h1,h2,h3,.trajeto-ano,.passo-num,[href^="tel:"],.footer a{font-variant-numeric:lining-nums proportional-nums}
+h1 em,h2 em{padding-right:.04em}
+.cl--suave>span{color:rgba(244,240,230,.62)}
+a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (max-width:700px){
+  .capa-titulo{font-size:clamp(2.9rem,12.6vw,3.6rem);line-height:.98}
+  .capa-lead{font-size:1.06rem}
+}
