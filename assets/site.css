@@ -2466,3 +2466,20 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 .footer-list a:hover{padding-left:.3rem}
 .footer-list strong{color:var(--gold-light);font-weight:600}
 .footer-socials a{border-radius:50%}
+
+/* Rodapé arredondado */
+.site-footer{padding-top:clamp(3rem,6vw,5rem)}
+.footer-grid{background:linear-gradient(160deg,rgba(201,162,74,.07),rgba(255,255,255,.015) 45%);border:1px solid rgba(201,162,74,.18);border-radius:28px;padding:clamp(1.75rem,4vw,3.25rem)}
+.footer-grid>div{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:20px;padding:1.6rem 1.6rem 1.4rem}
+.footer-grid>div:first-child{background:none;border:0;padding-left:0;padding-top:.5rem}
+.footer-logo{width:176px;height:auto;margin-bottom:1.5rem}
+.footer-socials a{border-radius:50%;width:44px;height:44px;display:inline-grid;place-items:center}
+.footer-bottom{margin-top:1.5rem;border-top:0;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.05);border-radius:999px;padding:1rem 1.75rem}
+@media (max-width:860px){
+  .footer-grid{border-radius:22px;padding:1.75rem 1rem}
+  .footer-grid>div{padding:1.25rem}
+  .footer-grid>div:first-child{padding:0;text-align:center}
+  .footer-grid>div:first-child .footer-logo{margin-inline:auto}
+  .footer-grid>div:first-child .footer-socials{justify-content:center}
+  .footer-bottom{border-radius:20px;padding:1.25rem}
+}
