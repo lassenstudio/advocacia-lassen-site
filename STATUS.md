@@ -1,6 +1,7 @@
 # Estado técnico — advocacia-lassen
 
-## 03/12/2026 — reforma editorial no ar (main f77c836)
+## 03/12/2026 — reforma editorial REVERTIDA a pedido do usuário (achou feia); layout de 7cf4f39 + fontes Libre Caslon/Franklin. Não repetir esse estilo (sumário, rubricas na margem, folha impressa).
+### (histórico) reforma editorial (f77c836)
 - Home com título "Advogado em Araucária/PR" (7cf4f39) e reforma editorial: Libre Caslon + Libre Franklin em todo o site (Fraunces/Geist saíram), capa de folha impressa, áreas em sumário, rótulos na margem (.rubrica/.secao-grade), sem marquise, selo, órbitas, numeração e animações de enfeite. Camada CSS "Reforma editorial (12/2026)" no fim do site.css.
 - Validador: 0 erros. Conferência visual feita pelo usuário no preview (Playwright bloqueado no modo auto).
 - Próximo: levar o mesmo estilo às páginas internas (áreas, temas, notas), que só trocaram as fontes.
