@@ -2484,13 +2484,5 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
   .footer-bottom{border-radius:20px;padding:1.25rem}
 }
 
-/* Topo flutuante em pílula (como Lassen Hub e Studio) */
-.site-header{--pilula-x:max(10px,calc((100vw - var(--wrap))/2))}
-.site-header .wrap{padding-inline:calc(var(--pad) + 1rem)}
-.site-header::before{inset:10px var(--pilula-x);border-radius:999px;border:1px solid rgba(201,162,74,.16);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.site-header.is-scrolled::before{border-color:rgba(201,162,74,.24)}
-.site-header::after{left:calc(var(--pilula-x) + 2rem)!important;right:calc(var(--pilula-x) + 2rem)!important;bottom:10px!important;height:1.5px!important;border-radius:2px}
-.site-header .btn{border-radius:999px}
-@media (max-width:860px){.site-header{--pilula-x:8px}.site-header::before{inset:8px 8px;border-radius:20px}.site-header .wrap{padding-inline:1.5rem 1.1rem!important}.site-header::after{bottom:8px!important}}
 /* Cartões dos endereços */
 .unidade{border-radius:22px}
