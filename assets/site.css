@@ -2425,3 +2425,7 @@ p, li, .lead { text-wrap: pretty; }
 .credito-lassen__logo span{font-size:8.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;line-height:1}
 .footer-bottom .site-credit a.credito-lassen{color:inherit;text-decoration:none}
 .footer-bottom .site-credit a.credito-lassen:hover{color:var(--gold-light)}
+
+/* Araucária: bloco de vínculo com a cidade */
+.cidade .passo-num{font-variant-numeric:lining-nums}
+.cidade-acoes{margin-top:2rem}
