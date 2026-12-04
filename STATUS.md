@@ -53,3 +53,8 @@ Medir visitas, origem e conversões sem mudar visual nem texto, dentro da LGPD e
 ## Próximo passo
 
 Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/config.js` → validar → push → conferir md5 de `assets/config.js` no ar e um evento chegando em Métricas do site.
+
+## 04/12/2026 — menu de Áreas, faixa do Google, auditoria
+- No ar: ff10b09 (menu suspenso de Áreas em 22 páginas, faixa "Avaliações no Google" sem nota, seção de áreas dourada) e d5a4134 (contraste + nome acessível da marca).
+- Lighthouse celular na home, no ar: desempenho 85, acessibilidade 100, boas práticas 100, SEO 100. Restante: bloqueio da thread principal (~780 ms), provavelmente scripts de medição.
+- Pendências: nota/quantidade do Google (só se o dono informar), sitemap no Search Console, revisão jurídica das 3 LPs novas.
