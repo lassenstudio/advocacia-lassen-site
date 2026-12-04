@@ -2620,3 +2620,9 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 .frente:hover .frente-seta,.frente:focus-within .frente-seta{background:linear-gradient(135deg,#ecd391,#c9a14a 55%,#a9822f)!important;border-color:#c9a14a!important;color:#0b0b0b}
 .frente-temas .chip{border-color:rgba(138,106,36,.35)}
 .frente-temas .chip:hover{background:#0b0b0b;color:#f3f1ec;border-color:#0b0b0b}
+
+/* Contraste (auditoria 04/12/2026) */
+.frentes .eyebrow{color:#7a5f22}
+.band-light .eyebrow,.band-paper .eyebrow{color:rgba(11,11,11,.7)}
+.credito-lassen{opacity:1}
+.footer-bottom .site-credit{color:#a3a19c}
