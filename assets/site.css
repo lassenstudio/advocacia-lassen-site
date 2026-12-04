@@ -2538,3 +2538,42 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 .capa-retrato .p-oab{color:rgba(255,255,255,.5)}
 .capa-selo{background:#0b0b0b!important;color:#f3f1ec!important;box-shadow:0 0 0 1px rgba(255,255,255,.25)!important}
 .capa-selo text,.capa-selo-ano{fill:#f3f1ec;color:#f3f1ec!important}
+
+/* Capa da home: dourado e cor, mais exclusiva (12/2026) */
+.capa .capa-sobre{color:#d9bd76}
+.capa .capa-sobre::before{background:linear-gradient(90deg,transparent,#d9bd76)}
+.capa .cl--ouro span{background:linear-gradient(100deg,#f4e3b0 0%,#d4ad55 38%,#a8822f 62%,#ecd08a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.capa .btn--gold{background:linear-gradient(135deg,#ecd391,#c9a14a 55%,#a9822f);border-color:#c9a14a;color:#0b0b0b}
+.capa .btn--gold:hover{background:linear-gradient(135deg,#f4e3b0,#d4ad55);border-color:#d4ad55}
+.capa-retrato img{filter:none}
+.capa-retrato picture{background:linear-gradient(160deg,#f1dca0,#b68d3a 45%,#3a2b10) border-box;padding:2px;border-radius:22px;box-shadow:0 40px 80px -36px rgba(201,161,74,.45),0 0 0 1px rgba(255,255,255,.06)}
+.capa-retrato picture img{border-radius:20px}
+.capa-retrato .p-oab{color:#d9bd76}
+.capa-selo{background:radial-gradient(circle at 30% 25%,#f4e3b0,#c9a14a 50%,#8a6a24)!important;color:#0b0b0b!important;box-shadow:0 18px 40px -14px rgba(201,161,74,.6),0 0 0 1px rgba(255,255,255,.2) inset!important}
+.capa-selo text,.capa-selo-ano{fill:#0b0b0b;color:#0b0b0b!important}
+.capa::before{content:"";position:absolute;right:-10%;top:10%;width:55vw;height:55vw;background:radial-gradient(closest-side,rgba(201,161,74,.16),transparent);pointer-events:none}
+.capa{position:relative;overflow:hidden}
+.hero-people img{filter:none}
+
+/* Páginas internas em preto e branco (12/2026) */
+.area-quem{border-radius:24px;border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.03)}
+.area-quem-rotulo{color:rgba(255,255,255,.55)}
+.area-quem-fotos img{border-radius:16px}
+
+.area-quem .link-arrow{color:#f3f1ec}
+.area-urgencia{border-left-color:rgba(255,255,255,.25)}
+.area-alerta{border-left-color:#0b0b0b}
+.situacao{border-radius:14px}
+.checklist li::before{filter:grayscale(1)}
+.area-mais-rotulo{color:rgba(255,255,255,.55)}
+.conversa-links a{color:#f3f1ec}
+.faq summary::after,.faq-lista summary::after{filter:grayscale(1)}
+.band-light .link-arrow,.band-paper .link-arrow{color:#0b0b0b}
+/* Capa das internas no mesmo tom da home */
+.area-capa .capa-sobre{color:#d9bd76}
+.area-capa .cl--ouro span{background:linear-gradient(100deg,#f4e3b0 0%,#d4ad55 38%,#a8822f 62%,#ecd08a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.area-capa .btn--gold{background:linear-gradient(135deg,#ecd391,#c9a14a 55%,#a9822f);border-color:#c9a14a;color:#0b0b0b}
+.area-capa .capa-orbitas{display:none}
+.area-quem-fotos picture{display:block;padding:2px;border-radius:18px;background:linear-gradient(160deg,#f1dca0,#b68d3a 45%,#3a2b10)}
+.area-quem-fotos img{filter:none;box-shadow:none}
+.area-quem-fotos span{color:#d9bd76}
