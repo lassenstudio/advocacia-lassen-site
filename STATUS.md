@@ -1,5 +1,9 @@
 # Estado técnico — advocacia-lassen
 
+## 04/12/2026 — publicado (main 12edf29)
+- Landing pages novas: /divorcio-araucaria, /inventario-araucaria, /usucapiao-araucaria (sitemap 21 URLs, links na home e nas áreas Família/Cível). Falta: reenviar sitemap e pedir indexação no Search Console; revisão jurídica dos textos pelos advogados.
+- Visual aprovado: topo "Advocacia completa em Araucária / Cada caso conduzido de perto" (full-service + atendimento individual), paleta preto e branco com dourado só em detalhes, retratos P&B arredondados, selo preto, marca do cabeçalho refinada, rodapé compacto, Método em três linhas tipográficas. Blocos no fim do site.css.
+
 ## 03/12/2026 — reforma editorial REVERTIDA a pedido do usuário (achou feia); layout de 7cf4f39 + fontes Libre Caslon/Franklin. Não repetir esse estilo (sumário, rubricas na margem, folha impressa).
 ### (histórico) reforma editorial (f77c836)
 - Home com título "Advogado em Araucária/PR" (7cf4f39) e reforma editorial: Libre Caslon + Libre Franklin em todo o site (Fraunces/Geist saíram), capa de folha impressa, áreas em sumário, rótulos na margem (.rubrica/.secao-grade), sem marquise, selo, órbitas, numeração e animações de enfeite. Camada CSS "Reforma editorial (12/2026)" no fim do site.css.
