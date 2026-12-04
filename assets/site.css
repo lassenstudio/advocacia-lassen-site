@@ -2486,3 +2486,22 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 
 /* Cartões dos endereços */
 .unidade{border-radius:22px}
+
+/* Método: três linhas tipográficas (12/2026) */
+#metodo .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+#metodo .eyebrow{grid-column:1/-1;margin-bottom:-1rem}
+#metodo .manifesto-titulo{position:sticky;top:7rem;margin:0;font-size:clamp(2.1rem,3.6vw,3.3rem);line-height:1.08}
+#metodo .passos{display:block;margin:0;padding:0;counter-reset:none;border-bottom:1px solid var(--hairline)}
+#metodo .passo{display:grid;grid-template-columns:3.2rem minmax(0,1fr);grid-template-areas:"n t" "n p";column-gap:1.4rem;padding:clamp(1.6rem,3vw,2.4rem) 0;transition:padding-left .4s ease}
+#metodo .passo-num{grid-area:n;margin:.55rem 0 0;width:2.6rem;height:2.6rem;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:.9rem;font-style:normal}
+#metodo .passo h3{grid-area:t;margin:0 0 .35rem;font-size:clamp(2.6rem,5.4vw,4.4rem);line-height:1;font-weight:340;letter-spacing:-.02em}
+#metodo .passo:nth-child(2) h3{font-style:italic;color:var(--gold-light)}
+#metodo .passo p{grid-area:p;font-size:1.05rem;max-width:30ch}
+@media (hover:hover){#metodo .passo:hover{padding-left:.8rem}}
+@media (max-width:860px){
+ #metodo .wrap{grid-template-columns:1fr;gap:1.5rem}
+ #metodo .eyebrow{margin-bottom:0}
+ #metodo .manifesto-titulo{position:static}
+ #metodo .passo{grid-template-columns:2.6rem minmax(0,1fr);column-gap:1rem}
+ #metodo .passo-num{width:2.2rem;height:2.2rem;margin-top:.3rem}
+}
