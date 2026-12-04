@@ -2505,3 +2505,36 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
  #metodo .passo{grid-template-columns:2.6rem minmax(0,1fr);column-gap:1rem}
  #metodo .passo-num{width:2.2rem;height:2.2rem;margin-top:.3rem}
 }
+
+/* Preto e branco com pouco dourado (12/2026) */
+:root{--gold:#b89c5e;--gold-light:#f3f1ec;--gold-dim:rgba(255,255,255,.14)}
+.btn--gold{background:#f3f1ec;border-color:#f3f1ec;color:#0b0b0b}
+.btn--gold:hover{background:#fff;border-color:#fff;color:#0b0b0b}
+.band-light .btn--gold,.band-paper .btn--gold{background:#0b0b0b;border-color:#0b0b0b;color:#f3f1ec}
+.eyebrow{color:rgba(255,255,255,.6)}
+.band-light .eyebrow,.band-paper .eyebrow{color:rgba(11,11,11,.55)}
+.eyebrow::before{background:var(--gold)}
+.band-light em,.band-paper em{color:inherit}
+/* Rodapé mais compacto */
+.site-footer{padding-top:clamp(2.5rem,5vw,4rem)}
+.footer-grid{padding:clamp(1.5rem,3vw,2.25rem);gap:1.25rem;border-color:rgba(255,255,255,.1)}
+.footer-grid>*{padding:1.25rem 1.5rem}
+.footer-logo{width:128px!important;height:auto}
+.site-footer .footer-title{color:rgba(255,255,255,.55);margin-bottom:.8rem;padding-bottom:.6rem}
+.footer-tagline{color:#f3f1ec!important;font-size:1.05rem;margin:1rem 0}
+.footer-list a,.footer-list li{padding-block:.2rem}
+.site-footer strong,.footer-grid b{color:#f3f1ec}
+.footer-seguranca{margin-block:1.25rem .75rem}
+/* Cabeçalho: marca mais limpa */
+.brand{gap:.85rem}
+.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+.brand-name{letter-spacing:.14em;font-size:1rem}
+.brand-sub{color:rgba(255,255,255,.5);letter-spacing:.16em;font-size:.62rem;font-weight:500}
+/* Retratos da capa */
+.capa-orbitas{display:none}
+.capa-retrato picture{border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -30px rgba(0,0,0,.9);padding:0;background:#f3f1ec}
+.capa-retrato img{border-radius:20px;filter:grayscale(1) contrast(1.03)}
+.capa-retrato .p-name{color:#f3f1ec;margin-top:1rem}
+.capa-retrato .p-oab{color:rgba(255,255,255,.5)}
+.capa-selo{background:#0b0b0b!important;color:#f3f1ec!important;box-shadow:0 0 0 1px rgba(255,255,255,.25)!important}
+.capa-selo text,.capa-selo-ano{fill:#f3f1ec;color:#f3f1ec!important}
