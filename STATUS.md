@@ -59,3 +59,4 @@ Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/conf
 - Lighthouse celular na home, no ar: desempenho 85, acessibilidade 100, boas práticas 100, SEO 100. Restante: bloqueio da thread principal (~780 ms), provavelmente scripts de medição.
 - Pendências: nota/quantidade do Google (só se o dono informar), sitemap no Search Console, revisão jurídica das 3 LPs novas.
 - Velocidade no ar (4a216bc): content-visibility nas seções abaixo da capa, órbitas paradas no celular, site.js reposiciona âncoras. Lighthouse celular no ar: 78 (1ª, fria), 94 e 98; acessibilidade 100.
+- Internas no ar (0afc070): crédito com nome acessível, h2 oculto nas Notas, logo 80px (6,8 KB). Internas medidas no ar antes: 98-100 em tudo.
