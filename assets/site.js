@@ -1004,3 +1004,14 @@
   var ano = document.getElementById('ano-corrente');
   if (ano) ano.textContent = String(new Date().getFullYear());
 })();
+
+/* Âncoras: com content-visibility as seções fora da tela têm altura estimada; depois que montam, reposiciona no alvo */
+(function(){
+  function ajustar(){
+    var id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+    var el = document.getElementById(id); if(!el) return;
+    [60, 350, 900].forEach(function(t){ setTimeout(function(){ el.scrollIntoView({block:"start", behavior:"instant"}); }, t); });
+  }
+  window.addEventListener("hashchange", ajustar);
+  if (document.readyState === "complete") ajustar(); else window.addEventListener("load", ajustar);
+})();

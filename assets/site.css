@@ -2626,3 +2626,7 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 .band-light .eyebrow,.band-paper .eyebrow{color:rgba(11,11,11,.7)}
 .credito-lassen{opacity:1}
 .footer-bottom .site-credit{color:#a3a19c}
+
+/* Velocidade (04/12/2026): seções fora da tela só são montadas quando chegam perto; animações contínuas da capa param no celular e com movimento reduzido */
+main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-intrinsic-size:auto 900px}
+@media (max-width:900px){.capa-orbita--a,.capa-orbita--b,.capa-selo svg{animation:none}}
