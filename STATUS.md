@@ -58,3 +58,4 @@ Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/conf
 - No ar: ff10b09 (menu suspenso de Áreas em 22 páginas, faixa "Avaliações no Google" sem nota, seção de áreas dourada) e d5a4134 (contraste + nome acessível da marca).
 - Lighthouse celular na home, no ar: desempenho 85, acessibilidade 100, boas práticas 100, SEO 100. Restante: bloqueio da thread principal (~780 ms), provavelmente scripts de medição.
 - Pendências: nota/quantidade do Google (só se o dono informar), sitemap no Search Console, revisão jurídica das 3 LPs novas.
+- Velocidade no ar (4a216bc): content-visibility nas seções abaixo da capa, órbitas paradas no celular, site.js reposiciona âncoras. Lighthouse celular no ar: 78 (1ª, fria), 94 e 98; acessibilidade 100.
