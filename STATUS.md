@@ -6,7 +6,8 @@
 - 9 páginas temáticas: breadcrumb e mensagem do WhatsApp que diziam "rescisão indireta" corrigidos; temas no AREA_POR_CAMINHO do site.js.
 - Validador: 0 erros, 2 avisos (404 e /trabalhista noindex, esperados).
 - Pendente no painel do Ads (dono): link final /trabalhista + sufixo utm_source=google&utm_medium=cpc&utm_campaign=trabalhista-araucaria; formulário de leads como secundária; corrigir/remover Contato — Ligação; teste no Tag Assistant.
-- Próximo: fluxo do WhatsApp (roteiro manual alinhado às etapas do Hub) — ver advocacia-lassen/marketing/whatsapp/.
+- Teste ponta a ponta OK (07/12): anúncio simulado → /trabalhista → WhatsApp com Ref: g-ads-trabalhista-araucaria → lead no Hub com a origem certa (confirmado pelo dono). Ads: conversão sem aceite (sem cookies) e com aceite; GA4, Pixel e Hub só com aceite. Painel do Ads ajustado pelo dono. Liberado ligar a verba.
+- Fluxo do WhatsApp (roteiro manual alinhado às etapas do Hub) — ver advocacia-lassen/marketing/whatsapp/.
 
 ## 04/12/2026 — publicado (main 12edf29)
 - Landing pages novas: /divorcio-araucaria, /inventario-araucaria, /usucapiao-araucaria (sitemap 21 URLs, links na home e nas áreas Família/Cível). Falta: reenviar sitemap e pedir indexação no Search Console; revisão jurídica dos textos pelos advogados.
