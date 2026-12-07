@@ -27,6 +27,16 @@
     'uniao-estavel-araucaria': 'familia-sucessoes',
     'advogado-trabalhista-araucaria': 'trabalhista',
     'rescisao-indireta-araucaria': 'trabalhista',
+    'trabalhista': 'trabalhista',
+    'guarda-dos-filhos-araucaria': 'familia-sucessoes',
+    'partilha-de-bens-araucaria': 'familia-sucessoes',
+    'horas-extras-araucaria': 'trabalhista',
+    'acidente-de-trabalho-araucaria': 'trabalhista',
+    'inquerito-policial-araucaria': 'criminal',
+    'cobranca-de-dividas-araucaria': 'civel',
+    'divorcio-araucaria': 'familia-sucessoes',
+    'inventario-araucaria': 'familia-sucessoes',
+    'usucapiao-araucaria': 'civel',
     'advogado-civel-araucaria': 'civel',
     'advogado-empresarial-araucaria': 'empresarial'
   };
@@ -196,6 +206,26 @@
     fbq('track', 'PageView');
   }
 
+  /* Consent Mode avançado (decisão do escritório em 07/12/2026).
+     Sem aceite, carrega SÓ o gtag.js com o destino do Google Ads, com todos os
+     sinais negados: o Google não grava cookies e recebe apenas avisos sem
+     identificador (cookieless pings), usados para estimar conversões. GA4,
+     Pixel da Meta e Lassen Hub continuam dependendo do aceite. */
+  var gtagCarregado = false;
+  function carregarGtag(id) {
+    if (gtagCarregado) return;
+    gtagCarregado = true;
+    injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
+    window.gtag('js', new Date());
+  }
+  var adsSemCookies = false;
+  function carregarAdsSemCookies() {
+    if (adsSemCookies || ANALYTICS.arquitetura !== 'ga4' || !ANALYTICS.googleAds) return;
+    adsSemCookies = true;
+    carregarGtag(ANALYTICS.googleAds);
+    window.gtag('config', ANALYTICS.googleAds);
+  }
+
   /* Carrega EXATAMENTE UMA arquitetura de medição. Nunca GTM e GA4 direto
      ao mesmo tempo: isso contabilizaria a mesma visita duas vezes. O Pixel da
      Meta é independente dessa escolha, mas obedece ao mesmo consentimento. */
@@ -213,8 +243,7 @@
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       injetarScript('https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id));
     } else if (temGoogle) {
-      injetarScript('https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id));
-      window.gtag('js', new Date());
+      carregarGtag(id);
       /* Os links internos repassam os utm_*, mas se o aceite vier numa página
          sem eles, a origem da primeira página segue para o GA4 — só agora,
          depois do aceite. */
@@ -228,7 +257,7 @@
       /* O mesmo gtag.js atende mais de um destino: não é preciso carregar um
          segundo script para o Google Ads. Sem ID configurado, nada disso roda,
          e o site continua medindo só a audiência. */
-      if (ANALYTICS.googleAds) window.gtag('config', ANALYTICS.googleAds);
+      if (ANALYTICS.googleAds && !adsSemCookies) window.gtag('config', ANALYTICS.googleAds);
     }
 
     carregarMetaPixel();
@@ -255,6 +284,7 @@
 
   consentPadrao();
   if (preferencia === ACEITO) carregarMedicao();
+  else carregarAdsSemCookies();
   if (preferencia === REJEITADO && ANALYTICS.ga4) {
     window['ga-disable-' + ANALYTICS.ga4] = true;
   }
@@ -316,7 +346,15 @@
   }
 
   function track(evento, params) {
-    if (lerPreferencia() !== ACEITO) return;
+    if (lerPreferencia() !== ACEITO) {
+      /* Sem aceite: só o aviso de conversão do Ads, sem cookies e sem dados
+         do visitante (Consent Mode avançado). Nada vai ao GA4, à Meta ou ao Hub. */
+      var semAceite = (ANALYTICS.conversoes || {})[evento];
+      if (semAceite && adsSemCookies) {
+        try { window.gtag('event', 'conversion', { send_to: semAceite }); } catch (e) {}
+      }
+      return;
+    }
     var dados = {};
     var origemParams = params || {};
     for (var p in origemParams) {
@@ -400,8 +438,8 @@
       var provedores = ANALYTICS.googleAds && ANALYTICS.metaPixel ? 'Google e da Meta' :
         (ANALYTICS.googleAds ? 'Google' : 'Meta');
       textoBanner.innerHTML = 'Este site usa métricas de audiência e medição de anúncios do ' +
-        provedores + ', carregadas <strong>somente</strong> se você aceitar. Recusar não limita nada ' +
-        'no site. Detalhes na <a href="/politica-de-privacidade">Política de Privacidade</a>.';
+        provedores + ', ativadas <strong>somente</strong> se você aceitar. Sem aceite, o Google Ads recebe ' +
+        'apenas avisos anônimos de conversão, sem cookies. Recusar não limita nada no site. Detalhes na <a href="/politica-de-privacidade">Política de Privacidade</a>.';
     }
     var rotulos = { aceito: 'Aceitar', rejeitado: 'Recusar' };
     Array.prototype.forEach.call(banner.querySelectorAll('[data-consent]'), function (b) {
