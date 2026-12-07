@@ -1,5 +1,12 @@
 # Estado técnico — advocacia-lassen
 
+## 07/12/2026 — páginas de anúncio Família, Criminal, Consumidor, Imóveis e Empresarial (local, sem commit)
+
+- Verba do Google Ads pausada a pedido do dono (07/12): primeiro montar as páginas, depois religar.
+- Novas: familia.html (WhatsApp primeiro, Ref g-ads-familia-araucaria) e criminal.html (ligar primeiro, alerta de prisão, Ref g-ads-criminal-araucaria). noindex, fora do sitemap. Validador: 0 erros. 375px sem rolagem lateral, console limpo, mensagens do WhatsApp conferidas.
+- Depois: consumidor.html, imoveis.html (data-area civel) e empresarial.html, mesmo modelo. Validador 0 erros; 375px sem rolagem lateral e sem erro; Ref g-ads-<área>-araucaria conferido nas três. Anúncios das 5 áreas em ../marketing/campanhas/google-ads-2026-12-07/ (CSVs pausados).
+- Próximo: push (com ordem do dono) e criar as campanhas com sufixo utm_source=google&utm_medium=cpc&utm_campaign=familia-araucaria / criminal-araucaria.
+
 ## 07/12/2026 — publicado (main 81a6582)
 - /trabalhista: página de anúncio do Google Ads (noindex, fora do sitemap, body data-area=trabalhista). WhatsApp com "Vim pelo Google, página Trabalhista" + Ref automático. Conferida em 375 px e no ar (200).
 - Consent Mode avançado (decisão do dono em 07/12): sem aceite, carrega só o gtag do Google Ads com tudo negado e envia o aviso de conversão sem cookies; GA4, Pixel e Hub seguem só com aceite. Teste local: sem cookies, ping de conversão enviado. Política (seção 6 e 8) e aviso de cookies reescritos; dateModified 2026-12-07.
