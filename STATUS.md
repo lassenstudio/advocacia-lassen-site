@@ -1,5 +1,13 @@
 # Estado técnico — advocacia-lassen
 
+## 07/12/2026 — publicado (main 81a6582)
+- /trabalhista: página de anúncio do Google Ads (noindex, fora do sitemap, body data-area=trabalhista). WhatsApp com "Vim pelo Google, página Trabalhista" + Ref automático. Conferida em 375 px e no ar (200).
+- Consent Mode avançado (decisão do dono em 07/12): sem aceite, carrega só o gtag do Google Ads com tudo negado e envia o aviso de conversão sem cookies; GA4, Pixel e Hub seguem só com aceite. Teste local: sem cookies, ping de conversão enviado. Política (seção 6 e 8) e aviso de cookies reescritos; dateModified 2026-12-07.
+- 9 páginas temáticas: breadcrumb e mensagem do WhatsApp que diziam "rescisão indireta" corrigidos; temas no AREA_POR_CAMINHO do site.js.
+- Validador: 0 erros, 2 avisos (404 e /trabalhista noindex, esperados).
+- Pendente no painel do Ads (dono): link final /trabalhista + sufixo utm_source=google&utm_medium=cpc&utm_campaign=trabalhista-araucaria; formulário de leads como secundária; corrigir/remover Contato — Ligação; teste no Tag Assistant.
+- Próximo: fluxo do WhatsApp (roteiro manual alinhado às etapas do Hub) — ver advocacia-lassen/marketing/whatsapp/.
+
 ## 04/12/2026 — publicado (main 12edf29)
 - Landing pages novas: /divorcio-araucaria, /inventario-araucaria, /usucapiao-araucaria (sitemap 21 URLs, links na home e nas áreas Família/Cível). Falta: reenviar sitemap e pedir indexação no Search Console; revisão jurídica dos textos pelos advogados.
 - Visual aprovado: topo "Advocacia completa em Araucária / Cada caso conduzido de perto" (full-service + atendimento individual), paleta preto e branco com dourado só em detalhes, retratos P&B arredondados, selo preto, marca do cabeçalho refinada, rodapé compacto, Método em três linhas tipográficas. Blocos no fim do site.css.
