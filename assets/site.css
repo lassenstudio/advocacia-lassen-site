@@ -2630,3 +2630,107 @@ a:not(.btn){text-underline-offset:.22em;text-decoration-thickness:1px}
 /* Velocidade (04/12/2026): seções fora da tela só são montadas quando chegam perto; animações contínuas da capa param no celular e com movimento reduzido */
 main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (max-width:900px){.capa-orbita--a,.capa-orbita--b,.capa-selo svg{animation:none}}
+
+/* Formulario de contato das paginas integradas ao Hub */
+#contato-whatsapp {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(calc(100% - 2rem), 30rem);
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+  padding: clamp(1.35rem, 5vw, 2.35rem);
+  border: 1px solid #cda851;
+  border-radius: 1.15rem;
+  background: #f0eee8;
+  color: #0b0b0b;
+  box-shadow: 0 24px 80px #0008;
+  font-family: var(--sans);
+}
+#contato-whatsapp::backdrop { background: #0b0b0bbf; backdrop-filter: blur(4px); }
+#contato-whatsapp h2 {
+  margin: 0;
+  padding-right: 2.4rem;
+  font: 380 clamp(1.55rem, 5vw, 2.15rem)/1.1 var(--serif);
+}
+#contato-whatsapp .contato-intro { margin: .6rem 0 1.4rem; color: #59544b; font-size: .92rem; }
+#contato-whatsapp form { display: grid; gap: .5rem; }
+#contato-whatsapp label { font-size: .86rem; font-weight: 600; }
+#contato-whatsapp input:not([type=checkbox]):not([hidden]) {
+  width: 100%;
+  min-height: 46px;
+  margin-bottom: .5rem;
+  padding: .65rem .8rem;
+  border: 1px solid #b0a99b;
+  border-radius: .5rem;
+  background: #fffdf8;
+  color: inherit;
+  font: inherit;
+}
+#contato-whatsapp .contato-consentimento {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: .65rem;
+  padding: .75rem;
+  border-radius: .5rem;
+  background: #e7e3db;
+  font-weight: 400;
+}
+#contato-whatsapp [type=checkbox] { margin-top: .25rem; width: 1rem; height: 1rem; accent-color: #7d6119; }
+#contato-whatsapp .contato-consentimento a { color: #69501b; text-decoration: underline; }
+#contato-whatsapp [role=status]:empty { display: none; }
+#contato-whatsapp [role=status] { margin: .25rem 0; font-size: .86rem; }
+#contato-whatsapp button { font-family: inherit; cursor: pointer; }
+#contato-whatsapp [type=submit] {
+  min-height: 48px;
+  margin-top: .65rem;
+  padding: .65rem 1rem;
+  border: 1px solid #ad872f;
+  border-radius: .55rem;
+  background: #cda851;
+  color: #0b0b0b;
+  font-weight: 650;
+}
+#contato-whatsapp [type=submit]:hover { background: #e6ca82; }
+#contato-whatsapp [data-fechar] {
+  position: absolute;
+  top: .8rem;
+  right: .8rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #b0a99b;
+  border-radius: 50%;
+  background: transparent;
+  color: #39362d;
+  font-size: 1.4rem;
+}
+#contato-whatsapp button:disabled { opacity: .65; cursor: wait; }
+#contato-whatsapp :focus-visible { outline: 2px solid #7d6119; outline-offset: 3px; }
+
+/* Rodape institucional */
+@media screen {
+  .site-footer .footer-grid {
+    background: #121211;
+    border: 1px solid #3a3428;
+    border-top: 2px solid var(--gold);
+    border-radius: 16px;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+  .site-footer .footer-grid > div { background: transparent; border: 0; border-radius: 0; padding: 0; }
+  .site-footer .footer-grid > div + div { border-left: 1px solid #37342d; padding-left: clamp(1rem, 2.5vw, 2rem); }
+  .site-footer .footer-title { color: var(--gold-light); border-color: #37342d; }
+  .site-footer .footer-list, .site-footer .footer-list a, .site-footer .footer-seguranca,
+  .site-footer .footer-bottom, .site-footer .footer-legal a, .site-footer .footer-legal button { color: #c9c5bc; }
+  .site-footer .footer-list a:hover, .site-footer .footer-legal a:hover { color: var(--gold-light); }
+  .site-footer .footer-bottom { border: 0; border-top: 1px solid #37342d; border-radius: 0; background: transparent; padding: 1rem 0; }
+  .site-footer .footer-seguranca + .footer-bottom { margin-top: .85rem; }
+}
+@media screen and (max-width: 860px) {
+  .site-footer .footer-grid > div:first-child { text-align: left; }
+  .site-footer .footer-grid > div:first-child .footer-logo { margin-inline: 0; }
+  .site-footer .footer-grid > div:first-child .footer-socials { justify-content: flex-start; }
+  .site-footer .footer-grid > div + div { border-left: 0; border-top: 1px solid #37342d; padding: 1rem 0 0; }
+}

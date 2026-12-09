@@ -28,13 +28,7 @@
 
 <link rel="preload" href="assets/fonts/caslon-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css">
-<style>
-#contato-whatsapp { box-sizing: border-box; width: min(92vw, 28rem); padding: 1.5rem; border: 1px solid #a67e3a; border-radius: .75rem; background: #faf7f2; color: #222; }
-#contato-whatsapp::backdrop { background: #0009; }
-#contato-whatsapp form { display: grid; gap: .65rem; }
-#contato-whatsapp input:not([type=checkbox]):not([hidden]), #contato-whatsapp button { font: inherit; padding: .55rem; }
-</style>
+<link rel="stylesheet" href="assets/site.css?v=contato-rodape">
 
 <script type="application/ld+json">
 {
@@ -421,19 +415,21 @@
 </main>
 <dialog id="contato-whatsapp" data-assunto="Horas extras" data-campanha="horas-extras-araucaria" aria-labelledby="contato-whatsapp-titulo">
   <h2 id="contato-whatsapp-titulo">Contato pelo WhatsApp</h2>
+  <p class="contato-intro">Preencha seus dados para abrir a conversa com o escritório.</p>
   <form id="form-contato-whatsapp" method="dialog">
     <label for="contato-nome">Nome</label>
     <input id="contato-nome" name="nome" autocomplete="name" required minlength="2" maxlength="160">
     <label for="contato-telefone">Telefone com DDD</label>
     <input id="contato-telefone" name="telefone" type="tel" autocomplete="tel" required maxlength="20">
     <input name="empresa" hidden tabindex="-1" autocomplete="off">
-    <label><input name="consentimento" type="checkbox" required>
+    <label class="contato-consentimento"><input name="consentimento" type="checkbox" required>
+      <span>
       Autorizo o uso destes dados pela Advocacia Lassen para registrar e atender meu contato.
-      <a href="/politica-de-privacidade">Política de Privacidade</a>
+      <a href="/politica-de-privacidade">Política de Privacidade</a></span>
     </label>
     <p role="status" id="contato-whatsapp-status"></p>
     <button type="submit">Registrar e abrir WhatsApp</button>
-    <button type="button" data-fechar>Fechar</button>
+    <button type="button" data-fechar aria-label="Fechar formulário">×</button>
   </form>
 </dialog>
 
