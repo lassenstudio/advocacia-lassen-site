@@ -27,3 +27,26 @@
 .alerta-entendi { width: 100%; min-height: 44px; margin-top: .85rem; border: 1px solid #a7803b; border-radius: .5rem; background: #cda851; color: #151310; font-weight: 650 !important; }
 .alerta-reabrir { padding: .3rem 0; border: 0; background: transparent; color: var(--gold-light, #e6ca82); text-decoration: underline; }
 @media (max-width: 460px) { .alerta-plantoes { grid-template-columns: 1fr; } }
+
+.alerta-escritorio {
+  display: grid;
+  gap: .25rem;
+  padding: .8rem 1rem;
+  background: #191510;
+  color: #f0eee8;
+  border: 1px solid #a7803b;
+}
+.alerta-escritorio strong { color: #e6ca82; font-size: .8rem; }
+.alerta-escritorio .alerta-numero a { color: #fff6e4; font-weight: 700; font-size: clamp(1.05rem, 4vw, 1.45rem); }
+.alerta-numero, .alerta-plantoes a .alerta-numero { display: flex; align-items: center; flex-wrap: wrap; column-gap: .4rem; row-gap: .15rem; text-decoration: none; }
+.alerta-oficial {
+  display: inline-flex; flex: none; align-items: center;
+  padding: .12rem .35rem; border-radius: 999px;
+  background: #e9dfc5; color: #5c4314;
+  font: 700 .66rem/1.3 var(--sans, sans-serif);
+}
+.alerta-escritorio .alerta-oficial { background: #e6ca82; color: #271d0c; }
+.alerta-plantoes a { padding: .55rem; text-decoration: none; }
+.alerta-plantoes img { width: 62px; height: 62px; object-position: center 16%; border-radius: .65rem; border: 1px solid #ae8b46; }
+.alerta-plantoes a .alerta-numero > span { white-space: nowrap; }
+@media (max-width: 540px) { .alerta-plantoes { grid-template-columns: 1fr; } }

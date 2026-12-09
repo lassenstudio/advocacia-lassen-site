@@ -10,21 +10,21 @@
         <img src="/assets/marca-al-80.png" width="48" height="48" alt="">
         <div><p>Advocacia Lassen</p><h2 id="alerta-advogado-titulo">Atenção ao golpe do falso advogado</h2></div>
       </header>
-      <p>Recebeu uma mensagem pedindo Pix ou depósito para liberar valores de um processo? Antes de pagar ou enviar documentos, confirme o pedido por um dos nossos três números oficiais.</p>
+      <p>Recebeu uma mensagem pedindo <strong>Pix ou depósito</strong> para liberar valores de um processo? <strong>Só fazemos cobranças pelos números oficiais abaixo.</strong> Antes de pagar ou enviar documentos, confirme o pedido com o escritório.</p>
       <div class="alerta-escritorio">
-        <strong>Escritório</strong>
-        <a href="tel:+554195826841">+55 41 9582-6841</a>
+        <strong>Telefone principal do escritório</strong>
+        <div class="alerta-numero"><a href="tel:+554195826841">+55 41 9582-6841</a><small class="alerta-oficial">✓ Oficial</small></div>
         <span>Atendimento 24h, todos os dias</span>
       </div>
       <h3>Urgência e prisão em flagrante</h3>
       <div class="alerta-plantoes">
         <a href="tel:+5541991051552">
-          <img src="/assets/retrato-vitor-lassen-420.webp" width="52" height="52" alt="">
-          <span><strong>Dr. Vitor Lassen</strong><span>+55 41 99105-1552</span></span>
+          <img src="/assets/retrato-vitor-lassen-640.webp" width="68" height="68" alt="">
+          <span><strong>Dr. Vitor Lassen</strong><span class="alerta-numero"><span>+55 41 99105-1552</span><small class="alerta-oficial">✓ Oficial</small></span></span>
         </a>
         <a href="tel:+5541995287559">
-          <img src="/assets/retrato-jackson-lassen-420.webp" width="52" height="52" alt="">
-          <span><strong>Dr. Jackson Lassen</strong><span>+55 41 99528-7559</span></span>
+          <img src="/assets/retrato-jackson-lassen-640.webp" width="68" height="68" alt="">
+          <span><strong>Dr. Jackson Lassen</strong><span class="alerta-numero"><span>+55 41 99528-7559</span><small class="alerta-oficial">✓ Oficial</small></span></span>
         </a>
       </div>
       <button class="alerta-entendi">Entendi</button>
