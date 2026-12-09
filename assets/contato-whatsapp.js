@@ -34,6 +34,11 @@
       return;
     }
 
+    const fonte = new URLSearchParams(window.location.search).get('utm_source');
+    const siteAnterior = document.referrer ? new URL(document.referrer).hostname : '';
+    const veioDoChatGPT = /^chatgpt(?:\.com)?$/i.test(fonte || '') ||
+      /^(?:www\.)?chatgpt\.com$/i.test(siteAnterior);
+
     submit.disabled = true;
     close.disabled = true;
     status.textContent = 'Registrando seu contato…';
@@ -44,6 +49,7 @@
         body: JSON.stringify({
           nome, telefone, area: 'Direito Trabalhista', assunto: dialog.dataset.assunto,
           campanha: dialog.dataset.campanha,
+          descricaoInicial: veioDoChatGPT ? 'Origem da visita: ChatGPT' : undefined,
           consentimentoLgpd: fields.has('consentimento'),
           hp: fields.get('empresa'),
         }),

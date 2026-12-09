@@ -108,7 +108,8 @@
 
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
-    var url = destino + '?text=' + encodeURIComponent(comRef(mensagem));
+    var texto = document.querySelector('dialog[data-campanha]') ? mensagem : comRef(mensagem);
+    var url = destino + '?text=' + encodeURIComponent(texto);
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;
     else window.location.href = url;
