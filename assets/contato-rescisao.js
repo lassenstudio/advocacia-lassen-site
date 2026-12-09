@@ -1,0 +1,64 @@
+(() => {
+  const dialog = document.querySelector('#contato-rescisao');
+  if (typeof dialog.showModal !== 'function') return;
+
+  const form = dialog.querySelector('form');
+  const status = dialog.querySelector('[role="status"]');
+  const submit = form.querySelector('[type="submit"]');
+  const close = form.querySelector('[data-fechar]');
+  let whatsappUrl;
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-ev="whatsapp_click"]');
+    if (!link || !link.href.startsWith('https://wa.me/554195826841?')) return;
+    event.preventDefault();
+    whatsappUrl = link.href;
+    dialog.showModal();
+  }, true);
+
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('cancel', (event) => {
+    if (submit.disabled) event.preventDefault();
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled || !whatsappUrl) return;
+
+    const fields = new FormData(form);
+    const nome = fields.get('nome').trim();
+    const telefone = fields.get('telefone').trim();
+    if (nome.length < 2 || !/^\+?[\d().\s-]+$/.test(telefone) ||
+        telefone.replace(/\D/g, '').length < 10 || telefone.replace(/\D/g, '').length > 15) {
+      status.textContent = 'Confira o nome e o telefone com DDD.';
+      return;
+    }
+
+    submit.disabled = true;
+    close.disabled = true;
+    status.textContent = 'Registrando seu contato…';
+    try {
+      const response = await fetch('https://app.lassenhub.tech/api/leads/public', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome, telefone, area: 'Direito Trabalhista', assunto: 'Rescisão indireta',
+          campanha: 'rescisao-indireta-araucaria',
+          consentimentoLgpd: fields.has('consentimento'),
+          hp: fields.get('empresa'),
+        }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status !== 201) throw new Error('Falha no registro');
+      window.location.assign(whatsappUrl);
+      dialog.close();
+      form.reset();
+      status.textContent = '';
+    } catch {
+      status.textContent = 'O envio não pôde ser confirmado. Aguarde um momento e tente novamente.';
+    } finally {
+      submit.disabled = false;
+      close.disabled = false;
+    }
+  });
+})();
