@@ -2752,3 +2752,5 @@ main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-int
 .capa-aniversario div { display: grid; gap: .2rem; border-left: 1px solid #715833; padding-left: .85rem; text-align: left; }
 .capa-aniversario span { font: 600 .82rem/1.2 var(--sans); }
 .capa-aniversario small { color: #d8c5a1; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; }
+
+.note-cover-photo { display: block; width: calc(100% - 16px); height: auto; margin: 8px 8px 0; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .65rem; background: #e7e3db; }
