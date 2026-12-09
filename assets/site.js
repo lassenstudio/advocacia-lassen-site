@@ -100,11 +100,11 @@
     return (meio ? fonte + '-' + meio : fonte).slice(0, 40);
   })(ORIGEM);
 
-  function abrirWhatsappComOrigem(mensagem) {
+  function abrirWhatsappComOrigem(mensagem, resumoTriagem) {
     var destino = 'https://wa.me/' + WA;
     var url = destino + '?text=' + encodeURIComponent(mensagem);
     if (!document.dispatchEvent(new CustomEvent('lassen:contato-whatsapp', {
-      cancelable: true, detail: url
+      cancelable: true, detail: resumoTriagem ? { url: url, resumoTriagem: resumoTriagem } : url
     }))) return;
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;
@@ -770,17 +770,20 @@
       var campo = triagem.querySelector('input[name="' + nome + '"]:checked');
       return campo ? campo.value : '';
     }
-    function montarMensagem() {
-      var partes = [MENSAGENS.home || 'Olá! Vim pelo site da Advocacia Lassen e gostaria de organizar um primeiro contato.'];
+    function respostasDaTriagem() {
+      var partes = [];
       var area = valorDe('area'), momento = valorDe('momento'), prazo = valorDe('prazo'), unidade = valorDe('unidade');
       if (area) partes.push('Assunto: ' + area);
       if (momento) partes.push('Momento: ' + momento);
       if (momento !== 'Busco planejamento preventivo' && prazo) partes.push('Prazo, audiência ou urgência: ' + prazo);
       if (unidade) partes.push('Preferência de atendimento: ' + unidade);
-      // Só vai na mensagem. Não entra em nenhum evento de medição.
       var conheceu = valorDe('conheceu');
       if (conheceu) partes.push('Como conheceu o escritório: ' + conheceu);
-      return partes.join('\n');
+      return partes;
+    }
+    function montarMensagem(respostas) {
+      var saudacao = MENSAGENS.home || 'Olá! Vim pelo site da Advocacia Lassen e gostaria de organizar um primeiro contato.';
+      return [saudacao].concat(respostas).join('\n');
     }
     function exibir(nome) {
       atual = nome;
@@ -804,7 +807,7 @@
           : 'Existe prazo, audiência ou outra urgência?';
         urgente.hidden = valorDe('prazo') !== 'Sim';
       }
-      if (nome === 'resumo') previa.textContent = montarMensagem();
+      if (nome === 'resumo') previa.textContent = montarMensagem(respostasDaTriagem());
     }
     function proximo(nome) { historico.push(atual); exibir(nome); }
 
@@ -856,7 +859,8 @@
          as demais respostas ficam só na mensagem que o próprio visitante envia. */
       track('triage_completed', { area: valorDe('area'), unidade: valorDe('unidade') });
       track('whatsapp_click', { local: 'triagem', posicao: 'triagem' });
-      abrirWhatsappComOrigem(montarMensagem());
+      var respostas = respostasDaTriagem();
+      abrirWhatsappComOrigem(montarMensagem(respostas), respostas.join('\n'));
     });
   }
 

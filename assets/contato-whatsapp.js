@@ -7,6 +7,7 @@
   const submit = form.querySelector('[type="submit"]');
   const close = form.querySelector('[data-fechar]');
   let whatsappUrl;
+  let resumoTriagem;
 
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
@@ -14,12 +15,19 @@
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     whatsappUrl = link.href;
+    resumoTriagem = undefined;
     dialog.showModal();
   }, true);
 
   document.addEventListener('lassen:contato-whatsapp', (event) => {
     event.preventDefault();
-    whatsappUrl = event.detail;
+    // Aceita o formato anterior durante a atualização do cache do site.
+    if (typeof event.detail === 'string') {
+      whatsappUrl = event.detail;
+      resumoTriagem = undefined;
+    } else {
+      ({ url: whatsappUrl, resumoTriagem } = event.detail);
+    }
     if (!dialog.open) dialog.showModal();
   });
 
@@ -46,6 +54,11 @@
     const veioDoChatGPT = /^chatgpt(?:\.com)?$/i.test(fonte || '') ||
       /^(?:www\.)?chatgpt\.com$/i.test(siteAnterior);
 
+    const descricaoInicial = [
+      veioDoChatGPT && 'Origem da visita: ChatGPT',
+      resumoTriagem && 'Respostas da triagem do site\n' + resumoTriagem,
+    ].filter(Boolean).join('\n\n');
+
     submit.disabled = true;
     close.disabled = true;
     status.textContent = 'Registrando seu contato…';
@@ -56,7 +69,7 @@
         body: JSON.stringify({
           nome, telefone, area: dialog.dataset.area, assunto: dialog.dataset.assunto,
           campanha: dialog.dataset.campanha,
-          descricaoInicial: veioDoChatGPT ? 'Origem da visita: ChatGPT' : undefined,
+          descricaoInicial: descricaoInicial || undefined,
           consentimentoLgpd: fields.has('consentimento'),
           hp: fields.get('empresa'),
         }),
