@@ -30,10 +30,10 @@
 <link rel="preload" href="assets/fonts/franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
-#contato-rescisao { box-sizing: border-box; width: min(92vw, 28rem); padding: 1.5rem; border: 1px solid #a67e3a; border-radius: .75rem; background: #faf7f2; color: #222; }
-#contato-rescisao::backdrop { background: #0009; }
-#contato-rescisao form { display: grid; gap: .65rem; }
-#contato-rescisao input:not([type=checkbox]):not([hidden]), #contato-rescisao button { font: inherit; padding: .55rem; }
+#contato-whatsapp { box-sizing: border-box; width: min(92vw, 28rem); padding: 1.5rem; border: 1px solid #a67e3a; border-radius: .75rem; background: #faf7f2; color: #222; }
+#contato-whatsapp::backdrop { background: #0009; }
+#contato-whatsapp form { display: grid; gap: .65rem; }
+#contato-whatsapp input:not([type=checkbox]):not([hidden]), #contato-whatsapp button { font: inherit; padding: .55rem; }
 </style>
 
 <script type="application/ld+json">
@@ -403,9 +403,9 @@
   </section>
 
 </main>
-<dialog id="contato-rescisao" aria-labelledby="contato-rescisao-titulo">
-  <h2 id="contato-rescisao-titulo">Contato pelo WhatsApp</h2>
-  <form id="form-contato-rescisao" method="dialog">
+<dialog id="contato-whatsapp" data-assunto="Rescisão indireta" data-campanha="rescisao-indireta-araucaria" aria-labelledby="contato-whatsapp-titulo">
+  <h2 id="contato-whatsapp-titulo">Contato pelo WhatsApp</h2>
+  <form id="form-contato-whatsapp" method="dialog">
     <label for="contato-nome">Nome</label>
     <input id="contato-nome" name="nome" autocomplete="name" required minlength="2" maxlength="160">
     <label for="contato-telefone">Telefone com DDD</label>
@@ -415,7 +415,7 @@
       Autorizo o uso destes dados pela Advocacia Lassen para registrar e atender meu contato.
       <a href="/politica-de-privacidade">Política de Privacidade</a>
     </label>
-    <p role="status" id="contato-rescisao-status"></p>
+    <p role="status" id="contato-whatsapp-status"></p>
     <button type="submit">Registrar e abrir WhatsApp</button>
     <button type="button" data-fechar>Fechar</button>
   </form>
@@ -507,6 +507,6 @@
 
 <script src="assets/config.js"></script>
 <script src="assets/site.js" defer></script>
-<script src="assets/contato-rescisao.js" defer></script>
+<script src="assets/contato-whatsapp.js" defer></script>
 </body>
 </html>

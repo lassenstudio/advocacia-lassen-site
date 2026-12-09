@@ -1,5 +1,5 @@
 (() => {
-  const dialog = document.querySelector('#contato-rescisao');
+  const dialog = document.querySelector('#contato-whatsapp');
   if (typeof dialog.showModal !== 'function') return;
 
   const form = dialog.querySelector('form');
@@ -42,8 +42,8 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nome, telefone, area: 'Direito Trabalhista', assunto: 'Rescisão indireta',
-          campanha: 'rescisao-indireta-araucaria',
+          nome, telefone, area: 'Direito Trabalhista', assunto: dialog.dataset.assunto,
+          campanha: dialog.dataset.campanha,
           consentimentoLgpd: fields.has('consentimento'),
           hp: fields.get('empresa'),
         }),
