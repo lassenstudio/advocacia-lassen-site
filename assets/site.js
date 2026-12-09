@@ -63,8 +63,7 @@
   /* --- Origem do contato ---------------------------------------------------
      Os utm_* da primeira página da visita ficam no sessionStorage: só neste
      navegador, apagados ao fechar a aba, nunca enviados a ninguém por si sós.
-     Deles sai um código curto ("Ref: ig-bio") acrescentado ao FIM da mensagem
-     do WhatsApp — nunca na saudação — para a equipe ver a origem na conversa.
+     O código curto de origem é usado na medição do site.
      Convenção completa em RASTREAMENTO.md. */
   var CHAVE_ORIGEM = 'lassen_origem';
   var ABREV_FONTE = { instagram: 'ig', facebook: 'fb', google: 'g', whatsapp: 'wa', youtube: 'yt', tiktok: 'tt', linkedin: 'li' };
@@ -101,15 +100,12 @@
     return (meio ? fonte + '-' + meio : fonte).slice(0, 40);
   })(ORIGEM);
 
-  function comRef(mensagem) {
-    if (/\nRef: [a-z0-9-]+$/.test(mensagem)) return mensagem;
-    return mensagem + '\n\nRef: ' + REF;
-  }
-
   function abrirWhatsappComOrigem(mensagem) {
     var destino = 'https://wa.me/' + WA;
-    var texto = document.querySelector('dialog[data-campanha]') ? mensagem : comRef(mensagem);
-    var url = destino + '?text=' + encodeURIComponent(texto);
+    var url = destino + '?text=' + encodeURIComponent(mensagem);
+    if (!document.dispatchEvent(new CustomEvent('lassen:contato-whatsapp', {
+      cancelable: true, detail: url
+    }))) return;
     var aba = window.open(url, '_blank');
     if (aba) aba.opener = null;
     else window.location.href = url;

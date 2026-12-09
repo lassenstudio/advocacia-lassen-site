@@ -1,6 +1,6 @@
 (() => {
   const dialog = document.querySelector('#contato-whatsapp');
-  if (typeof dialog.showModal !== 'function') return;
+  if (!dialog || typeof dialog.showModal !== 'function') return;
 
   const form = dialog.querySelector('form');
   const status = dialog.querySelector('[role="status"]');
@@ -9,12 +9,19 @@
   let whatsappUrl;
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[data-ev="whatsapp_click"]');
-    if (!link || !link.href.startsWith('https://wa.me/554195826841?')) return;
+    const link = event.target.closest('a[href]');
+    if (!link || !/^https:\/\/wa\.me\/554195826841(?:\?|$)/.test(link.href) ||
+        event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     whatsappUrl = link.href;
     dialog.showModal();
   }, true);
+
+  document.addEventListener('lassen:contato-whatsapp', (event) => {
+    event.preventDefault();
+    whatsappUrl = event.detail;
+    if (!dialog.open) dialog.showModal();
+  });
 
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('cancel', (event) => {
@@ -47,7 +54,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          nome, telefone, area: 'Direito Trabalhista', assunto: dialog.dataset.assunto,
+          nome, telefone, area: dialog.dataset.area, assunto: dialog.dataset.assunto,
           campanha: dialog.dataset.campanha,
           descricaoInicial: veioDoChatGPT ? 'Origem da visita: ChatGPT' : undefined,
           consentimentoLgpd: fields.has('consentimento'),
