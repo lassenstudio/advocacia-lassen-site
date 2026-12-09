@@ -2734,3 +2734,21 @@ main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-int
   .site-footer .footer-grid > div:first-child .footer-socials { justify-content: flex-start; }
   .site-footer .footer-grid > div + div { border-left: 0; border-top: 1px solid #37342d; padding: 1rem 0 0; }
 }
+
+.capa-aniversario {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .55rem 1.15rem;
+  border: 1px solid #a7803b;
+  border-radius: .7rem;
+  background: #16130f;
+  color: #f0eee8;
+  box-shadow: 0 12px 30px #0005;
+}
+.capa-aniversario strong { color: #e6ca82; font: 420 3rem/.92 var(--serif); }
+.capa-aniversario div { display: grid; gap: .2rem; border-left: 1px solid #715833; padding-left: .85rem; text-align: left; }
+.capa-aniversario span { font: 600 .82rem/1.2 var(--sans); }
+.capa-aniversario small { color: #d8c5a1; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; }
