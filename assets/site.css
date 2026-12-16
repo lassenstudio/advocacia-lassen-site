@@ -2917,3 +2917,8 @@ main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-int
     }
   }
 }
+
+/* --- Alvos de toque no celular (trilha e preferências de cookies) --- */
+@media (max-width: 900px) {
+  .breadcrumbs a, .site-footer .link-btn { display: inline-flex; align-items: center; min-height: 32px; }
+}

@@ -77,3 +77,13 @@ Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/conf
 - Velocidade no ar (4a216bc): content-visibility nas seções abaixo da capa, órbitas paradas no celular, site.js reposiciona âncoras. Lighthouse celular no ar: 78 (1ª, fria), 94 e 98; acessibilidade 100.
 - Internas no ar (0afc070): crédito com nome acessível, h2 oculto nas Notas, logo 80px (6,8 KB). Internas medidas no ar antes: 98-100 em tudo.
 - Copy no ar: Usucapião, "Sede na Costeira", CTAs (WhatsApp / 5 perguntas), chamada das Notas trocada.
+
+## 15/12/2026 — topo, movimento, SEO e endereço único (branch topo-seo-motion)
+- Cabeçalho e capa redesenhados sobre o layout existente; menu com fio dourado, submenu correto até 1199px e acessível por Tab; movimentos mais curtos, tudo sob prefers-reduced-motion. Camadas no fim de `assets/site.css`.
+- Alerta de golpe não abre mais sozinho: virou faixa abaixo do cabeçalho que abre a mesma janela.
+- SEO: "em Araucária" no H1 de 8 páginas de tema, og/twitter title da home iguais ao title, `lastmod` das 9 páginas.
+- Unidade Capela Velha desativada: removida de páginas, rodapés, política, triagem, JSON-LD, `config.js` e `site.js`. O validador reprova se o endereço voltar.
+- Verificado: 34 páginas em 375 e 1440 sem erro de JS, link/âncora/arquivo quebrado ou estouro; triagem completa; menu por teclado.
+- `validar.mjs`: 68 erros, todos da frase "24h, todos os dias" (publicada em 09/12). A regra vem do Provimento 205 e NÃO foi afrouxada. Decisão pendente do escritório: manter a frase (e ajustar a regra) ou voltar ao horário. Os dados para o Google seguem 09h–17h.
+- Checkout antigo tem alterações não commitadas de outra sessão (advogado-empresarial, criminal, sitemap, página nova de assessoria empresarial): não incluídas aqui.
+- Fora do código: conferir Perfil do Google e redes, caso citem a Capela Velha.

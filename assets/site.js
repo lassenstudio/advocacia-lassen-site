@@ -55,7 +55,6 @@
 
   // Unidade a que um link de rota ou de perfil no Google se refere.
   function unidadeDoLink(href) {
-    if (/Avestruz/i.test(href)) return 'capela-velha';
     if (/Manoel\+Ribas|cid=5347423888633444923|g\.page\/r\/CTs6b-Gx3TVKEBM/i.test(href)) return 'costeira';
     return null;
   }
@@ -306,7 +305,7 @@
     'Cível': 'civel', 'Empresarial': 'empresarial', 'Ainda não sei': 'nao-sei'
   };
   var UNIDADE_TRIAGEM = {
-    'Unidade Costeira (sede)': 'costeira', 'Unidade Capela Velha': 'capela-velha', 'Atendimento digital': 'digital'
+    'No escritório, na Costeira': 'costeira', 'Atendimento digital': 'digital'
   };
 
   function enviarAoHub(evento, dados) {
