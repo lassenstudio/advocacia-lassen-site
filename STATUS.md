@@ -76,7 +76,7 @@ Recebida a chave gerada no painel → trocar `LASSENHUB_SITE_ID` em `assets/conf
 - Pendências: nota/quantidade do Google (só se o dono informar), sitemap no Search Console, revisão jurídica das 3 LPs novas.
 - Velocidade no ar (4a216bc): content-visibility nas seções abaixo da capa, órbitas paradas no celular, site.js reposiciona âncoras. Lighthouse celular no ar: 78 (1ª, fria), 94 e 98; acessibilidade 100.
 - Internas no ar (0afc070): crédito com nome acessível, h2 oculto nas Notas, logo 80px (6,8 KB). Internas medidas no ar antes: 98-100 em tudo.
-- Copy no ar: Usucapião, "Sede na Costeira", CTAs (WhatsApp / 5 perguntas), chamada das Notas trocada.
+- Copy no ar: Usucapião, "Sede no Costeira", CTAs (WhatsApp / 5 perguntas), chamada das Notas trocada.
 
 ## 15/12/2026 — topo, movimento, SEO e endereço único (branch topo-seo-motion)
 - Cabeçalho e capa redesenhados sobre o layout existente; menu com fio dourado, submenu correto até 1199px e acessível por Tab; movimentos mais curtos, tudo sob prefers-reduced-motion. Camadas no fim de `assets/site.css`.
