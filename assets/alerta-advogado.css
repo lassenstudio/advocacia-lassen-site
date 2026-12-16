@@ -50,3 +50,20 @@
 .alerta-plantoes img { width: 62px; height: 62px; object-position: center 16%; border-radius: .65rem; border: 1px solid #ae8b46; }
 .alerta-plantoes a .alerta-numero > span { white-space: nowrap; }
 @media (max-width: 540px) { .alerta-plantoes { grid-template-columns: 1fr; } }
+
+/* Faixa de aviso, abaixo do cabeçalho */
+.alerta-faixa {
+  position: absolute; z-index: 20; top: var(--nav-h); left: 0; right: 0; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  background: #16130f; color: #d8d3c8; border-bottom: 1px solid #2b261c;
+  font: 400 .84rem/1.3 var(--sans, sans-serif);
+}
+.alerta-faixa button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; min-height: 44px; }
+.alerta-faixa-abrir { padding: 0 3rem; }
+.alerta-faixa strong { color: #e6ca82; font-weight: 600; }
+.alerta-faixa-abrir span { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: #a7803b; }
+.alerta-faixa-abrir:hover span { color: #fff; text-decoration-color: currentColor; }
+.alerta-faixa .alerta-faixa-fechar { position: absolute; right: 0; top: 0; width: 44px; font-size: 1.2rem; }
+.alerta-faixa :focus-visible { outline: 2px solid #e6ca82; outline-offset: -3px; }
+@media (max-width: 460px) { .alerta-faixa { font-size: .78rem; justify-content: flex-start; } .alerta-faixa-abrir { padding: 0 2.6rem 0 var(--pad, 1.25rem); text-align: left; } }
+@media print { .alerta-faixa { display: none; } }

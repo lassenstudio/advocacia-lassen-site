@@ -47,6 +47,25 @@
     botao.addEventListener('click', abrir);
     lembrete.after(botao);
   }
+
+  /* Faixa logo abaixo do cabeçalho, no lugar da janela que abria sozinha: o
+     Google trata janela que cobre a página na entrada como intrusiva, e ela
+     escondia o topo do site. Fica fora do fluxo, então nada pula ao aparecer. */
   try { if (sessionStorage.getItem(chave)) return; } catch {}
-  abrir();
+  const cabecalho = document.querySelector('.site-header');
+  if (!cabecalho) return;
+  const faixa = document.createElement('div');
+  faixa.className = 'alerta-faixa';
+  faixa.setAttribute('role', 'region');
+  faixa.setAttribute('aria-label', 'Aviso de segurança');
+  faixa.innerHTML = `
+    <button type="button" class="alerta-faixa-abrir"><strong>Golpe do falso advogado.</strong> <span>Confira os números oficiais</span></button>
+    <button type="button" class="alerta-faixa-fechar" aria-label="Dispensar aviso">×</button>`;
+  faixa.querySelector('.alerta-faixa-abrir').addEventListener('click', abrir);
+  faixa.querySelector('.alerta-faixa-fechar').addEventListener('click', () => {
+    try { sessionStorage.setItem(chave, '1'); } catch {}
+    faixa.remove();
+  });
+  aviso.addEventListener('close', () => faixa.remove());
+  cabecalho.after(faixa);
 })();
