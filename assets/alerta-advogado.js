@@ -7,7 +7,7 @@
     <form method="dialog">
       <button class="alerta-fechar" aria-label="Fechar alerta" autofocus>×</button>
       <header class="alerta-cabecalho">
-        <img src="/assets/marca-al-80.png" width="48" height="48" alt="">
+        <img src="/assets/marca-azul-96.png" width="48" height="48" alt="">
         <div><p>Advocacia Lassen</p><h2 id="alerta-advogado-titulo">Atenção ao golpe do falso advogado</h2></div>
       </header>
       <p>Recebeu uma mensagem pedindo <strong>Pix ou depósito</strong> para liberar valores de um processo? <strong>Só fazemos cobranças pelos números oficiais abaixo.</strong> Antes de pagar ou enviar documentos, confirme o pedido com o escritório.</p>
@@ -44,7 +44,7 @@
     botao.className = 'alerta-reabrir';
     botao.textContent = 'Ver números oficiais';
     botao.addEventListener('click', abrir);
-    lembrete.after(botao);
+    lembrete.append(botao);
   }
 
   /* Faixa logo abaixo do cabeçalho, no lugar da janela que abria sozinha: o
@@ -58,7 +58,7 @@
   faixa.setAttribute('role', 'region');
   faixa.setAttribute('aria-label', 'Aviso de segurança');
   faixa.innerHTML = `
-    <button type="button" class="alerta-faixa-abrir"><strong>Golpe do falso advogado.</strong> <span>Confira os números oficiais</span></button>
+    <button type="button" class="alerta-faixa-abrir"><strong>Golpe do falso advogado.</strong> <span>Confira os números<i> oficiais</i></span></button>
     <button type="button" class="alerta-faixa-fechar" aria-label="Dispensar aviso">×</button>`;
   faixa.querySelector('.alerta-faixa-abrir').addEventListener('click', abrir);
   faixa.querySelector('.alerta-faixa-fechar').addEventListener('click', () => {
