@@ -14,7 +14,6 @@
       <div class="alerta-escritorio">
         <strong>Telefone principal do escritório</strong>
         <div class="alerta-numero"><a href="tel:+554195826841">+55 41 9582-6841</a><small class="alerta-oficial">✓ Oficial</small></div>
-        <span>Atendimento 24h, todos os dias</span>
       </div>
       <h3>Urgência e prisão em flagrante</h3>
       <div class="alerta-plantoes">

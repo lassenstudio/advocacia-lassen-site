@@ -32,7 +32,7 @@ window.LASSEN = {
     telefoneLink: '+554195826841',
     whatsapp: '554195826841',
     email: 'advlassen@gmail.com',
-    horario: 'Atendimento pelo número do escritório 24h, todos os dias.',
+    horario: 'Segunda a sexta, das 9h às 17h.',
     urgencia: 'Em caso de urgência, ligue para (41) 9582-6841.'
   },
 
