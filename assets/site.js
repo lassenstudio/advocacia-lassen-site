@@ -305,7 +305,7 @@
     'Cível': 'civel', 'Empresarial': 'empresarial', 'Ainda não sei': 'nao-sei'
   };
   var UNIDADE_TRIAGEM = {
-    'No escritório, na Costeira': 'costeira', 'Atendimento digital': 'digital'
+    'No escritório, no Costeira': 'costeira', 'Atendimento digital': 'digital'
   };
 
   function enviarAoHub(evento, dados) {

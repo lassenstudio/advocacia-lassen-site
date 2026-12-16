@@ -59,7 +59,7 @@ window.LASSEN = {
   unidades: [
     {
       id: 'costeira',
-      nome: 'Escritório na Costeira',
+      nome: 'Escritório no Costeira',
       sede: true,
       endereco: 'Rua Manoel Ribas, 3416',
       bairro: 'Costeira',
