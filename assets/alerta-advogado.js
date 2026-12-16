@@ -7,7 +7,7 @@
     <form method="dialog">
       <button class="alerta-fechar" aria-label="Fechar alerta" autofocus>×</button>
       <header class="alerta-cabecalho">
-        <img src="/assets/marca-azul-96.png" width="48" height="48" alt="">
+        <img src="/assets/marca-tinta-96.png" width="48" height="48" alt="">
         <div><p>Advocacia Lassen</p><h2 id="alerta-advogado-titulo">Atenção ao golpe do falso advogado</h2></div>
       </header>
       <p>Recebeu uma mensagem pedindo <strong>Pix ou depósito</strong> para liberar valores de um processo? <strong>Só fazemos cobranças pelos números oficiais abaixo.</strong> Antes de pagar ou enviar documentos, confirme o pedido com o escritório.</p>

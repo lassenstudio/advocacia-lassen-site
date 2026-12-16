@@ -33,8 +33,9 @@
 <link rel="icon" href="assets/favicon-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
-<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=azul-2026-12">
+<link rel="preload" href="assets/fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=araucaria-2026-12">
 
 <script type="application/ld+json">
 {
@@ -146,7 +147,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="/assets/alerta-advogado.css?v=azul-2026-12">
+<link rel="stylesheet" href="/assets/alerta-advogado.css?v=araucaria-2026-12">
 </head>
 
 <body data-pagina="home">
@@ -166,7 +167,7 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Advocacia Lassen, Escritório e Assessoria Jurídica, página inicial">
-      <img src="assets/marca-azul-96.png" width="40" height="40" alt="" aria-hidden="true">
+      <img src="assets/marca-tinta-96.png" width="40" height="40" alt="" aria-hidden="true">
       <span>
         <span class="brand-name">Advocacia Lassen</span>
         <span class="brand-sub">Escritório e Assessoria Jurídica</span>
@@ -215,6 +216,18 @@
        entradas são só CSS: com JavaScript desligado a capa aparece igual. -->
   <section class="capa" aria-labelledby="capa-titulo">
 
+    <!-- Fotos com licença livre; créditos no rodapé. -->
+    <div class="capa-foto" aria-hidden="true">
+      <picture data-paralaxe="0.14">
+        <source media="(max-width: 720px)" type="image/avif" srcset="assets/fotos/nevoa-alta-640.avif 640w, assets/fotos/nevoa-alta-1070.avif 1070w" sizes="100vw">
+        <source media="(max-width: 720px)" type="image/webp" srcset="assets/fotos/nevoa-alta-640.webp 640w, assets/fotos/nevoa-alta-1070.webp 1070w" sizes="100vw">
+        <source type="image/avif" srcset="assets/fotos/nevoa-1280.avif 1280w, assets/fotos/nevoa-1920.avif 1920w, assets/fotos/nevoa-2600.avif 2600w" sizes="max(100vw, 200vh)">
+        <source type="image/webp" srcset="assets/fotos/nevoa-1280.webp 1280w, assets/fotos/nevoa-1920.webp 1920w, assets/fotos/nevoa-2600.webp 2600w" sizes="max(100vw, 200vh)">
+        <img src="assets/fotos/nevoa-2600.jpg" width="2600" height="1264" alt="" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="capa-nevoa" aria-hidden="true"></div>
+
     <div class="wrap capa-grade">
       <div class="capa-texto">
         <h1 id="capa-titulo" class="capa-titulo">
@@ -235,55 +248,91 @@
             Iniciar uma conversa</a>
           <a class="btn btn--line" href="tel:+554195826841" data-ev="phone_click" data-ev-local="hero">Ligar</a>
         </div>
-        <ul class="capa-fatos">
-          <li><strong>12 anos de advocacia</strong> Desde 2014</li>
-          <li><strong>Sede no Costeira</strong> Araucária/PR</li>
-          <li><strong>Atendimento digital</strong> Em todo o Brasil</li>
-        </ul>
       </div>
 
-      <div class="capa-retratos">
-        <figure class="capa-retrato">
-          <picture>
-            <source type="image/avif"
-                    srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
-                    sizes="(max-width: 900px) 50vw, 320px">
-            <source type="image/webp"
-                    srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
-                    sizes="(max-width: 900px) 50vw, 320px">
-            <img src="assets/retrato-vitor-lassen-640.jpg"
-                 srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
-                 sizes="(max-width: 900px) 50vw, 320px"
-                 width="640" height="800" fetchpriority="high" decoding="async"
-                 alt="Retrato do advogado Vitor Lassen">
-          </picture>
-          <figcaption>
-            <span class="p-name">Vitor Lassen</span>
-            <span class="p-oab">OAB/PR 71.257</span>
-          </figcaption>
-        </figure>
-        <figure class="capa-retrato">
-          <picture>
-            <source type="image/avif"
-                    srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
-                    sizes="(max-width: 900px) 50vw, 320px">
-            <source type="image/webp"
-                    srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
-                    sizes="(max-width: 900px) 50vw, 320px">
-            <img src="assets/retrato-jackson-lassen-640.jpg"
-                 srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
-                 sizes="(max-width: 900px) 50vw, 320px"
-                 width="640" height="800" fetchpriority="high" decoding="async"
-                 alt="Retrato do advogado Jackson Lassen">
-          </picture>
-          <figcaption>
-            <span class="p-name">Jackson Lassen</span>
-            <span class="p-oab">OAB/PR 104.381</span>
-          </figcaption>
-        </figure>
-      </div>
+      <ul class="capa-fatos">
+        <li><strong>12 anos de advocacia</strong> Desde 2014</li>
+        <li><strong>Sede no Costeira</strong> Araucária/PR</li>
+        <li><strong>Atendimento digital</strong> Em todo o Brasil</li>
+      </ul>
     </div>
 
+  </section>
+
+  <!-- ================= ESCRITÓRIO =================
+       Os dois advogados com uma frase de biografia cada, e a trajetória
+       reduzida a cinco marcos numa linha que se desenha com a rolagem. -->
+  <section id="escritorio" class="band-paper equipe" aria-labelledby="escritorio-titulo">
+    <div class="wrap">
+      <div class="equipe-topo">
+        <h2 id="escritorio-titulo" class="equipe-titulo">Experiência que escuta. <em>Técnica que se posiciona.</em></h2>
+      </div>
+
+      <div class="equipe-grade" data-stagger>
+        <article class="advogado">
+          <div class="advogado-foto">
+            <picture>
+              <source type="image/avif"
+                      srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
+                      sizes="(max-width: 720px) 100vw, 46vw">
+              <source type="image/webp"
+                      srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
+                      sizes="(max-width: 720px) 100vw, 46vw">
+              <img src="assets/retrato-vitor-lassen-640.jpg"
+                   srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
+                   sizes="(max-width: 720px) 100vw, 46vw"
+                   width="640" height="800" loading="lazy" decoding="async"
+                   alt="Advogado Vitor Lassen, sócio fundador da Advocacia Lassen">
+            </picture>
+          </div>
+          <div class="advogado-corpo">
+            <p class="advogado-cargo">Sócio fundador · OAB/PR 71.257</p>
+            <h3>Vitor Lassen</h3>
+            <p>Advogado desde 2014, da primeira turma formada pela Unifacear. Foi Secretário de
+              Trabalho e Emprego de Araucária.</p>
+            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Vitor%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-vitor">Conversar com Vitor</a>
+          </div>
+        </article>
+
+        <article class="advogado">
+          <div class="advogado-foto">
+            <picture>
+              <source type="image/avif"
+                      srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
+                      sizes="(max-width: 720px) 100vw, 46vw">
+              <source type="image/webp"
+                      srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
+                      sizes="(max-width: 720px) 100vw, 46vw">
+              <img src="assets/retrato-jackson-lassen-640.jpg"
+                   srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
+                   sizes="(max-width: 720px) 100vw, 46vw"
+                   width="640" height="800" loading="lazy" decoding="async"
+                   alt="Advogado Jackson Lassen, da Advocacia Lassen">
+            </picture>
+          </div>
+          <div class="advogado-corpo">
+            <p class="advogado-cargo">Advogado · OAB/PR 104.381</p>
+            <h3>Jackson Lassen</h3>
+            <p>Pós-graduado em Direito e Processo Constitucional e em Direito e Processo Penal
+              pela ABDConst.</p>
+            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Jackson%20Lassen." target="_blank" rel="noopener noreferrer"
+               data-ev="whatsapp_click" data-ev-local="advogado-jackson">Conversar com Jackson</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="trajeto" id="historia" data-progresso>
+        <h3 class="trajeto-rotulo">Trajetória</h3>
+        <ol class="trajeto-lista">
+          <li><span class="trajeto-ano">2014</span><span class="trajeto-marco">Fundação em Araucária</span></li>
+          <li><span class="trajeto-ano">2016</span><span class="trajeto-marco">Novas frentes</span></li>
+          <li><span class="trajeto-ano">2018</span><span class="trajeto-marco">Modelo full-service</span></li>
+          <li><span class="trajeto-ano">2020</span><span class="trajeto-marco">Consolidação</span></li>
+          <li><span class="trajeto-ano">2026</span><span class="trajeto-marco">Estrutura em movimento</span></li>
+        </ol>
+      </div>
+    </div>
   </section>
 
   <!-- ================= GOOGLE =================
@@ -413,82 +462,6 @@
           <p>Comunicação clara do começo ao fim.</p>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <!-- ================= ESCRITÓRIO =================
-       Os dois advogados com uma frase de biografia cada, e a trajetória
-       reduzida a cinco marcos numa linha que se desenha com a rolagem. -->
-  <section id="escritorio" class="band-paper equipe" aria-labelledby="escritorio-titulo">
-    <div class="wrap">
-      <div class="equipe-topo">
-        <h2 id="escritorio-titulo" class="equipe-titulo">Experiência que escuta. <em>Técnica que se posiciona.</em></h2>
-      </div>
-
-      <div class="equipe-grade" data-stagger>
-        <article class="advogado">
-          <div class="advogado-foto">
-            <picture>
-              <source type="image/avif"
-                      srcset="assets/retrato-vitor-lassen-420.avif 420w, assets/retrato-vitor-lassen-640.avif 640w, assets/retrato-vitor-lassen-1000.avif 1000w"
-                      sizes="(max-width: 560px) 100vw, 300px">
-              <source type="image/webp"
-                      srcset="assets/retrato-vitor-lassen-420.webp 420w, assets/retrato-vitor-lassen-640.webp 640w, assets/retrato-vitor-lassen-1000.webp 1000w"
-                      sizes="(max-width: 560px) 100vw, 300px">
-              <img src="assets/retrato-vitor-lassen-640.jpg"
-                   srcset="assets/retrato-vitor-lassen-420.jpg 420w, assets/retrato-vitor-lassen-640.jpg 640w, assets/retrato-vitor-lassen-1000.jpg 1000w"
-                   sizes="(max-width: 560px) 100vw, 300px"
-                   width="640" height="800" loading="lazy" decoding="async"
-                   alt="Advogado Vitor Lassen, sócio fundador da Advocacia Lassen">
-            </picture>
-          </div>
-          <div class="advogado-corpo">
-            <p class="advogado-cargo">Sócio fundador · OAB/PR 71.257</p>
-            <h3>Vitor Lassen</h3>
-            <p>Advogado desde 2014, da primeira turma formada pela Unifacear. Foi Secretário de
-              Trabalho e Emprego de Araucária.</p>
-            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Vitor%20Lassen." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="advogado-vitor">Conversar com Vitor</a>
-          </div>
-        </article>
-
-        <article class="advogado">
-          <div class="advogado-foto">
-            <picture>
-              <source type="image/avif"
-                      srcset="assets/retrato-jackson-lassen-420.avif 420w, assets/retrato-jackson-lassen-640.avif 640w, assets/retrato-jackson-lassen-1000.avif 1000w"
-                      sizes="(max-width: 560px) 100vw, 300px">
-              <source type="image/webp"
-                      srcset="assets/retrato-jackson-lassen-420.webp 420w, assets/retrato-jackson-lassen-640.webp 640w, assets/retrato-jackson-lassen-1000.webp 1000w"
-                      sizes="(max-width: 560px) 100vw, 300px">
-              <img src="assets/retrato-jackson-lassen-640.jpg"
-                   srcset="assets/retrato-jackson-lassen-420.jpg 420w, assets/retrato-jackson-lassen-640.jpg 640w, assets/retrato-jackson-lassen-1000.jpg 1000w"
-                   sizes="(max-width: 560px) 100vw, 300px"
-                   width="640" height="800" loading="lazy" decoding="async"
-                   alt="Advogado Jackson Lassen, da Advocacia Lassen">
-            </picture>
-          </div>
-          <div class="advogado-corpo">
-            <p class="advogado-cargo">Advogado · OAB/PR 104.381</p>
-            <h3>Jackson Lassen</h3>
-            <p>Pós-graduado em Direito e Processo Constitucional e em Direito e Processo Penal
-              pela ABDConst.</p>
-            <a class="link-arrow" href="https://wa.me/554195826841?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Advocacia%20Lassen%20e%20gostaria%20de%20organizar%20um%20primeiro%20contato%20com%20o%20advogado%20Jackson%20Lassen." target="_blank" rel="noopener noreferrer"
-               data-ev="whatsapp_click" data-ev-local="advogado-jackson">Conversar com Jackson</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="trajeto" id="historia" data-progresso>
-        <h3 class="trajeto-rotulo">Trajetória</h3>
-        <ol class="trajeto-lista">
-          <li><span class="trajeto-ano">2014</span><span class="trajeto-marco">Fundação em Araucária</span></li>
-          <li><span class="trajeto-ano">2016</span><span class="trajeto-marco">Novas frentes</span></li>
-          <li><span class="trajeto-ano">2018</span><span class="trajeto-marco">Modelo full-service</span></li>
-          <li><span class="trajeto-ano">2020</span><span class="trajeto-marco">Consolidação</span></li>
-          <li><span class="trajeto-ano">2026</span><span class="trajeto-marco">Estrutura em movimento</span></li>
-        </ol>
-      </div>
     </div>
   </section>
 
@@ -841,7 +814,7 @@
 
     <div class="footer-bottom">
       <p>© <span id="ano-corrente">2026</span> Advocacia Lassen. Responsável: Vitor Lassen, OAB/PR 71.257.
-        Publicidade profissional de caráter informativo.<br><span class="site-credit"><a class="credito-lassen" href="https://lassenstudio.com.br/?utm_source=advocacialassen&amp;utm_medium=referral&amp;utm_campaign=credito-rodape" target="_blank" rel="noopener noreferrer" ><span>Site idealizado e desenvolvido por </span><span class="credito-lassen__logo"><svg viewBox="0 0 593 100" fill="currentColor" focusable="false"><path transform="translate(0 8)" d="M0 36H26V58H48V84H0ZM84 48H58V26H36V0H84Z"/><path transform="translate(110 0)" d="M0 0H16V84H56V100H0ZM63 100L95 0H111L143 100H125.15L103 30.8L80.85 100ZM226 0H195A33 29 0 0 0 195 58H199A17 13 0 0 1 199 84H168V100H199A33 29 0 0 0 199 42H195A17 13 0 0 1 195 16H226ZM313 0H282A33 29 0 0 0 282 58H286A17 13 0 0 1 286 84H255V100H286A33 29 0 0 0 286 42H282A17 13 0 0 1 282 16H313ZM336 0H392V16H352V42H386V58H352V84H392V100H336ZM409 100V0H426.8L467 69.3V0H483V100H465.2L425 30.7V100Z"/></svg><span class="sr-only">Lassen </span><span>Studio</span></span></a></span></p>
+        Publicidade profissional de caráter informativo.<br><span class="site-credit"><a class="credito-lassen" href="https://lassenstudio.com.br/?utm_source=advocacialassen&amp;utm_medium=referral&amp;utm_campaign=credito-rodape" target="_blank" rel="noopener noreferrer" ><span>Site idealizado e desenvolvido por </span><span class="credito-lassen__logo"><svg viewBox="0 0 593 100" fill="currentColor" focusable="false"><path transform="translate(0 8)" d="M0 36H26V58H48V84H0ZM84 48H58V26H36V0H84Z"/><path transform="translate(110 0)" d="M0 0H16V84H56V100H0ZM63 100L95 0H111L143 100H125.15L103 30.8L80.85 100ZM226 0H195A33 29 0 0 0 195 58H199A17 13 0 0 1 199 84H168V100H199A33 29 0 0 0 199 42H195A17 13 0 0 1 195 16H226ZM313 0H282A33 29 0 0 0 282 58H286A17 13 0 0 1 286 84H255V100H286A33 29 0 0 0 286 42H282A17 13 0 0 1 282 16H313ZM336 0H392V16H352V42H386V58H352V84H392V100H336ZM409 100V0H426.8L467 69.3V0H483V100H465.2L425 30.7V100Z"/></svg><span class="sr-only">Lassen </span><span>Studio</span></span></a></span><span class="footer-fotos">Fotos: <a href="https://commons.wikimedia.org/wiki/File:Floresta_Nacional_de_Canela_-_Andre_Nogueira_Thomas_(03).jpg" target="_blank" rel="noopener noreferrer">araucárias na névoa</a>, de Andre Nogueira Thomas (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), e <a href="https://commons.wikimedia.org/wiki/File:Pinheiros_(2555890382).jpg" target="_blank" rel="noopener noreferrer">pinheiros</a>, de Giuliano Maiolini (<a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>). Recortadas e com cores alteradas.</span></p>
       <div class="footer-legal">
         <a href="/politica-de-privacidade">Política de Privacidade</a>
         <button class="link-btn" type="button" data-cookie-prefs>Preferências de cookies</button>
@@ -875,9 +848,9 @@
   </a>
 </nav>
 
-<script src="assets/config.js?v=azul-2026-12"></script>
-<script src="/assets/site.js?v=azul-2026-12" defer></script>
-<script src="/assets/alerta-advogado.js?v=azul-2026-12" defer></script>
+<script src="assets/config.js?v=araucaria-2026-12"></script>
+<script src="/assets/site.js?v=araucaria-2026-12" defer></script>
+<script src="/assets/alerta-advogado.js?v=araucaria-2026-12" defer></script>
 <dialog id="contato-whatsapp" data-assunto="Primeiro contato pelo site" data-campanha="index" aria-labelledby="contato-whatsapp-titulo">
   <h2 id="contato-whatsapp-titulo">Contato pelo WhatsApp</h2>
   <p class="contato-intro">Preencha seus dados para abrir a conversa com o escritório.</p>

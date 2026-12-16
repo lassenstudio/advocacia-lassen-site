@@ -6,39 +6,43 @@
 
 ---
 
-> Desenho comercial em azul, de 16/12/2026. O anterior (preto, marfim e dourado, com
-> fontes serifadas) foi rejeitado pelo escritório e não deve voltar.
+> Desenho "Araucária na névoa", de 16/12/2026. Rejeitados e fora de uso: preto com dourado,
+> folha impressa, topo em pílula e azul chapado.
 
 ## Cores
 
-- **Marinho** `#13274a`: títulos, rodapé, capas internas (variação `#1c3560` em camadas)
-- **Azul** `#1b4a8a`: links, seção de contato, destaques
-- **Azul camisa** `#cfe0f2` (variação `#b3cde9`): faixas, caixas de apoio e fundo dos retratos
-- **Névoa** `#f1f5fa` e branco: fundos de leitura
-- **Texto:** `#42506a` sobre claro, `#c3d1e4` sobre marinho
-- **Verde:** só em botão que abre conversa, `#0f7548` no claro e `#3ecb84` no escuro
+- **Tinta** `#11211e`: títulos e texto forte
+- **Pinho** `#1b4f43`: botões, links e favicon
+- **Mata** `#0d1a17`: rodapé e capas noturnas, sempre com foto
+- **Bruma** `#dfe5e4` e **névoa** `#eef1f1`: fundos de apoio e retratos
+- **Branco:** fundo de leitura
+- **Texto:** `#46524f` sobre claro, `#c9d3d0` sobre escuro
+- Sem cor de destaque: o destaque é a fotografia
 
 ---
 
 ## Tipografia
 
-- **Archivo** variável em tudo (SIL OFL, `assets/fonts/archivo-latin.woff2`). Reserva: Arial
-- Títulos com peso alto e largura até 112%; texto em peso normal, mínimo de 16px
+- **Hedvig Letters Serif** nos títulos, peso 400 (SIL OFL, `assets/fonts/`). Reserva: Georgia
+- **Instrument Sans** no texto, menus e botões (SIL OFL). Mínimo de 16px no texto corrido
 - Sem caixa alta em rótulos e sem palavra do título em outra cor ou itálico
 
 ---
 
 ## Estilo geral
 
-Escritório comercial, direto e claro. Os retratos reais dos advogados são o elemento principal.
+A araucária dá nome à cidade e é o elemento principal: névoa clara na capa, mata escura nas áreas e no rodapé.
+Os retratos reais ficam em fundo neutro próprio, nunca montados dentro da paisagem.
 Nada de gradiente decorativo, sombra em todo cartão ou seta em link.
+
+Fotos: Andre Nogueira Thomas (CC BY-SA 4.0) e Giuliano Maiolini (CC BY 2.0), alteradas. Manter o crédito
+no rodapé e em qualquer peça que use as imagens. Não dizer que foram tiradas em Araucária.
 
 ## Regras de uso (UI/UX)
 
 - Contraste mínimo de 4,5:1 e foco de teclado visível, com 3px
 - Botões e links de ação com pelo menos 44px de altura
 - Uma ação principal por tela: conversar. Ligar vem como secundária
-- Cantos de 6px; retratos e faixas em bloco reto
 - Movimento: uma entrada na capa e respostas a ações (menu, perguntas, triagem). Tudo respeita a preferência de movimento reduzido
 
 ---
@@ -56,7 +60,7 @@ Nada de gradiente decorativo, sombra em todo cartão ou seta em link.
 
 ## Logo
 
-- **Arquivo:** `assets/marca-azul-96.png` (monograma AL marinho, para fundo claro)
+- **Arquivo:** `assets/marca-tinta-96.png` (monograma AL na cor tinta, para fundo claro)
 - **Versão pra fundo escuro:** `assets/marca-branca-192.png`. Arquivo vetorial (SVG) `[confirmar]`
 - **Onde usar:** slide final do carrossel (CTA), header de propostas, slides de apresentação
 - **Tamanho sugerido:** largura entre 120-200px nos HTMLs (o PNG atual tem 192px; acima disso perde nitidez)
@@ -65,6 +69,6 @@ Nada de gradiente decorativo, sombra em todo cartão ou seta em link.
 
 ## Observações adicionais
 
-- Fonte de verdade das cores e fontes: `assets/site.css` (variáveis no `:root` e camada "2026" no fim do arquivo)
+- Fonte de verdade das cores e fontes: `assets/site.css` (variáveis no `:root`)
 - Contato oficial para peças: WhatsApp (41) 9582-6841 · advlassen@gmail.com · Rua Manoel Ribas, 3416 – Costeira, Araucária/PR · segunda a sexta, 09h às 17h
 - Advogados: Vitor Lassen (OAB/PR 71.257) e Jackson Lassen (OAB/PR 104.381)
