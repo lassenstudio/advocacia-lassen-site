@@ -883,7 +883,7 @@
     /* Quebra o texto em palavras sem perder <em>. O leitor de tela ouve uma
        cópia inteira em .sr-only; as palavras soltas ficam aria-hidden. O
        espaço rígido (&nbsp;) não é ponto de quebra. */
-    var envolverPalavras = function (el, modo) {
+    var envolverPalavras = function (el) {
       var copia = document.createElement('span');
       copia.className = 'sr-only';
       copia.textContent = el.textContent.replace(/\s+/g, ' ').trim();
@@ -904,17 +904,12 @@
             if (!parte) return;
             if (/^[ \t\r\n]+$/.test(parte)) { destino.appendChild(document.createTextNode(' ')); return; }
             var palavra = document.createElement('span');
-            if (modo === 'split') {
-              var dentro = document.createElement('span');
-              palavra.className = 'sw';
-              dentro.className = 'sw-i';
-              dentro.style.setProperty('--w', String(n));
-              dentro.textContent = parte;
-              palavra.appendChild(dentro);
-            } else {
-              palavra.className = 'sc';
-              palavra.textContent = parte;
-            }
+            var dentro = document.createElement('span');
+            palavra.className = 'sw';
+            dentro.className = 'sw-i';
+            dentro.style.setProperty('--w', String(n));
+            dentro.textContent = parte;
+            palavra.appendChild(dentro);
             n++;
             destino.appendChild(palavra);
           });
@@ -926,12 +921,7 @@
       el.appendChild(visual);
     };
 
-    cada('[data-split]', function (el) { envolverPalavras(el, 'split'); });
-    var acesos = [];
-    cada('[data-scrub]', function (el) {
-      envolverPalavras(el, 'scrub');
-      acesos.push({ el: el, palavras: el.querySelectorAll('.sc') });
-    });
+    cada('[data-split]', function (el) { envolverPalavras(el); });
 
     /* Ordem de entrada dos filhos; a âncora antiga não conta. */
     cada('[data-stagger]', function (el) {
@@ -990,15 +980,6 @@
         if (!largo) { el.style.removeProperty('--py'); return; }
         var fator = parseFloat(el.getAttribute('data-paralaxe')) || 0;
         el.style.setProperty('--py', (Math.min(y, 1100) * fator).toFixed(1) + 'px');
-      });
-
-      /* Frase do método: acende do topo da tela (85%) até o meio (35%). */
-      acesos.forEach(function (item) {
-        var r = item.el.getBoundingClientRect();
-        var p = limitar((vh * 0.85 - r.top) / (vh * 0.5 + r.height * 0.5));
-        var total = item.palavras.length;
-        var acesas = Math.round(p * total);
-        Array.prototype.forEach.call(item.palavras, function (w, i) { w.classList.toggle('on', i < acesas); });
       });
 
       /* Trajetória: o fio cresce e os marcos acendem na passagem. */

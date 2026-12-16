@@ -1,5 +1,11 @@
 # Estado técnico — advocacia-lassen
 
+## 15/12/2026 — "no Costeira" no ar e redesenho em prévia (PR #3)
+- PR #2 publicado: o bairro é masculino, "no Costeira", em todas as páginas.
+- PR #3 (branch design-costeira), aguardando aprovação do dono: camada final "DESIGN (12/2026, segunda rodada)" em assets/site.css, efeito de texto por rolagem removido do site.js, ?v=desenho-2026-12.
+- Conferido: 34 páginas em 1440 e 375 sem erro nem estouro; capturas de 390 a 1920. validar.mjs: 68 erros e 41 avisos, iguais aos anteriores (frase "atendimento 24h", decisão do dono).
+- Próximo: aprovado, mesclar o PR #3 (publica na hora) e conferir no ar.
+
 ## 07/12/2026 — páginas de anúncio Família, Criminal, Consumidor, Imóveis e Empresarial (local, sem commit)
 
 - Verba do Google Ads pausada a pedido do dono (07/12): primeiro montar as páginas, depois religar.
