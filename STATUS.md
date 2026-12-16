@@ -1,6 +1,14 @@
 # Estado técnico — advocacia-lassen
 
-## 16/12/2026 — novo desenho comercial em azul (branch design-comercial, aguardando aprovação)
+## 16/12/2026 — desenho "Araucária na névoa" (branch design-araucaria, aguardando aprovação)
+- Pedido do dono: o azul passava imagem de site barato. Nova direção: fotografia de araucárias na névoa, verde-pinho e tinta, Hedvig Letters Serif nos títulos e Instrument Sans no texto. 34 páginas.
+- Home: capa fotográfica, escritório logo depois da capa, lista de áreas com foto ao passar o mouse. Aviso de cookies à direita, para não cobrir o botão principal.
+- Textos, URLs, JSON-LD, eventos e consentimento preservados. Favicons e imagem de compartilhamento refeitos.
+- Fotos com licença aberta (Andre Nogueira Thomas, CC BY-SA 4.0; Giuliano Maiolini, CC BY 2.0). O crédito no rodapé é obrigatório. Não afirmar que foram tiradas em Araucária.
+- Verificado: 34 páginas em 1440 e 375 sem erro, link quebrado ou rolagem lateral; home de 375 a 1920; menu, triagem, cookies, diálogo do WhatsApp, teclado e movimento reduzido; `validar.mjs` com 0 erros.
+- Reverter depois de publicar: `git revert -m 1` do merge (anterior 8ccc3cf).
+
+## 16/12/2026 — novo desenho comercial em azul (PR #4, main 8ccc3cf, publicado)
 - `assets/site.css` reescrito: marinho, azul e azul-claro, fonte Archivo, capa com os dois advogados, rodapé novo. 34 páginas.
 - Textos, URLs, JSON-LD, eventos e regras de consentimento preservados. Imagem de compartilhamento e favicons refeitos.
 - Verificado: 34 páginas em 1440 e 375, estados da home em 820, 1024 e 1280, teclado, movimento reduzido e `validar.mjs` com 0 erros.
