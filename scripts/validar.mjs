@@ -226,6 +226,7 @@ for (const f of files) {
     [/7\s*dias\s*por\s*semana/i, 'urgência 7 dias'],
     [/08h\s*(às|as)\s*18h/i, 'horário 08h-18h'],
     [/Curitiba/i, 'Curitiba como localização'],
+    [/Capela\W+Velha|Avestruz/i, 'endereço desativado (Capela Velha)'],
     [/B\.?\s?F\.?\s?B\.?/, 'iniciais B.F.B.'],
     [/★|⭐|nota\s*5[,.]0|5\s*estrelas/i, 'estrelas fixas / nota 5'],
     [/perfil\s+verificado/i, '"perfil verificado"'],

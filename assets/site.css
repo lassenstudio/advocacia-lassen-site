@@ -2754,3 +2754,171 @@ main > section:not(.capa):not(.google-faixa){content-visibility:auto;contain-int
 .capa-aniversario small { color: #d8c5a1; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; }
 
 .note-cover-photo { display: block; width: calc(100% - 16px); height: auto; margin: 8px 8px 0; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .65rem; background: #e7e3db; }
+
+/* =========================================================================
+   TOPO E MOVIMENTO (15/12/2026)
+   Barra cheia com a marca no eixo do conteúdo, capa com uma frase principal e
+   os dois retratos na mesma linha, e movimento mais curto. Vale por último.
+   ========================================================================= */
+:root { --ouro: #d9bd76; --ouro-vivo: #e6ca82; }
+
+/* --- Cabeçalho --- */
+.site-header::before { background: rgba(11, 11, 11, .88); border-bottom-color: rgba(255, 255, 255, .09); }
+.site-header.is-scrolled::before { border-bottom-color: rgba(255, 255, 255, .14); }
+.brand { transform: none; gap: .8rem; }
+.brand img { width: 42px; height: 42px; box-shadow: 0 0 0 1px rgba(217, 189, 118, .5); transition: box-shadow .3s; }
+.brand:hover img { box-shadow: 0 0 0 2px var(--ouro); }
+.brand > span { display: grid; gap: .28rem; }
+.brand-name { font-size: .98rem; line-height: 1; letter-spacing: .13em; }
+.brand-sub { margin: 0; line-height: 1; white-space: nowrap; letter-spacing: .115em; color: rgba(255, 255, 255, .62); }
+.site-header .btn--gold { background: transparent; border-color: var(--ouro); color: var(--ouro-vivo); }
+.site-header .btn--gold:hover { background: var(--ouro); border-color: var(--ouro); color: #0b0b0b; }
+
+@media (min-width: 1200px) {
+  .nav { gap: 2.1rem; margin-left: auto; margin-right: .75rem; }
+  .nav > a, .nav-drop > a {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+    font-size: .95rem; font-weight: 500; letter-spacing: 0; text-transform: none;
+    color: rgba(244, 240, 230, .82);
+  }
+  .nav > a::before, .nav-drop > a::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px;
+    background: var(--ouro); transform: scaleX(0); transform-origin: right;
+    transition: transform .35s var(--mov-saida);
+  }
+  .nav > a:hover::before, .nav > a:focus-visible::before, .nav > a[aria-current]::before,
+  .nav-drop:hover > a::before, .nav-drop:focus-within > a::before { transform: scaleX(1); transform-origin: left; }
+  .nav-drop > a::after { transition: transform .3s var(--mov-saida); }
+  .nav-drop:hover > a::after, .nav-drop:focus-within > a::after { transform: translateY(.05em) rotate(225deg); }
+  .nav-drop-menu { border-radius: 10px; top: calc(100% + .5rem); }
+  .nav .nav-drop-menu a { border-radius: 6px; }
+  .nav .nav-drop-menu li { margin: 0; }
+  .nav .nav-drop-menu span { font-weight: 400; }
+  /* Ao abrir fica visível na hora, para o Tab entrar no submenu. */
+  .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu { transition: opacity .25s, transform .25s, visibility 0s; }
+}
+/* O menu vira painel até 1199px; o submenu precisa acompanhar o mesmo corte. */
+@media (max-width: 1199px) {
+  .nav-drop { display: block; }
+  .nav-drop > a { display: block; }
+  .nav-drop > a::after { display: none; }
+  .nav-drop .nav-drop-menu, .nav-drop:hover .nav-drop-menu, .nav-drop:focus-within .nav-drop-menu {
+    position: static; transform: none; opacity: 1; visibility: inherit; width: auto;
+    background: none; border: 0; border-left: 1px solid rgba(217, 189, 118, .35); border-radius: 0;
+    box-shadow: none; padding: .2rem 0 .2rem 1rem; margin: .75rem 0;
+  }
+  .nav .nav-drop-menu a { padding: .6rem; border-bottom: 0; }
+  .nav-drop-menu span { display: none; }
+}
+@media (max-width: 480px) {
+  .brand { gap: .7rem; }
+  .brand img { width: 38px; height: 38px; }
+  .brand-name { font-size: .9rem; letter-spacing: .1em; }
+  .brand-sub { font-size: .6rem; letter-spacing: .05em; }
+}
+
+/* --- Capa da home --- */
+.capa { padding-top: calc(var(--nav-h) + clamp(4.5rem, 7vw, 6rem)); padding-bottom: clamp(3rem, 5vw, 4.5rem); background: var(--ink); min-height: min(100svh, 56rem); }
+.capa::before { right: -12%; top: 4%; width: 52vw; height: 52vw; background: radial-gradient(closest-side, rgba(201, 161, 74, .11), transparent); z-index: -1; }
+@media (min-width: 901px) { .capa-grade { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); } }
+/* Folga para acentos e descendentes: a máscara da entrada não corta letra. */
+.cl { padding: .12em .12em .24em 0; margin: -.12em 0 -.24em; }
+.capa-titulo { font-size: clamp(2.7rem, 5.5vw, 5rem); line-height: 1.04; margin-bottom: 1.5rem; }
+.capa .cl--ouro span, .area-capa .cl--ouro span { background: none; color: var(--ouro); }
+.capa .cl--suave { font-size: .4em; line-height: 1.3; letter-spacing: -.01em; }
+.capa .cl--ouro + .cl--suave { margin-top: .75em; }
+.capa .cl--suave > span { font-weight: 400; color: rgba(244, 240, 230, .86); }
+.capa-lead { font-size: clamp(1.02rem, 1.2vw, 1.12rem); }
+.capa .btn--gold, .area-capa .btn--gold, .google-faixa .btn--gold { background: var(--ouro); border-color: var(--ouro); }
+.capa .btn--gold:hover, .area-capa .btn--gold:hover, .google-faixa .btn--gold:hover { background: #ecd69b; border-color: #ecd69b; }
+.capa-horario { font-size: .88rem; color: rgba(244, 240, 230, .66); max-width: 34rem; }
+
+/* Retratos: uma peça só, mesma linha de base, fundo quente no lugar do branco.
+   O multiply tinge apenas o fundo claro da foto; a fotografia não muda. */
+.capa-retratos { gap: 0; max-width: 540px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(217, 189, 118, .34); background: #16130f; }
+.capa-retrato, .capa-retrato:first-child { margin: 0; transform: none; position: relative; }
+.capa-retrato + .capa-retrato { border-left: 1px solid rgba(217, 189, 118, .34); }
+.capa-retrato picture { aspect-ratio: 3 / 4.2; padding: 0; border-radius: 0; box-shadow: none; background: linear-gradient(180deg, #e6dcc8, #c9b898); }
+.capa-retrato picture img { border-radius: 0; mix-blend-mode: multiply; object-position: 50% 0; scale: 1.06; translate: 0 var(--py, 0px); transform-origin: 50% 100%; }
+.capa-retrato:first-child picture { padding-top: 14%; }
+.capa-retrato figcaption { position: absolute; inset: auto 0 0; padding: 4.5rem 1.15rem 1.1rem; background: linear-gradient(transparent, rgba(11, 11, 11, .9) 62%); }
+.capa-retrato .p-name { margin: 0; font-size: 1.22rem; }
+.capa-retrato .p-oab { font-size: .72rem; letter-spacing: .1em; }
+.capa-aniversario { justify-self: stretch; justify-content: center; border: 0; border-top: 1px solid rgba(217, 189, 118, .34); border-radius: 0; box-shadow: none; padding: .8rem 1rem; }
+.capa-aniversario strong { font-size: 2.1rem; line-height: 1; }
+.capa-aniversario small { font-size: .75rem; letter-spacing: .04em; text-transform: none; }
+
+/* --- Capa das páginas internas --- */
+.area-capa { background: var(--ink); padding-top: calc(var(--nav-h) + clamp(4.25rem, 6vw, 5.25rem)); }
+.area-titulo { line-height: 1.06; }
+.page-head { padding-top: calc(var(--nav-h) + clamp(4.25rem, 6vw, 5.25rem)); }
+.area-quem { border-radius: 14px; }
+.area-quem-fotos picture { padding: 0; border-radius: 8px; overflow: hidden; background: linear-gradient(180deg, #e6dcc8, #c9b898); }
+.area-quem-fotos img { border-radius: 0; mix-blend-mode: multiply; }
+
+/* --- Ênfases: cor cheia. O dourado recortado no texto sumia enquanto as
+   palavras dos títulos se moviam. --- */
+.frentes-titulo em, .google-faixa h2 em { background: none; padding-right: .04em; }
+.frentes-titulo em { color: #7a5f22; }
+.google-faixa h2 em { color: var(--ouro); }
+
+@media (max-width: 900px) {
+  .capa-grade { gap: 2.25rem; }
+  .capa .hero-people { display: none; }
+  .capa-retratos { max-width: none; }
+  .capa-retrato picture { aspect-ratio: 4 / 5; }
+  .capa-retrato figcaption { padding: 3.5rem .85rem .85rem; }
+  .capa-retrato .p-name { font-size: 1.08rem; }
+}
+@media (max-width: 700px) {
+  .capa { padding-top: calc(var(--nav-h) + 4.1rem); }
+  .capa-titulo { font-size: clamp(2.5rem, 11.6vw, 3.4rem); line-height: 1.04; margin-bottom: 1.1rem; }
+  .capa .cl--suave { font-size: .5em; }
+  .capa-lead { font-size: 1.02rem; margin-bottom: 1.4rem; }
+}
+
+/* --- Movimento --- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: cabecalho; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+  .mov [data-split].is-visible .sw-i { animation-duration: .7s; animation-delay: calc(var(--w, 0) * 32ms); }
+  .mov [data-revela].is-visible { animation-duration: .7s; }
+  .mov [data-stagger].is-visible > * { animation-duration: .65s; animation-delay: calc(var(--i, 0) * 60ms); }
+
+  .capa-sobre { animation-duration: .6s; }
+  .cl > span { animation-duration: .85s; }
+  .cl:nth-child(1) > span { animation-delay: .05s; }
+  .cl:nth-child(2) > span { animation-delay: .14s; }
+  .cl:nth-child(3) > span { animation-delay: .26s; }
+  .capa-lead { animation-duration: .65s; animation-delay: .34s; }
+  .capa-acoes { animation-duration: .65s; animation-delay: .42s; }
+  .capa-horario { animation-duration: .65s; animation-delay: .5s; }
+  /* A moldura abre uma vez; o retrato assenta dentro dela. */
+  .capa-retratos { animation: capa-cortina 1s var(--mov-cortar) .1s backwards; }
+  .capa-retrato picture { animation: none; }
+  .capa-retrato img, .capa-retrato + .capa-retrato img { animation-duration: 1.5s; animation-delay: .1s; }
+  .capa-retrato figcaption { animation-duration: .6s; animation-delay: .8s; }
+
+  @media (max-width: 1199px) {
+    .nav[data-open="true"] > * { animation: hero-rise .45s var(--mov-saida) backwards; }
+    .nav[data-open="true"] > :nth-child(2) { animation-delay: .05s; }
+    .nav[data-open="true"] > :nth-child(3) { animation-delay: .1s; }
+    .nav[data-open="true"] > :nth-child(n+4) { animation-delay: .15s; }
+  }
+
+  /* Fio de progresso sob o cabeçalho; as Notas já têm o delas. */
+  @supports (animation-timeline: scroll()) {
+    body:not([data-pagina="nota"]) .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+      background: var(--ouro); transform: scaleX(0); transform-origin: left;
+      animation: progresso-leitura linear both; animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* --- Alvos de toque no celular (trilha e preferências de cookies) --- */
+@media (max-width: 900px) {
+  .breadcrumbs a, .site-footer .link-btn { display: inline-flex; align-items: center; min-height: 32px; }
+}

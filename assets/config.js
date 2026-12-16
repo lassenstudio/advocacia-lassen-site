@@ -55,12 +55,11 @@ window.LASSEN = {
     }
   ],
 
-  // A primeira da lista é a sede e é ela que o site coloca em primeiro plano.
-  // A ordem aqui espelha a ordem usada no HTML — ao inverter, inverta nos dois.
+  // Endereço único do escritório desde 15/12/2026.
   unidades: [
     {
       id: 'costeira',
-      nome: 'Unidade Costeira',
+      nome: 'Escritório na Costeira',
       sede: true,
       endereco: 'Rua Manoel Ribas, 3416',
       bairro: 'Costeira',
@@ -79,21 +78,6 @@ window.LASSEN = {
       // CTs6b-Gx3TVKEBM é base64url de um protobuf cujo primeiro campo é o
       // cid 5347423888633444923 em 64 bits little-endian.
       googleAvaliacao: 'https://g.page/r/CTs6b-Gx3TVKEBM/review'
-    },
-    {
-      id: 'capela-velha',
-      nome: 'Unidade Capela Velha',
-      sede: false,
-      endereco: 'Rua Avestruz, 30, Piso Superior',
-      bairro: 'Capela Velha',
-      cidade: 'Araucária',
-      estado: 'PR',
-      rota: 'https://www.google.com/maps/dir/?api=1&destination=Rua+Avestruz%2C+30+-+Capela+Velha%2C+Arauc%C3%A1ria+-+PR',
-      // PENDENTE: o perfil público próprio desta unidade no Google ainda não
-      // foi fornecido. Enquanto "googlePendente" for true o site exibe apenas
-      // "Traçar rota" — nunca o perfil da sede no lugar do desta unidade.
-      google: null,
-      googlePendente: true
     }
   ],
 

@@ -491,14 +491,9 @@ resolvidas, o site funciona — nenhum placeholder aparece para o público.
   que é o comportamento normal de alteração em ficha validada. Conferir a
   ficha pública depois; se em alguns dias continuarem pendentes, reenviar.
   Detalhe na seção Perfil da Empresa no Google.
-- **Perfil público da Unidade Capela Velha.** O cartão dessa unidade exibe
-  apenas "Traçar rota", e continua assim. Em 14/08/2026 o painel do Perfil
-  da Empresa (`business.google.com/locations`, na conta do escritório) foi
-  aberto e lista **uma empresa só**: a sede, na Rua Manoel Ribas, 3416 -
-  Costeira, validada, código de estabelecimento `07385559341019191327`. Não
-  existe ficha própria da Capela Velha para vincular — não é falta de
-  informação, é ausência do perfil. Enquanto for assim, o perfil da sede não
-  pode ser usado como se fosse o dela.
+- **Endereço único desde 15/12/2026.** A unidade Capela Velha foi desativada
+  e saiu de todas as páginas, dos dados para o Google e da triagem. O
+  escritório atende na sede, Rua Manoel Ribas, 3416, Costeira.
 - **As cópias antigas no Netlify: redirecionadas em 15/08/2026.** Eram
   **duas**, as duas no time `advlassen` da conta `advlassen@gmail.com`
   (login pelo Google):

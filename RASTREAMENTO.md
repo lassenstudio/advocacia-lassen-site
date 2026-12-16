@@ -63,8 +63,8 @@ como aparece na tela; no Hub, o slug). Páginas de tema herdam a área:
 prisão em flagrante → criminal; pensão alimentícia e união estável →
 familia-sucessoes; rescisão indireta → trabalhista.
 
-`unidade`: `costeira`, `capela-velha` (pelo link de rota/Google) ou, na
-triagem, `costeira`, `capela-velha`, `digital`.
+`unidade`: `costeira` (pelo link de rota/Google) ou, na
+triagem, `costeira`, `digital`.
 
 ## 3. Origem do contato (UTM e "Ref")
 
@@ -107,7 +107,6 @@ Sempre minúsculas, sem acento, palavras separadas por hífen.
 | Stories | `instagram` | `stories` | tema ou mês (`guarda-2026-11`) |
 | Post/Reels (link na legenda não clica; usar só em link de stories/bio) | `instagram` | `post` | tema |
 | Perfil do Google — Costeira | `google` | `gbp` | `costeira` |
-| Perfil do Google — Capela Velha | `google` | `gbp` | `capela-velha` |
 | Google Ads | `google` | `cpc` | nome da campanha |
 | Meta Ads | `instagram` ou `facebook` | `paid` | nome da campanha |
 | Status do WhatsApp | `whatsapp` | `status` | tema |
@@ -117,7 +116,6 @@ Sempre minúsculas, sem acento, palavras separadas por hífen.
 | Bio do Instagram | `https://advocacialassen.com/?utm_source=instagram&utm_medium=bio&utm_campaign=perfil` | `ig-bio` |
 | Stories (exemplo) | `https://advocacialassen.com/?utm_source=instagram&utm_medium=stories&utm_campaign=guarda-2026-11` | `ig-stories` |
 | GBP Costeira (campo "Site") | `https://advocacialassen.com/?utm_source=google&utm_medium=gbp&utm_campaign=costeira` | `gbp-costeira` |
-| GBP Capela Velha (campo "Site") | `https://advocacialassen.com/?utm_source=google&utm_medium=gbp&utm_campaign=capela-velha` | `gbp-capela-velha` |
 | Google Ads (exemplo) | URL final da página + sufixo abaixo | `g-ads-trabalhista-araucaria` |
 | Meta Ads (exemplo) | `https://advocacialassen.com/advogado-familia-araucaria?utm_source=instagram&utm_medium=paid&utm_campaign=familia-2026-11` | `ig-ads-familia-2026-11` |
 
@@ -148,7 +146,7 @@ Só eventos marcados "Hub" na tabela da seção 2, e só com aceite. Envio por
 POST <LASSENHUB_TRACK_URL>
 Content-Type: text/plain;charset=UTF-8
 
-{"site_id":"advocacialassen","event":"triage_completed","page_path":"/","area":"familia-sucessoes","unidade":"capela-velha","step":null,"utm_source":"google","utm_medium":"gbp","utm_campaign":"capela-velha","ref":"gbp-capela-velha","timestamp":"2026-11-10T21:22:41.193Z"}
+{"site_id":"advocacialassen","event":"triage_completed","page_path":"/","area":"familia-sucessoes","unidade":"costeira","step":null,"utm_source":"google","utm_medium":"gbp","utm_campaign":"costeira","ref":"gbp-costeira","timestamp":"2026-11-10T21:22:41.193Z"}
 ```
 
 O corpo é JSON, mas vai como `text/plain`: é o único tipo que o sendBeacon
@@ -161,7 +159,7 @@ como texto e fazer `JSON.parse`.
 | `event` | string | `whatsapp_click`, `phone_click`, `triage_started`, `triage_step`, `triage_completed`, `route_click`, `google_reviews_click`, `legal_note_read` |
 | `page_path` | string | caminho, sem query string (ex.: `/advogado-criminal-araucaria`) |
 | `area` | string \| null | slug da seção 2 ou `nao-sei` |
-| `unidade` | string \| null | `costeira`, `capela-velha`, `digital` |
+| `unidade` | string \| null | `costeira`, `digital` |
 | `step` | number \| null | 1–5, só em `triage_step` (acrescentado ao contrato: sem ele o evento não diz nada) |
 | `utm_source`, `utm_medium`, `utm_campaign` | string \| null | já normalizados, até 60 caracteres |
 | `ref` | string | mesmo código da mensagem do WhatsApp (`site` quando sem UTM) |
