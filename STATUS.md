@@ -1,5 +1,12 @@
 # Estado técnico — advocacia-lassen
 
+## 16/12/2026 — novo desenho comercial em azul (branch design-comercial, aguardando aprovação)
+- `assets/site.css` reescrito: marinho, azul e azul-claro, fonte Archivo, capa com os dois advogados, rodapé novo. 34 páginas.
+- Textos, URLs, JSON-LD, eventos e regras de consentimento preservados. Imagem de compartilhamento e favicons refeitos.
+- Verificado: 34 páginas em 1440 e 375, estados da home em 820, 1024 e 1280, teclado, movimento reduzido e `validar.mjs` com 0 erros.
+- Frase "24h" retirada e no ar (main f3851cb). Substitui a pendência registrada em 15/12.
+- Reverter depois de publicar: `git revert -m 1` do merge.
+
 ## 15/12/2026 — "no Costeira" no ar e redesenho publicado (PR #3, main e4c37d8)
 - PR #2 publicado: o bairro é masculino, "no Costeira", em todas as páginas.
 - PR #3 (branch design-costeira), aprovado pelo dono e publicado: camada final "DESIGN (12/2026, segunda rodada)" em assets/site.css, efeito de texto por rolagem removido do site.js, ?v=desenho-2026-12.

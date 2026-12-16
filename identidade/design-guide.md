@@ -6,47 +6,40 @@
 
 ---
 
+> Desenho comercial em azul, de 16/12/2026. O anterior (preto, marfim e dourado, com
+> fontes serifadas) foi rejeitado pelo escritório e não deve voltar.
+
 ## Cores
 
-- **Fundo principal:** preto tinta `#0b0b0b` (variações `#0f0f0f` e `#151515` para cards e camadas)
-
-- **Cor de destaque / CTA:** dourado `#cda851`; no hover, dourado claro `#e6ca82`. Sobre fundo claro, o dourado de texto é o escuro `#7d6119` (o `#cda851` não passa no contraste em marfim)
-
-- **Texto principal:** marfim `#f0eee8` no fundo preto (secundário em 70% de opacidade); preto `#0b0b0b` nas faixas claras
-
-- **Fundo alternativo / cards:** marfim `#f0eee8` e papel `#e7e3db` nas faixas claras; faixa dourada `#cda851` com texto preto para destaques
-
-- **Cor proibida:** não definida pelo escritório `[confirmar]`. Na prática a marca vive só de preto, marfim e dourado; o verde do WhatsApp aparece apenas no botão flutuante do WhatsApp
+- **Marinho** `#13274a`: títulos, rodapé, capas internas (variação `#1c3560` em camadas)
+- **Azul** `#1b4a8a`: links, seção de contato, destaques
+- **Azul camisa** `#cfe0f2` (variação `#b3cde9`): faixas, caixas de apoio e fundo dos retratos
+- **Névoa** `#f1f5fa` e branco: fundos de leitura
+- **Texto:** `#42506a` sobre claro, `#c3d1e4` sobre marinho
+- **Verde:** só em botão que abre conversa, `#0f7548` no claro e `#3ecb84` no escuro
 
 ---
 
 ## Tipografia
 
-- **Títulos e destaques:** Fraunces (serifada variável, com itálico). Reserva: Georgia
-
-- **Corpo, subtítulos e botões:** Geist (sem serifa variável). Reserva: Arial. Rótulos e botões em caixa alta, peso 600, espaçamento largo (.06em a .22em)
-
-- **Peso do título:** leve, entre 360 e 380 (o hero da home usa 360, com espaçamento negativo de -.026em). Itálico da Fraunces para a palavra de ênfase dentro do título
-
-As duas fontes são livres (SIL OFL) e ficam auto-hospedadas em `assets/fonts/` no site.
+- **Archivo** variável em tudo (SIL OFL, `assets/fonts/archivo-latin.woff2`). Reserva: Arial
+- Títulos com peso alto e largura até 112%; texto em peso normal, mínimo de 16px
+- Sem caixa alta em rótulos e sem palavra do título em outra cor ou itálico
 
 ---
 
 ## Estilo geral
 
-Editorial escuro e sóbrio: muito preto, títulos serifados grandes e leves, linhas finas
-douradas como fio condutor, faixas alternando escuro, marfim e dourado. Tom de escritório
-tradicional com acabamento atual — nada de gradiente chamativo, ilustração ou ícone colorido.
-Fotos reais dos advogados, nunca banco de imagem.
+Escritório comercial, direto e claro. Os retratos reais dos advogados são o elemento principal.
+Nada de gradiente decorativo, sombra em todo cartão ou seta em link.
 
----
+## Regras de uso (UI/UX)
 
-## Elementos-chave
-
-- Bordas: fio de 1px, branco a 14% no escuro (8% para divisórias suaves); dourado no topo de cards de destaque
-- Border-radius dos cards: 2px — praticamente reto. Só avatares, selos e o botão flutuante são redondos
-- Botões: retos, altura mínima 48px, texto em caixa alta. Primário dourado com texto preto; secundário só com contorno fino; versão preta sobre a faixa dourada
-- Sombras: quase nenhuma. Só em elementos flutuantes (WhatsApp, banner de cookies) e no hover dos cards de notas, sempre preta e difusa
+- Contraste mínimo de 4,5:1 e foco de teclado visível, com 3px
+- Botões e links de ação com pelo menos 44px de altura
+- Uma ação principal por tela: conversar. Ligar vem como secundária
+- Cantos de 6px; retratos e faixas em bloco reto
+- Movimento: uma entrada na capa e respostas a ações (menu, perguntas, triagem). Tudo respeita a preferência de movimento reduzido
 
 ---
 
@@ -63,8 +56,8 @@ Fotos reais dos advogados, nunca banco de imagem.
 
 ## Logo
 
-- **Arquivo:** `assets/marca-al-192.png` (monograma AL, 192px)
-- **Versão pra fundo escuro:** o próprio `marca-al-192.png` (traço claro, feito para o cabeçalho preto). Versão pra fundo claro e arquivo vetorial (SVG) `[confirmar]`
+- **Arquivo:** `assets/marca-azul-96.png` (monograma AL marinho, para fundo claro)
+- **Versão pra fundo escuro:** `assets/marca-branca-192.png`. Arquivo vetorial (SVG) `[confirmar]`
 - **Onde usar:** slide final do carrossel (CTA), header de propostas, slides de apresentação
 - **Tamanho sugerido:** largura entre 120-200px nos HTMLs (o PNG atual tem 192px; acima disso perde nitidez)
 
