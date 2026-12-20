@@ -791,3 +791,50 @@ main > .cidade { --bg: #111111; --fg: #fafafa; --texto: #b3b3b3; --link: #fff; -
   .cookie-banner .btn-row, .cookie-banner [class*="acoes"] { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .75rem; }
   .cookie-banner .btn { min-height: 44px; width: 100%; margin: 0; }
 }
+
+/* --- Refino da home (20/12/2026) ----------------------------------------- */
+/* Menu centralizado entre a marca e o WhatsApp no computador. */
+@media (min-width: 1200px) {
+  .site-header > .wrap { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .brand { margin-right: 0; justify-self: start; }
+  .nav { justify-self: center; }
+  .nav-actions { justify-self: end; }
+}
+/* Sem a foto noturna esverdeada ao passar o mouse nas áreas. */
+.frente::before { display: none; }
+@media (hover: hover) { .frente:not(.frente--ajuda):hover { padding-left: clamp(1.25rem, 2.6vw, 2.25rem); --fg: #fafafa; --link: #fafafa; color: inherit; } }
+.frente-temas .chip { background: none; }
+/* Capa sem foto de araucária: luz suave sobre a grade. */
+.capa-foto { background:
+  radial-gradient(60% 55% at 78% 30%, rgb(255 255 255 / .09), transparent 70%),
+  radial-gradient(45% 40% at 12% 85%, rgb(255 255 255 / .05), transparent 70%),
+  #0a0a0a; }
+.capa-foto picture { display: none; }
+/* Fotos dos advogados em cor, sobre fundo claro de estúdio. */
+.advogado-foto { background: linear-gradient(180deg, #e6e6e6, #b9b9b9); }
+.advogado-foto img, .area-quem-fotos img { filter: none; }
+.area-quem-fotos picture { background: linear-gradient(180deg, #e6e6e6, #b9b9b9); }
+/* Fotos aparecem mais cedo e mais rápido, com um leve esmaecer. */
+@media (prefers-reduced-motion: no-preference) {
+  .mov .equipe-grade .advogado-foto { transition: clip-path .75s var(--saida) calc(var(--i, 0) * .1s), opacity .6s calc(var(--i, 0) * .1s); }
+  .mov .equipe-grade:not(.is-visible) .advogado-foto { clip-path: inset(30% 0 0 0); opacity: 0; }
+  .mov .equipe-grade .advogado-foto img { transition: transform .9s var(--saida) calc(var(--i, 0) * .1s); }
+  .mov .equipe-grade:not(.is-visible) .advogado-foto img { transform: translateY(4%); }
+}
+/* Trajetória em cartões: ano grande, linha visível, ano atual destacado. */
+.trajeto-lista { gap: .75rem; padding-top: 0; }
+.trajeto-lista::before, .trajeto-lista::after { display: none; }
+.trajeto-lista li { padding: 1.4rem 1.25rem 1.3rem; background: #111111; border: 1px solid #222222; border-radius: var(--r); border-top: 2px solid #3a3a3a; transition: border-color .3s; }
+.trajeto-lista li::before { display: none; }
+.trajeto-lista li:hover { border-color: #4a4a4a; border-top-color: #fafafa; }
+.trajeto-lista li:last-child { background: #161616; border-top-color: #fafafa; }
+.trajeto-ano { color: #fafafa; margin-bottom: .5rem; }
+.trajeto-marco { display: block; color: #9a9a9a; font-size: .95rem; }
+.trajeto-lista li:last-child .trajeto-marco { color: #d4d4d4; }
+@media (max-width: 720px) { .trajeto-lista li { min-width: 10.5rem; padding: 1.1rem 1rem; } }
+/* Fotos das notas em cor natural. */
+.note-cover-photo, .note-cover img, .nota-capa img, [class*="note"] img { filter: none; }
+.note-card .note-cover-photo, .note-card:hover .note-cover-photo { filter: none; }
+/* Método sem a paisagem esverdeada: fundo escuro com luz suave. */
+main > #metodo, main > #metodo:is(*) { min-height: 0; padding-top: clamp(4.5rem, 9vw, 7.5rem); animation: none !important;
+  background: radial-gradient(55% 70% at 85% 0%, rgb(255 255 255 / .07), transparent 70%), #0d0d0d; border-top: 1px solid #1f1f1f; }
