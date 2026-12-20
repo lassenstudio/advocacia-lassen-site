@@ -838,3 +838,7 @@ main > .cidade { --bg: #111111; --fg: #fafafa; --texto: #b3b3b3; --link: #fff; -
 /* Método sem a paisagem esverdeada: fundo escuro com luz suave. */
 main > #metodo, main > #metodo:is(*) { min-height: 0; padding-top: clamp(4.5rem, 9vw, 7.5rem); animation: none !important;
   background: radial-gradient(55% 70% at 85% 0%, rgb(255 255 255 / .07), transparent 70%), #0d0d0d; border-top: 1px solid #1f1f1f; }
+/* Auditoria 20/12/2026: rótulo legível no fundo escuro e trilha com alvo de toque de 24px+. */
+.c-label { color: #fafafa; }
+.breadcrumbs a { display: inline-block; padding-block: .3rem; }
+.footer-horario { margin: .5rem 0 .75rem; color: #9a9a9a; }
