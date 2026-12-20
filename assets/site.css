@@ -742,3 +742,46 @@ main > .cidade { --bg: #111111; --fg: #fafafa; --texto: #b3b3b3; --link: #fff; -
 .area-quem-fotos li { background: none; }
 .area-quem-fotos picture { background: linear-gradient(180deg, #9e9e9e, #4a4a4a); }
 .area-quem-fotos img { filter: grayscale(1) contrast(1.05); }
+
+/* Home mais curta no celular (dezembro de 2026) */
+@media (max-width: 720px) {
+  :root { --sec: 3.5rem; }
+  .secao-titulo, .frentes-titulo, .manifesto-titulo, .equipe-titulo, .notas-titulo, .faq-titulo, .conversa-titulo { font-size: 2rem; }
+  .frentes-topo, .equipe-topo { margin-bottom: 1.5rem; }
+  .frente { padding: 1.1rem 1.15rem; margin-bottom: .6rem; gap: .35rem; }
+  .frente h3 { font-size: 1.4rem; }
+  .frente-texto p { margin-bottom: .5rem; font-size: 1rem; }
+  .frente-temas { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: 0; font-size: .95rem; }
+  .frentes-mais { margin-top: 1.25rem; }
+  .frentes-chips { display: flex; flex-wrap: nowrap; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); }
+  .frentes-chips li { flex: none; }
+
+  .equipe-grade { gap: 1rem; }
+  .advogado { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: start; }
+  .advogado-foto img { aspect-ratio: 4/5; }
+  .advogado-corpo h3 { font-size: 1.35rem; }
+  .advogado-corpo p { font-size: .95rem; margin-bottom: .6rem; }
+  .advogado-cargo { font-size: .85rem; }
+  .trajeto { margin-top: 2rem; }
+  .trajeto-lista { display: flex; gap: 1.5rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) .5rem; }
+  .trajeto-lista li { flex: none; padding: 0; }
+  .trajeto-lista::before, .trajeto-lista li::before, .trajeto::before { display: none; }
+  .trajeto-ano { font-size: 1.5rem; }
+
+  main > #metodo { min-height: 0; padding-top: var(--sec); padding-bottom: var(--sec); }
+  .passos { gap: 1rem; margin-top: 1.5rem; }
+  .cidade .passo h3 { font-size: 1.2rem; }
+  .cidade-acoes { margin-top: 1.5rem; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+  .footer-list a { font-size: .95rem; }
+  .footer-list li { margin-bottom: .1rem; }
+}
+@media (max-width: 720px) {
+  .footer-topo { padding-bottom: 2rem; gap: 1.25rem; }
+  .footer-marca { gap: .8rem; }
+  .footer-marca img { width: 56px; height: 56px; }
+  .footer-marca strong { font-size: 2.2rem; }
+  .footer-marca span span { margin-top: .4rem; font-size: 1rem; }
+  .footer-topo .btn-row { display: none; }
+}
