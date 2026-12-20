@@ -56,3 +56,6 @@
 .alerta-entendi { background: #fafafa; color: #0a0a0a; }
 .alerta-entendi:hover { background: #d4d4d4; }
 .alerta-faixa, [data-pagina="home"] .alerta-faixa { background: #141414; color: #e5e5e5; border-bottom: 1px solid #262626; }
+/* Ao rolar, a faixa some com o cabeçalho rolado: antes ela passava por baixo dele e sobrava só a borda. */
+.alerta-faixa { transition: opacity .2s, visibility .2s; }
+.alerta-faixa.is-rolada { opacity: 0; visibility: hidden; pointer-events: none; }
