@@ -1,5 +1,12 @@
 # Estado técnico — advocacia-lassen
 
+## 21/12/2026 — funil do WhatsApp, 5 páginas novas e capa mais leve (branch funil-paginas-2026-12)
+- WhatsApp: em 17 páginas de tema, todos os botões agora levam a mensagem da própria página (antes só o flutuante e a barra). 15 diálogos ganharam `data-area` para o lead chegar ao Hub com a área certa. 2 links da política passaram a ser medidos.
+- `contato-whatsapp.js`: se o Hub falhar ou demorar mais de 6 s, o visitante segue para o WhatsApp (antes ficava travado no formulário). O lead leva a origem do anúncio guardada na sessão (utm) e a página do contato. Ref continua fora da mensagem (decisão de 09/12). Eventos novos `contato_registrado` e `contato_sem_registro` no GA4.
+- Páginas novas (sitemap, AREA_POR_CAMINHO, chips da home e links das páginas de área): trabalho-sem-carteira, execucao-penal, despejo-e-locacao, contratos-empresariais, nome-negativado (todas -araucaria). Conteúdo informativo com base legal citada, sem promessa de resultado. Gerador em sistema/tmp (scratchpad), molde = horas-extras.
+- Capa: faixa com 5 fatos verificáveis (inclui 5 áreas e 2 advogados OAB/PR). Números de processos ou clientes só com dado confirmado pelo dono. Animação de zoom da foto desligada no celular (atrasava o LCP), retratos com `sizes` corretos para 2 colunas, imagens do alerta com lazy.
+- Verificado: validar.mjs 0 erros/7 avisos (noindex); 39 páginas em 375 sem erro nem rolagem lateral; diálogo testado com Hub fora do ar e com 201 (origem google/cpc preservada entre páginas).
+
 ## 16/12/2026 — desenho "Araucária na névoa" (branch design-araucaria, aguardando aprovação)
 - Pedido do dono: o azul passava imagem de site barato. Nova direção: fotografia de araucárias na névoa, verde-pinho e tinta, Hedvig Letters Serif nos títulos e Instrument Sans no texto. 34 páginas.
 - Home: capa fotográfica, escritório logo depois da capa, lista de áreas com foto ao passar o mouse. Aviso de cookies à direita, para não cobrir o botão principal.

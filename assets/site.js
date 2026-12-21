@@ -38,7 +38,12 @@
     'inventario-araucaria': 'familia-sucessoes',
     'usucapiao-araucaria': 'civel',
     'advogado-civel-araucaria': 'civel',
-    'advogado-empresarial-araucaria': 'empresarial'
+    'advogado-empresarial-araucaria': 'empresarial',
+    'trabalho-sem-carteira-araucaria': 'trabalhista',
+    'execucao-penal-araucaria': 'criminal',
+    'despejo-e-locacao-araucaria': 'civel',
+    'nome-negativado-araucaria': 'civel',
+    'contratos-empresariais-araucaria': 'empresarial'
   };
   var AREA_PAGINA = document.body.getAttribute('data-area') ||
     AREA_POR_CAMINHO[window.location.pathname.replace(/^\/+|\.html$/g, '')] || null;

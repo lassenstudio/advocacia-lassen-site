@@ -26,6 +26,8 @@ Todos recebem automaticamente `page_path` (só o caminho, sem query string) e
 | Evento | Quando | Parâmetros próprios | GA4 | Ads | Meta | Hub |
 |---|---|---|---|---|---|---|
 | `whatsapp_click` | clique em qualquer link do WhatsApp; envio da triagem | `local`, `posicao` | ✔ | conversão | `Contact` | ✔ |
+| `contato_registrado` | formulário do WhatsApp aceito pelo Hub (lead criado) | `area`, `campanha` (slug da página) | ✔ | — | — | — |
+| `contato_sem_registro` | Hub não respondeu em 6 s ou recusou; o visitante segue para o WhatsApp mesmo assim | `area`, `campanha` | ✔ | — | — | — |
 | `phone_click` | clique em `tel:` | `local`, `posicao` | ✔ | conversão | — | ✔ |
 | `route_click` | "Traçar rota" | `local`, `posicao`, `unidade` | ✔ | — | — | ✔ |
 | `google_reviews_click` | "Abrir no Google" / "Avaliar no Google" | `local`, `posicao`, `unidade` | ✔ | — | — | ✔ |
