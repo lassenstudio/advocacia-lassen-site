@@ -27,3 +27,14 @@ favicon.png
 foto_jackson.png
 foto_vitor.png
 logo_al.png
+
+# Imagens de versões anteriores sem referência no HTML, CSS ou JS (21/12/2026):
+# a névoa da capa antiga, as faixas de teste, o logo antigo do rodapé e as
+# cópias JPG do escritório (o site usa AVIF/WebP e o JPG 1448 como reserva).
+faixa-1024.png
+faixa-1440.png
+logo_lassen_footer.png
+assets/fotos/nevoa-*
+assets/fotos/escritorio-1024.jpg
+assets/fotos/escritorio-alta-640.jpg
+assets/fotos/escritorio-alta-860.jpg
