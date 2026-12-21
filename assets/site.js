@@ -496,15 +496,20 @@
       window.setTimeout(function () { abrirBanner(false); }, 800);
       return;
     }
-    var hero = document.querySelector('.hero, .capa');
-    var limite = hero ? Math.round(hero.offsetHeight * 0.6) : 320;
+    // A altura da capa só é medida na primeira rolagem: medir no carregamento
+    // força o navegador a recalcular o layout antes da hora.
+    var limite = null;
     var aoRolar = function () {
+      if (limite === null) {
+        var hero = document.querySelector('.hero, .capa');
+        limite = hero ? Math.round(hero.offsetHeight * 0.6) : 320;
+      }
       if (window.scrollY < limite) return;
       window.removeEventListener('scroll', aoRolar);
       abrirBanner(false);
     };
     window.addEventListener('scroll', aoRolar, { passive: true });
-    aoRolar();                                // página aberta já rolada
+    window.requestAnimationFrame(function () { if (window.scrollY > 0) aoRolar(); });  // página aberta já rolada
   }
 
   if (banner) {
