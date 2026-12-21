@@ -462,9 +462,9 @@
     if (textoBanner) {
       var provedores = ANALYTICS.googleAds && ANALYTICS.metaPixel ? 'Google e da Meta' :
         (ANALYTICS.googleAds ? 'Google' : 'Meta');
-      textoBanner.innerHTML = 'Este site usa métricas de audiência e medição de anúncios do ' +
-        provedores + ', ativadas <strong>somente</strong> se você aceitar. Sem aceite, o Google Ads recebe ' +
-        'apenas avisos anônimos de conversão, sem cookies. Recusar não limita nada no site. Detalhes na <a href="/politica-de-privacidade">Política de Privacidade</a>.';
+      textoBanner.innerHTML = 'Métricas de audiência e de anúncios do ' + provedores +
+        ' só funcionam <strong>se você aceitar</strong>. Sem aceite, o Google Ads recebe apenas avisos ' +
+        'anônimos de conversão, sem cookies, e o site funciona igual. <a href="/politica-de-privacidade">Política de Privacidade</a>.';
     }
     var rotulos = { aceito: 'Aceitar', rejeitado: 'Recusar' };
     Array.prototype.forEach.call(banner.querySelectorAll('[data-consent]'), function (b) {

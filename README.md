@@ -20,12 +20,11 @@ advogado-civel-araucaria.html                 Área — Cível
 advogado-familia-araucaria.html               Área — Família e Sucessões
 advogado-trabalhista-araucaria.html           Área — Trabalhista
 advogado-empresarial-araucaria.html           Área — Empresarial
-prisao-em-flagrante-araucaria.html            Tema — Criminal
-pensao-alimenticia-araucaria.html             Tema — Família e Sucessões
-uniao-estavel-araucaria.html                  Tema — Família e Sucessões
-rescisao-indireta-araucaria.html              Tema — Trabalhista
+*-araucaria.html (sem advogado-)              Temas (27 em 21/12/2026), um por assunto
+advogado-curitiba-e-regiao.html               Região atendida (sede continua em Araucária)
+temas-juridicos.html                          Índice de todos os temas, por área
 notas-juridicas.html                          Listagem das notas
-nota-*.html                                   Notas Jurídicas (6)
+nota-*.html                                   Notas Jurídicas (11 em 21/12/2026)
 politica-de-privacidade.html                  Política de Privacidade
 404.html                                      Página não encontrada (noindex, fora do sitemap)
 assets/config.js                              Dados oficiais (fonte única)
@@ -64,9 +63,14 @@ home  ──►  área (5)  ──►  tema (4)
   O `site.js` lê esse parâmetro e já marca a área no formulário; valor
   desconhecido é ignorado e a triagem abre em branco. As chaves aceitas são
   `criminal`, `familia`, `trabalhista`, `civel` e `empresarial`.
-- Ao criar página de tema nova: link na home (`#temas`), link na área,
+- Ao criar página de tema nova: link na home (`#areas`, dentro da área), link
+  na área, item em `temas-juridicos.html` (gerado por `python scripts/gerar-temas.py .`, que lê os temas da home),
   mensagem própria em `LASSEN.mensagens`, entrada no `sitemap.xml` e
   `data-ev-local` próprio nos botões.
+- Desde 21/12/2026 a home mostra no celular só os 3 primeiros temas de cada
+  área e um link "Ver os N temas" para `/temas-juridicos#<área>`. No
+  computador a lista aparece inteira. Todas as páginas têm "Todos os temas"
+  no rodapé.
 
 ---
 
