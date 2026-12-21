@@ -218,7 +218,7 @@ for (const f of files) {
     [/500\s*casos/i, '"500 casos"'],
     [/1000\+/, '"1000+"'],
     [/casos\s+conclu/i, '"casos concluídos"'],
-    [/clientes\s+atendidos/i, '"clientes atendidos"'],
+    // "+1.000 clientes atendidos" na faixa da home: liberado por decisão do escritório (21/12/2026).
     // "24 horas" é legítimo como prazo legal (audiência de custódia).
     // Proibido apenas como promessa de disponibilidade do escritório.
     [/(atendimento|plant[ãa]o|dispon[íi]v|suporte|whatsapp|respondemos)[^.<]{0,40}24\s*h/i, 'atendimento 24h'],
