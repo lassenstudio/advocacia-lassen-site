@@ -33,6 +33,7 @@ s = s.replace(f'href="{BASE}/notas-juridicas"', f'href="{url}"', 1)
 s = s.replace(f'<meta property="og:url" content="{BASE}/notas-juridicas">', f'<meta property="og:url" content="{url}">')
 s = s.replace('<meta property="og:title" content="Notas Jurídicas | Advocacia Lassen">', f'<meta property="og:title" content="{titulo}">')
 s = re.sub(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Os temas com página própria, organizados por área, para encontrar a orientação certa antes do primeiro contato.">', s, count=1)
+s = re.sub(r'<meta property="og:image" content="[^"]*">', f'<meta property="og:image" content="{BASE}/assets/og/temas-juridicos.jpg?v=2026-12t">', s, count=1)  # imagem própria, de scripts/gerar-og.mjs
 
 itens = []
 pos = 1
