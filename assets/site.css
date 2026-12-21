@@ -994,3 +994,34 @@ main > .historia { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem
 @media (max-width: 720px) {
   .capa-foto img { animation: none; }
 }
+/* Fatos 2026-12: faixa própria entre a capa e os advogados */
+main > section.fatos { padding-block: 0; background: #0d0d0d; border-top: 1px solid #222222; border-bottom: 1px solid #222222; }
+main > section.fatos + section { border-top: 0; }
+.fatos-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 auto; padding: 0; list-style: none; }
+.fatos-lista li { position: relative; display: flex; flex-direction: column; gap: .55rem; padding: clamp(1.9rem, 3.6vw, 2.9rem) clamp(1rem, 2vw, 1.75rem); }
+.fatos-lista li + li { border-left: 1px solid #222222; }
+.fatos-lista li:first-child { padding-left: 0; }
+.fatos-lista li::before { content: ""; position: absolute; top: -1px; left: 0; width: 2.25rem; height: 2px; background: #fafafa; }
+.fatos-lista li + li::before { left: clamp(1rem, 2vw, 1.75rem); }
+.fatos-valor { font-family: var(--serif); font-size: clamp(1.45rem, 2.3vw, 2.15rem); line-height: 1.05; letter-spacing: -.03em; color: #fafafa; white-space: nowrap; }
+.fatos-rotulo { font-size: .92rem; line-height: 1.4; color: #8f8f8f; }
+@media (max-width: 1100px) {
+  .fatos-lista { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fatos-lista li { grid-column: span 2; padding-left: clamp(1rem, 2vw, 1.75rem); }
+  .fatos-lista li:nth-child(n+4) { grid-column: span 3; border-top: 1px solid #222222; }
+  .fatos-lista li:nth-child(4) { border-left: 0; }
+  .fatos-lista li:first-child, .fatos-lista li:nth-child(4) { padding-left: 0; }
+  .fatos-lista li:nth-child(4)::before { left: 0; }
+  .fatos-lista li:nth-child(n+4)::before { display: none; }
+}
+@media (max-width: 720px) {
+  .fatos-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fatos-lista li, .fatos-lista li:nth-child(n+4) { grid-column: auto; padding: 1.35rem 1rem 1.35rem 1rem; gap: .35rem; border-left: 0; border-top: 1px solid #222222; }
+  .fatos-lista li:nth-child(-n+2) { border-top: 0; }
+  .fatos-lista li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .fatos-lista li:nth-child(even) { border-left: 1px solid #222222; }
+  .fatos-lista li:last-child { grid-column: 1 / -1; padding-left: 0; }
+  .fatos-lista li::before, .fatos-lista li + li::before { display: none; }
+  .fatos-valor { font-size: 1.4rem; }
+  .fatos-rotulo { font-size: .82rem; }
+}
