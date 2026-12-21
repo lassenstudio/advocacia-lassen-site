@@ -361,7 +361,7 @@ main > .area-capa { --texto: #dedede; padding: calc(var(--faixa-h) + 2.25rem) 0 
 .area-capa-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); align-items: end; }
 .area-titulo { font-size: clamp(2.6rem, 5.4vw, 5.1rem); line-height: 1; letter-spacing: -.035em; }
 .breadcrumbs { margin-bottom: clamp(1.75rem, 4vw, 3.25rem); font-size: 1rem; line-height: 1.5; }
-.breadcrumbs ol { display: flex; flex-wrap: wrap; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: baseline; }
 .breadcrumbs li:not(:last-child)::after { content: "/"; margin-inline: .6rem; opacity: .6; }
 .breadcrumbs a { color: var(--link); text-decoration: none; }
 .breadcrumbs a:hover { text-decoration: underline; text-underline-offset: .25em; }
