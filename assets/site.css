@@ -929,3 +929,61 @@ main > .google-faixa { border: 0; padding-block: clamp(2.5rem, 5vw, 4rem); }
   .google-faixa-marca svg { width: 34px; height: 34px; }
   .google-faixa-acoes { flex-direction: column; }
 }
+
+/* ===== Advogados logo após a capa, com mais presença, e rodapé reformulado (21/12/2026) ===== */
+main > #escritorio { padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); background: radial-gradient(60% 50% at 80% 10%, rgb(255 255 255 / .05), transparent 70%), #0a0a0a; }
+.equipe-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap; }
+.equipe-topo::before { content: "Quem conduz o seu caso"; order: -1; flex-basis: 100%; font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+.advogado-foto { overflow: hidden; border-radius: 14px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .06); }
+.advogado-foto img { transition: transform .9s var(--saida); }
+@media (hover: hover) { .advogado:hover .advogado-foto img { transform: scale(1.03); } }
+.advogado-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgb(10 10 10 / .35)); pointer-events: none; }
+.advogado-corpo h3 { letter-spacing: -.03em; }
+.advogado-cargo { display: inline-flex; padding: .3rem .7rem; border: 1px solid #2e2e2e; border-radius: 99px; font-size: .82rem; color: #d4d4d4; }
+@media (min-width: 721px) { .advogado:last-child { margin-top: clamp(2rem, 5vw, 4.5rem); } }
+@media (max-width: 720px) {
+  main > #escritorio { padding-block: 3rem 2.5rem; }
+  .equipe-grade { grid-template-columns: 1fr 1fr; gap: 1.25rem .9rem; margin-top: 1.5rem; }
+  .advogado { display: block; }
+  .advogado-foto { border-radius: 12px; }
+  .advogado-corpo { padding-top: .9rem; }
+  .advogado-corpo h3 { font-size: 1.3rem; }
+  .advogado-cargo { margin: .4rem 0 .6rem; padding: .2rem .55rem; font-size: .7rem; }
+  .advogado-corpo p:not(.advogado-cargo) { font-size: .88rem; line-height: 1.45; }
+}
+/* Trajetória em seção própria, entre as áreas e o Google. */
+main > .historia { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem); }
+.historia .trajeto { margin-top: 0; }
+
+/* Rodapé: marca contida, chamada em painel, colunas com rótulos discretos. */
+.footer-topo { align-items: center; padding: clamp(1.5rem, 3.5vw, 2.5rem); margin-bottom: clamp(2.5rem, 5vw, 4rem); border: 1px solid #222; border-radius: 16px; background: radial-gradient(60% 140% at 0 0, rgb(255 255 255 / .06), transparent 60%), #0e0e0e; }
+.footer-marca { display: flex; align-items: center; gap: 1.1rem; }
+.footer-marca img { width: 64px; height: 64px; }
+.footer-marca strong { font-family: var(--sans); font-weight: 600; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.03em; line-height: 1.05; }
+.footer-marca span span { margin-top: .3rem; font-size: .95rem; color: #9a9a9a; }
+.footer-grid { padding-block: 0 clamp(2rem, 4vw, 3rem); border-top: 0; }
+.footer-title { margin-bottom: .9rem; font-family: var(--sans); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+.footer-list a { color: #cfcfcf; }
+.footer-contato address { color: #e5e5e5; font-style: normal; }
+.footer-socials a { width: 42px; height: 42px; border-radius: 10px; }
+.footer-seguranca { padding: 1rem 1.25rem; border: 1px solid #222; border-radius: 12px; background: #0c0c0c; font-size: .92rem; color: #b3b3b3; }
+.footer-bottom { align-items: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #1a1a1a; font-size: .88rem; color: #8a8a8a; }
+.footer-bottom p { max-width: 52rem; }
+.footer-bottom .site-credit { display: inline-block; margin-top: .9rem; }
+.footer-legal a, .footer-legal button { color: #a3a3a3; font-size: .88rem; }
+@media (max-width: 720px) {
+  .footer-topo { gap: 1.25rem; }
+  .footer-marca img { width: 52px; height: 52px; }
+  .footer-marca strong { font-size: 1.5rem; }
+}
+@media (min-width: 1100px) {
+  #escritorio > .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 2fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  #escritorio .equipe-topo { position: sticky; top: calc(var(--nav-h, 80px) + 2rem); margin: 0; }
+  #escritorio .equipe-titulo { font-size: clamp(2.3rem, 3.4vw, 3.4rem); }
+  #escritorio .equipe-grade { margin-top: 0; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+  #escritorio .advogado:last-child { margin-top: clamp(2.5rem, 4vw, 4rem); }
+  #escritorio .advogado-corpo h3 { font-size: clamp(1.8rem, 2.4vw, 2.3rem); }
+}
+@media (max-width: 720px) {
+  .advogado-cargo { display: block; padding: 0; border: 0; border-radius: 0; font-size: .75rem; line-height: 1.35; color: #a3a3a3; }
+}
