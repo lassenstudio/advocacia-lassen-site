@@ -68,7 +68,11 @@ home  ──►  área (5)  ──►  tema (4)
   mensagem própria em `LASSEN.mensagens`, entrada no `sitemap.xml` e
   `data-ev-local` próprio nos botões e imagem de compartilhamento
   (`node scripts/gerar-og.mjs .`, que cria `assets/og/<página>.jpg` e troca o
-  `og:image`; precisa do Playwright).
+  `og:image`; precisa do Playwright). Depois do commit, rodar
+  `python -I -X utf8 scripts/gerar-sitemap-llms.py .`: atualiza o `<lastmod>`
+  do sitemap pela data do último commit que mudou o conteúdo de cada página
+  (troca só de `?v=` não conta) e regera o `llms.txt` (resumo do escritório e
+  lista das páginas para assistentes de IA, só com dados já publicados).
 - Desde 21/12/2026 a home mostra no celular só os 3 primeiros temas de cada
   área e um link "Ver os N temas" para `/temas-juridicos#<área>`. No
   computador a lista aparece inteira. Todas as páginas têm "Todos os temas"
