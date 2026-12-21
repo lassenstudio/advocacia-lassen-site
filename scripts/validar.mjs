@@ -225,7 +225,12 @@ for (const f of files) {
     [/24\s*h(oras)?[^.<]{0,30}(por dia|todos os dias|atendimento|plant[ãa]o)/i, 'atendimento 24h'],
     [/7\s*dias\s*por\s*semana/i, 'urgência 7 dias'],
     [/08h\s*(às|as)\s*18h/i, 'horário 08h-18h'],
-    [/Curitiba/i, 'Curitiba como localização'],
+    // Curitiba pode aparecer como região atendida (decisão do escritório em
+    // 21/12/2026, página /advogado-curitiba-e-regiao), nunca como endereço.
+    [/"addressLocality"\s*:\s*"Curitiba/i, 'Curitiba como endereço (JSON-LD)'],
+    [/<address\b(?:(?!<\/address>)[\s\S])*Curitiba/i, 'Curitiba como endereço'],
+    [/Curitiba\s*[\/-]\s*PR/i, 'Curitiba/PR como localização'],
+    [/(escrit[óo]rio|sede|unidade|filial)\s+(em|de|no centro de)\s+Curitiba/i, 'escritório em Curitiba'],
     [/Capela\W+Velha|Avestruz/i, 'endereço desativado (Capela Velha)'],
     [/B\.?\s?F\.?\s?B\.?/, 'iniciais B.F.B.'],
     [/★|⭐|nota\s*5[,.]0|5\s*estrelas/i, 'estrelas fixas / nota 5'],

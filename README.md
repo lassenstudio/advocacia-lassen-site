@@ -431,7 +431,8 @@ Código de Ética). O que **não** pode voltar ao site:
   clientes atendidos" na faixa de fatos da home.
 - Atendimento 24 horas, plantão sete dias por semana ou horário que não
   seja o real (segunda a sexta, das 09h às 17h).
-- Curitiba como endereço físico do escritório.
+- Curitiba como endereço físico do escritório. Desde 21/12/2026 a cidade
+  pode aparecer como região atendida (página `/advogado-curitiba-e-regiao`).
 - "Advogado Sênior"; "Especialista" onde o correto é pós-graduado.
 - Estrelas, nota ou quantidade de avaliações que não venham do perfil
   público do Google.
