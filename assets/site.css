@@ -832,7 +832,7 @@ main > .cidade { --bg: #111111; --fg: #fafafa; --texto: #b3b3b3; --link: #fff; -
 /* Fotos dos advogados em cor, sobre fundo claro de estúdio. */
 .advogado-foto { background: linear-gradient(180deg, #e6e6e6, #b9b9b9); }
 .advogado-foto img, .area-quem-fotos img { filter: none; }
-.area-quem-fotos picture { background: linear-gradient(180deg, #e6e6e6, #b9b9b9); }
+.area-quem-fotos picture, .area-quem-fotos li:last-child picture { background: linear-gradient(180deg, #e6e6e6, #b9b9b9); }
 /* Fotos aparecem mais cedo e mais rápido, com um leve esmaecer. */
 @media (prefers-reduced-motion: no-preference) {
   .mov .equipe-grade .advogado-foto { transition: clip-path .75s var(--saida) calc(var(--i, 0) * .1s), opacity .6s calc(var(--i, 0) * .1s); }
