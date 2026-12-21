@@ -842,3 +842,90 @@ main > #metodo, main > #metodo:is(*) { min-height: 0; padding-top: clamp(4.5rem,
 .c-label { color: #fafafa; }
 .breadcrumbs a { display: inline-block; padding-block: .3rem; }
 .footer-horario { margin: .5rem 0 .75rem; color: #9a9a9a; }
+/* Janela "Contato pelo WhatsApp" no tema escuro (21/12/2026). */
+#contato-whatsapp { padding: 2rem 1.75rem 1.75rem; background: linear-gradient(180deg, #161616, #0f0f0f); border: 1px solid #2a2a2a; border-radius: 14px; box-shadow: 0 40px 100px -30px rgb(0 0 0 / .9), 0 0 0 1px rgb(255 255 255 / .03) inset; }
+#contato-whatsapp::backdrop { background: rgb(0 0 0 / .72); backdrop-filter: blur(6px); }
+#contato-whatsapp h2 { font-size: 1.55rem; letter-spacing: -.02em; }
+#contato-whatsapp .contato-intro { margin: .45rem 0 1.5rem; color: #a3a3a3; font-size: .98rem; }
+#contato-whatsapp form { gap: .4rem; }
+#contato-whatsapp label:not(.contato-consentimento) { color: #e5e5e5; font-size: .9rem; font-weight: 600; letter-spacing: .01em; }
+#contato-whatsapp input:not([type=checkbox]):not([hidden]) { min-height: 52px; margin-bottom: .85rem; padding: .7rem 1rem; background: #0a0a0a; color: #fafafa; border: 1px solid #333333; border-radius: 10px; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
+#contato-whatsapp input::placeholder { color: #6b6b6b; }
+#contato-whatsapp input:not([type=checkbox]):hover { border-color: #4a4a4a; }
+#contato-whatsapp input:not([type=checkbox]):focus-visible { outline: none; border-color: #fafafa; box-shadow: 0 0 0 3px rgb(255 255 255 / .12); }
+#contato-whatsapp .contato-consentimento { margin-top: .2rem; padding: .9rem 1rem; background: #0d0d0d; border: 1px solid #262626; border-radius: 10px; color: #b3b3b3; font-size: .9rem; line-height: 1.5; cursor: pointer; }
+#contato-whatsapp [type=checkbox] { accent-color: #fafafa; width: 18px; height: 18px; }
+#contato-whatsapp .contato-consentimento a { display: inline-block; margin-top: .25rem; color: #fafafa; text-underline-offset: .2em; }
+#contato-whatsapp button[type=submit] { display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 54px; margin-top: .9rem; border-radius: 10px; font-size: 1rem; }
+#contato-whatsapp button[type=submit]::before { content: ""; width: 18px; height: 18px; background: currentColor; -webkit-mask: url("whatsapp.svg") center / contain no-repeat; mask: url("whatsapp.svg") center / contain no-repeat; }
+#contato-whatsapp [data-fechar] { top: 1rem; right: 1rem; width: 40px; height: 40px; border-radius: 50%; color: #a3a3a3; font-size: 1.5rem; transition: background-color .2s, color .2s; }
+#contato-whatsapp [data-fechar]:hover { background: #222222; color: #fafafa; }
+
+/* ===== Capa com a foto do escritório, Jackson longe do título, Trajetória e faixa do Google (21/12/2026) ===== */
+.capa-foto picture { display: block; }
+.capa-foto img { filter: none; object-position: 62% 55%; }
+.capa-nevoa { background:
+  linear-gradient(90deg, rgb(10 10 10 / .96) 22%, rgb(10 10 10 / .72) 50%, rgb(10 10 10 / .35) 78%, rgb(10 10 10 / .5)),
+  linear-gradient(0deg, #0a0a0a 2%, transparent 38%),
+  linear-gradient(180deg, rgb(10 10 10 / .7), transparent 22%); }
+@media (max-width: 720px) {
+  .capa-foto img { object-position: 50% 70%; }
+  .capa-nevoa { background: linear-gradient(0deg, #0a0a0a 4%, rgb(10 10 10 / .15) 40%, rgb(10 10 10 / .75) 62%, #0a0a0a 78%); }
+  .capa-foto picture { inset: 34% 0 -2%; -webkit-mask: linear-gradient(transparent, #000 30%); mask: linear-gradient(transparent, #000 30%); }
+}
+
+/* O título fica livre: o segundo retrato desce em vez de subir. */
+@media (min-width: 721px) {
+  .equipe-titulo { max-width: 15ch; }
+  .advogado:last-child { margin-top: clamp(3rem, 7vw, 6rem); }
+}
+
+/* Trajetória: um fio que se acende com a rolagem e marcos numerados. */
+.trajeto { margin-top: clamp(4.5rem, 8vw, 7rem); }
+.trajeto-rotulo { display: flex; align-items: baseline; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.trajeto-rotulo::after { content: "2014 a hoje"; font-family: var(--sans, inherit); font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+.trajeto-lista { counter-reset: marco; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding-top: 2.6rem; overflow: visible; margin: 0; }
+.trajeto-lista::before, .trajeto-lista::after { display: block; content: ""; position: absolute; top: 7px; left: 0; right: 0; width: auto; height: 1px; bottom: auto; background: #2e2e2e; }
+.trajeto-lista::after { background: linear-gradient(90deg, #6a6a6a, #fafafa); transform: scaleX(var(--p)); transform-origin: 0 50%; }
+.trajeto-lista li, .trajeto-lista li:hover, .trajeto-lista li:last-child { counter-increment: marco; position: relative; min-width: 0; padding: 0 1.25rem 0 0; background: none; border: 0; border-radius: 0; }
+.trajeto-lista li::before { display: block; content: ""; position: absolute; z-index: 1; top: -2.6rem; left: 0; width: 15px; height: 15px; border-radius: 50%; background: #0a0a0a; border: 1px solid #4a4a4a; box-shadow: 0 0 0 6px var(--bg, #0a0a0a); transition: background-color .4s, border-color .4s, box-shadow .4s; }
+.trajeto-lista li.on::before, html:not(.mov) .trajeto-lista li::before { background: #fafafa; border-color: #fafafa; }
+.trajeto-lista li:last-child::before { box-shadow: 0 0 0 6px var(--bg, #0a0a0a), 0 0 0 11px rgb(250 250 250 / .14); }
+.trajeto-lista li > span:first-child::before { content: counter(marco, decimal-leading-zero); display: block; margin-bottom: .6rem; font-family: var(--sans, inherit); font-size: .75rem; font-weight: 600; letter-spacing: .14em; color: #6f6f6f; }
+.trajeto-ano { font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1; margin-bottom: .75rem; color: transparent; -webkit-text-stroke: 1px #7a7a7a; transition: color .5s, -webkit-text-stroke-color .5s; }
+.trajeto-lista li.on .trajeto-ano, html:not(.mov) .trajeto-ano { color: #fafafa; -webkit-text-stroke-color: transparent; }
+.trajeto-marco, .trajeto-lista li:last-child .trajeto-marco { display: block; max-width: 13rem; padding-top: .75rem; border-top: 1px solid #222; color: #a3a3a3; font-size: .95rem; line-height: 1.45; }
+.trajeto-lista li:last-child .trajeto-marco { color: #e5e5e5; border-top-color: #fafafa; }
+.trajeto-lista li:last-child .trajeto-ano { position: relative; }
+.trajeto-lista li:last-child .trajeto-ano::after { content: "Hoje"; position: absolute; top: -.2rem; left: 2.4rem; padding: .12rem .5rem; border: 1px solid #3a3a3a; border-radius: 99px; font-family: var(--sans, inherit); font-size: .65rem; font-weight: 600; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; color: #fafafa; -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: reduce) { .trajeto-ano { color: #fafafa; -webkit-text-stroke-color: transparent; } .trajeto-lista li::before { background: #fafafa; } }
+@media (max-width: 720px) {
+  .trajeto-rotulo { flex-wrap: wrap; gap: .25rem .75rem; }
+  .trajeto-lista { display: grid; grid-template-columns: 1fr; gap: 1.75rem; padding: 0 0 0 2.4rem; margin: 0; overflow: visible; }
+  .trajeto-lista::before, .trajeto-lista::after { top: 6px; bottom: 6px; left: 7px; right: auto; width: 1px; height: auto; }
+  .trajeto-lista::after { background: linear-gradient(180deg, #6a6a6a, #fafafa); transform: scaleY(var(--p)); transform-origin: 50% 0; }
+  .trajeto-lista li, .trajeto-lista li:hover, .trajeto-lista li:last-child { min-width: 0; padding: 0; }
+  .trajeto-lista li::before { top: .35rem; left: -2.4rem; }
+  .trajeto-lista li > span:first-child::before { display: inline-block; margin: 0 .75rem 0 0; vertical-align: .55em; }
+  .trajeto-ano { display: inline-block; font-size: 2.1rem; margin-bottom: .4rem; }
+  .trajeto-lista li:last-child .trajeto-ano::after { position: static; display: inline-block; margin-left: .6rem; vertical-align: .6em; }
+  .trajeto-marco { max-width: none; padding-top: .5rem; }
+}
+
+/* Faixa do Google: um painel próprio, com o selo do perfil. */
+main > .google-faixa { border: 0; padding-block: clamp(2.5rem, 5vw, 4rem); }
+.google-faixa-grade { position: relative; overflow: hidden; padding: clamp(1.5rem, 3.5vw, 2.5rem); border: 1px solid #262626; border-radius: 16px; background: radial-gradient(70% 140% at 0% 0%, rgb(255 255 255 / .07), transparent 60%), linear-gradient(180deg, #141414, #0e0e0e); gap: 1.25rem clamp(1.5rem, 3vw, 2.75rem); }
+.google-faixa-marca { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 18px; background: #fafafa; box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+.google-faixa-marca svg { width: 42px; height: 42px; }
+.google-faixa-selo { margin: 0 0 .5rem !important; font-size: .75rem !important; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8a8a8a; }
+.google-faixa h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: .6rem; }
+.google-faixa h2 em { color: #9a9a9a; }
+.google-faixa p { color: #a3a3a3; }
+.google-faixa-acoes { flex-direction: column; min-width: 15rem; }
+.google-faixa-acoes .btn { justify-content: center; }
+@media (max-width: 1100px) { .google-faixa-acoes { flex-direction: row; min-width: 0; } }
+@media (max-width: 720px) {
+  .google-faixa-marca { width: 60px; height: 60px; border-radius: 14px; }
+  .google-faixa-marca svg { width: 34px; height: 34px; }
+  .google-faixa-acoes { flex-direction: column; }
+}
