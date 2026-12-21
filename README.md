@@ -426,8 +426,9 @@ saíram de "pendente" — a vinculação copia o que estiver publicado.
 Publicidade de advogado tem limite legal (Provimento CFOAB 205/2021 e
 Código de Ética). O que **não** pode voltar ao site:
 
-- Números de casos, clientes atendidos ou desempenho ("1k+ casos",
-  "500 casos", "1000 clientes").
+- Números de casos ou desempenho ("1k+ casos", "500 casos", "casos
+  concluídos"). Exceção decidida pelo escritório em 21/12/2026: "+1.000
+  clientes atendidos" na faixa de fatos da home.
 - Atendimento 24 horas, plantão sete dias por semana ou horário que não
   seja o real (segunda a sexta, das 09h às 17h).
 - Curitiba como endereço físico do escritório.
