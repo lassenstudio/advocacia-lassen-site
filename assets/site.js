@@ -43,7 +43,10 @@
     'execucao-penal-araucaria': 'criminal',
     'despejo-e-locacao-araucaria': 'civel',
     'nome-negativado-araucaria': 'civel',
-    'contratos-empresariais-araucaria': 'empresarial'
+    'contratos-empresariais-araucaria': 'empresarial',
+    'tribunal-do-juri-araucaria': 'criminal',
+    'testamento-araucaria': 'familia-sucessoes',
+    'justa-causa-araucaria': 'trabalhista'
   };
   var AREA_PAGINA = document.body.getAttribute('data-area') ||
     AREA_POR_CAMINHO[window.location.pathname.replace(/^\/+|\.html$/g, '')] || null;
