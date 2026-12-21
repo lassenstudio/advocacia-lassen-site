@@ -50,7 +50,9 @@
     'habeas-corpus-araucaria': 'criminal',
     'assedio-moral-araucaria': 'trabalhista',
     'lei-maria-da-penha-araucaria': 'criminal',
-    'plano-de-saude-araucaria': 'civel'
+    'plano-de-saude-araucaria': 'civel',
+    'voo-atrasado-cancelado-araucaria': 'civel',
+    'revisao-de-juros-araucaria': 'civel'
   };
   var AREA_PAGINA = document.body.getAttribute('data-area') ||
     AREA_POR_CAMINHO[window.location.pathname.replace(/^\/+|\.html$/g, '')] || null;
