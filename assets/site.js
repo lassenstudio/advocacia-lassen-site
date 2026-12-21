@@ -46,7 +46,9 @@
     'contratos-empresariais-araucaria': 'empresarial',
     'tribunal-do-juri-araucaria': 'criminal',
     'testamento-araucaria': 'familia-sucessoes',
-    'justa-causa-araucaria': 'trabalhista'
+    'justa-causa-araucaria': 'trabalhista',
+    'habeas-corpus-araucaria': 'criminal',
+    'assedio-moral-araucaria': 'trabalhista'
   };
   var AREA_PAGINA = document.body.getAttribute('data-area') ||
     AREA_POR_CAMINHO[window.location.pathname.replace(/^\/+|\.html$/g, '')] || null;
