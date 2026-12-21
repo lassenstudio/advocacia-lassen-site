@@ -64,7 +64,7 @@ def main() -> None:
         bloco = m.group(0)
         return re.sub(r"<lastmod>[^<]*</lastmod>", f"<lastmod>{data}</lastmod>", bloco) if data else bloco
 
-    novo = re.sub(r"<loc>[^<]+</loc>\s*<lastmod>[^<]*</lastmod>", troca, bruto)
+    novo = re.sub(r"<loc>([^<]+)</loc>\s*<lastmod>[^<]*</lastmod>", troca, bruto)
     sm_path.write_bytes(novo.encode("utf-8"))
 
     # llms.txt
