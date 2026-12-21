@@ -403,6 +403,7 @@ main > .area-capa { --texto: #dedede; padding: calc(var(--faixa-h) + 2.25rem) 0 
 .tema-lista li, .prose ul li, .aside-box li { position: relative; }
 .tema-lista li, .prose ul li { padding-left: 1.3rem; }
 .tema-lista li::before, .prose ul li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; background: var(--pinho); }
+.tema-lista li > a:first-child { display: inline-block; padding-block: .25rem; margin-block: -.25rem; }
 .checklist { display: grid; }
 .checklist li { position: relative; padding: 1.05rem 0 1.05rem 2.6rem; border-bottom: 1px solid var(--fio); color: var(--fg); line-height: 1.45; }
 .checklist li:first-child { border-top: 1px solid var(--fio); }
