@@ -49,19 +49,34 @@
       return;
     }
 
-    const fonte = new URLSearchParams(window.location.search).get('utm_source');
+    const busca = new URLSearchParams(window.location.search);
+    let origem = {};
+    try { origem = JSON.parse(sessionStorage.getItem('lassen_origem') || 'null') || {}; } catch {}
+    const fonte = busca.get('utm_source') || origem.utm_source;
     const siteAnterior = document.referrer ? new URL(document.referrer).hostname : '';
     const veioDoChatGPT = /^chatgpt(?:\.com)?$/i.test(fonte || '') ||
       /^(?:www\.)?chatgpt\.com$/i.test(siteAnterior);
+    const campanhaVisita = !veioDoChatGPT && origem.utm_source &&
+      [origem.utm_source, origem.utm_medium, origem.utm_campaign].filter(Boolean).join(' / ');
 
     const descricaoInicial = [
       veioDoChatGPT && 'Origem da visita: ChatGPT',
+      campanhaVisita && 'Origem da visita: ' + campanhaVisita,
+      'Página do contato: ' + window.location.pathname,
       resumoTriagem && 'Respostas da triagem do site\n' + resumoTriagem,
     ].filter(Boolean).join('\n\n');
 
+    const medir = (evento) => {
+      try {
+        window.lassenTrack?.(evento, {
+          area: dialog.dataset.area || 'geral', campanha: dialog.dataset.campanha || 'site',
+        });
+      } catch {}
+    };
+
     submit.disabled = true;
     close.disabled = true;
-    status.textContent = 'Registrando seu contato…';
+    status.textContent = 'Abrindo o WhatsApp…';
     try {
       const response = await fetch('https://app.lassenhub.tech/api/leads/public', {
         method: 'POST',
@@ -69,22 +84,23 @@
         body: JSON.stringify({
           nome, telefone, area: dialog.dataset.area, assunto: dialog.dataset.assunto,
           campanha: dialog.dataset.campanha,
-          descricaoInicial: descricaoInicial || undefined,
+          descricaoInicial,
           consentimentoLgpd: fields.has('consentimento'),
           hp: fields.get('empresa'),
         }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(6000),
       });
-      if (response.status !== 201) throw new Error('Falha no registro');
-      window.location.assign(whatsappUrl);
-      dialog.close();
-      form.reset();
-      status.textContent = '';
+      medir(response.status === 201 ? 'contato_registrado' : 'contato_sem_registro');
     } catch {
-      status.textContent = 'O envio não pôde ser confirmado. Aguarde um momento e tente novamente.';
-    } finally {
-      submit.disabled = false;
-      close.disabled = false;
+      medir('contato_sem_registro');
     }
+    // O visitante nunca fica preso no formulário: se o registro falhar,
+    // segue para o WhatsApp do mesmo jeito e a equipe atende por lá.
+    window.location.assign(whatsappUrl);
+    dialog.close();
+    form.reset();
+    status.textContent = '';
+    submit.disabled = false;
+    close.disabled = false;
   });
 })();

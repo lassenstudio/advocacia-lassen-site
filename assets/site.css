@@ -987,3 +987,10 @@ main > .historia { padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem
 @media (max-width: 720px) {
   .advogado-cargo { display: block; padding: 0; border: 0; border-radius: 0; font-size: .75rem; line-height: 1.35; color: #a3a3a3; }
 }
+
+/* Funil 2026-12h: faixa da capa com cinco fatos verificáveis e capa mais leve no celular */
+.capa-fatos { grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; padding-right: clamp(0px, 12vw, 11rem); }
+@media (max-width: 1100px) { .capa-fatos { grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; padding-right: 0; } }
+@media (max-width: 720px) {
+  .capa-foto img { animation: none; }
+}

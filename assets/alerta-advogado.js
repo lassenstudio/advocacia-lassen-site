@@ -18,11 +18,11 @@
       <h3>Urgência e prisão em flagrante</h3>
       <div class="alerta-plantoes">
         <a href="tel:+5541991051552">
-          <img src="/assets/retrato-vitor-lassen-640.webp" width="68" height="68" alt="">
+          <img src="/assets/retrato-vitor-lassen-640.webp" width="68" height="68" alt="" loading="lazy" decoding="async">
           <span><strong>Dr. Vitor Lassen</strong><span class="alerta-numero"><span>+55 41 99105-1552</span><small class="alerta-oficial">✓ Oficial</small></span></span>
         </a>
         <a href="tel:+5541995287559">
-          <img src="/assets/retrato-jackson-lassen-640.webp" width="68" height="68" alt="">
+          <img src="/assets/retrato-jackson-lassen-640.webp" width="68" height="68" alt="" loading="lazy" decoding="async">
           <span><strong>Dr. Jackson Lassen</strong><span class="alerta-numero"><span>+55 41 99528-7559</span><small class="alerta-oficial">✓ Oficial</small></span></span>
         </a>
       </div>
