@@ -227,6 +227,20 @@
     window.gtag('config', ANALYTICS.googleAds);
   }
 
+  /* Sem aceite, o gtag.js do Ads só entra depois que a página terminou de
+     carregar e o navegador ficou livre: o visitante vê o conteúdo antes e o
+     script do Google sai do caminho crítico. Um clique que vira conversão
+     antes disso carrega o script na hora (ver track()). */
+  function adiarAdsSemCookies() {
+    function ir() { carregarAdsSemCookies(); }
+    function quandoLivre() {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(ir, { timeout: 2500 });
+      else window.setTimeout(ir, 1200);
+    }
+    if (document.readyState === 'complete') quandoLivre();
+    else window.addEventListener('load', quandoLivre, { once: true });
+  }
+
   /* Carrega EXATAMENTE UMA arquitetura de medição. Nunca GTM e GA4 direto
      ao mesmo tempo: isso contabilizaria a mesma visita duas vezes. O Pixel da
      Meta é independente dessa escolha, mas obedece ao mesmo consentimento. */
@@ -285,7 +299,7 @@
 
   consentPadrao();
   if (preferencia === ACEITO) carregarMedicao();
-  else carregarAdsSemCookies();
+  else adiarAdsSemCookies();
   if (preferencia === REJEITADO && ANALYTICS.ga4) {
     window['ga-disable-' + ANALYTICS.ga4] = true;
   }
@@ -351,6 +365,7 @@
       /* Sem aceite: só o aviso de conversão do Ads, sem cookies e sem dados
          do visitante (Consent Mode avançado). Nada vai ao GA4, à Meta ou ao Hub. */
       var semAceite = (ANALYTICS.conversoes || {})[evento];
+      if (semAceite && !adsSemCookies) carregarAdsSemCookies();
       if (semAceite && adsSemCookies) {
         try { window.gtag('event', 'conversion', { send_to: semAceite }); } catch (e) {}
       }
