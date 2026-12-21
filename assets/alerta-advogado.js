@@ -68,5 +68,6 @@
   aviso.addEventListener('close', () => faixa.remove());
   cabecalho.after(faixa);
   const rolar = () => faixa.classList.toggle('is-rolada', window.scrollY > 8);
-  window.addEventListener('scroll', rolar, { passive: true }); rolar();
+  window.addEventListener('scroll', rolar, { passive: true });
+  requestAnimationFrame(rolar);
 })();
