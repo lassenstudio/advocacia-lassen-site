@@ -66,11 +66,13 @@ home  ──►  área (5)  ──►  tema (4)
 - Ao criar página de tema nova: link na home (`#areas`, dentro da área), link
   na área, item em `temas-juridicos.html` (gerado por `python scripts/gerar-temas.py .`, que lê os temas da home),
   mensagem própria em `LASSEN.mensagens`, entrada no `sitemap.xml` e
-  `data-ev-local` próprio nos botões.
+  `data-ev-local` próprio nos botões e imagem de compartilhamento
+  (`node scripts/gerar-og.mjs .`, que cria `assets/og/<página>.jpg` e troca o
+  `og:image`; precisa do Playwright).
 - Desde 21/12/2026 a home mostra no celular só os 3 primeiros temas de cada
   área e um link "Ver os N temas" para `/temas-juridicos#<área>`. No
   computador a lista aparece inteira. Todas as páginas têm "Todos os temas"
-  no rodapé.
+  no rodapé e no menu Áreas do topo.
 
 ---
 
@@ -130,6 +132,11 @@ script.
 O `og-advocacia-lassen.jpg` continua só em JPG de propósito: quem lê a
 imagem de compartilhamento é o robô do WhatsApp, do Facebook e do
 LinkedIn, e nem todos leem AVIF ou WebP.
+
+Desde 21/12/2026 as páginas de área, de tema, de Curitiba e região e o
+índice de temas têm imagem própria em `assets/og/`, no visual das Notas
+Jurídicas. A home, as notas, a política e as páginas de anúncio continuam
+com as imagens de antes.
 
 ---
 
@@ -200,6 +207,11 @@ demais fora de `whatsapp_click` e `phone_click`: não vira conversão.
 As fontes ficam em `assets/fonts/` e não dependem do Google Fonts, então nada
 é baixado de terceiros antes do aceite. O `vercel.json` guarda esses arquivos
 em cache por um ano: para trocar uma fonte, use um nome de arquivo novo.
+
+Desde 21/12/2026 o CSS e o JavaScript de `assets/` também ficam em cache por
+um ano e as imagens por 30 dias. Por isso, toda mudança em CSS ou JS exige
+trocar o `?v=` em todas as páginas; sem isso, quem já visitou continua vendo a
+versão antiga. Imagem trocada no mesmo nome também precisa de `?v=` novo.
 
 Na Meta, o conjunto de dados **Advocacia Lassen - Site** usa o Pixel
 `2096482924279267`. Não confundir com o conjunto **Lassen HUB**, que pertence

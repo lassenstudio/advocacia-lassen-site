@@ -143,6 +143,7 @@ main > section, main > article > section { position: relative; padding-block: va
   .nav-drop-menu strong { display: block; }
   .nav-drop-menu span { font-size: .92rem; color: #5e5e5e; }
   .nav-drop-todas { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--fio); font-weight: 620; color: var(--pinho); }
+  .nav-drop-todas + .nav-drop-todas { margin-top: 0; padding-top: 0; border-top: 0; }
 }
 @media (max-width: 1199px) {
   .site-header > .wrap { gap: .75rem; }
