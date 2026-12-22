@@ -1044,3 +1044,47 @@ main > section.fatos + section { border-top: 0; }
   .fatos-valor { font-size: 1.4rem; }
   .fatos-rotulo { font-size: .82rem; }
 }
+
+/* --- Entradas com a rolagem ------------------------------------------------------------------------
+   O site.js marca [data-revela], [data-stagger], [data-split] e [data-ima] e só liga .mov quando
+   a pessoa aceita movimento. Sem .mov nada fica escondido. Curto e discreto: subir, aparecer, parar. */
+@media (prefers-reduced-motion: no-preference) {
+  .sw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .07em .26em; margin: 0 -.07em -.26em; }
+  .sw-i { display: inline-block; }
+  .mov [data-split]:not(.is-visible) .sw-i { transform: translate3d(0, 110%, 0); }
+  .mov [data-split].is-visible .sw-i { animation: mov-palavra .8s var(--saida) backwards; animation-delay: calc(var(--w, 0) * 36ms); }
+
+  .mov [data-revela]:not(.is-visible),
+  .mov [data-stagger]:not(.is-visible) > * { opacity: 0; }
+  .mov [data-revela].is-visible { animation: mov-sobe .8s var(--saida) backwards; }
+  .mov [data-stagger].is-visible > * { animation: mov-sobe .7s var(--saida) backwards; animation-delay: calc(min(var(--i, 0), 9) * 65ms); }
+
+  /* Linha fina que se desenha embaixo dos rótulos de grupo. */
+  .mov .tema-indice-area[data-revela] { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 1s var(--saida) .15s; }
+  .mov .tema-indice-area.is-visible { background-size: 3rem 1px; }
+
+  /* Botão principal com ímã, só com ponteiro fino (o site.js mede). */
+  .mov [data-ima] { transform: translate3d(var(--ix, 0px), var(--iy, 0px), 0); transition: background-color .2s, color .2s, border-color .2s, transform .45s var(--saida); }
+  .mov [data-ima]:active { transform: translate3d(var(--ix, 0px), calc(var(--iy, 0px) + 1px), 0); }
+
+  /* Cartões respondem ao ponteiro. */
+  .note-card .note-cover-photo { transition: filter .4s, transform .8s var(--saida); }
+  .note-card:hover .note-cover-photo { transform: scale(1.03); }
+
+  /* Leitura das notas: barra fina de progresso no topo. */
+  @supports (animation-timeline: scroll()) {
+    body[data-pagina="nota"]::after {
+      content: ""; position: fixed; inset: 0 0 auto; z-index: 101; height: 2px;
+      background: #e6e6e6; transform-origin: 0 50%; pointer-events: none;
+      animation: leitura linear both; animation-timeline: scroll(root);
+    }
+    @keyframes leitura { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  @keyframes mov-palavra { from { transform: translate3d(0, 110%, 0); } }
+  @keyframes mov-sobe { from { opacity: 0; transform: translate3d(0, 26px, 0); } }
+}
+@media print {
+  .mov [data-revela], .mov [data-stagger] > *, .mov .sw-i { opacity: 1 !important; transform: none !important; animation: none !important; }
+  body[data-pagina="nota"]::after { display: none; }
+}

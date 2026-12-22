@@ -955,6 +955,28 @@
       el.appendChild(visual);
     };
 
+    /* Seções sem marcação própria ganham a mesma entrada: títulos palavra a
+       palavra, listas em sequência, rótulos e faixas subindo. Nada que já
+       esteja dentro de outro bloco animado é marcado de novo. */
+    var dentroDeOutro = function (el) {
+      var pai = el.parentElement;
+      return !!(pai && pai.closest('[data-revela], [data-stagger], [data-split]'));
+    };
+    var marcar = function (seletor, atributo) {
+      cada(seletor, function (el) {
+        if (el.hasAttribute('data-revela') || el.hasAttribute('data-stagger') || el.hasAttribute('data-split')) return;
+        if (dentroDeOutro(el)) return;
+        el.setAttribute(atributo, '');
+      });
+    };
+    /* Listas longas de notas: cada cartão entra quando chega. */
+    marcar('main .notes:not(.notas-home) > .note-card', 'data-revela');
+    marcar('main h2[class*="-titulo"]:not(.sr-only)', 'data-split');
+    marcar('main .tema-indice-area, main .area-grupo-rotulo, main .google-faixa-grade, main .leitura-mais h2', 'data-revela');
+    marcar('main :is(.tema-lista, .tema-indice-lista, .conversa-links, .fatos-lista, .notas-home, .situacoes, .checklist, .unidades, .frentes-chips, .area-mais)', 'data-stagger');
+    marcar('main .leitura-mais ul, main .leitura-mais ol', 'data-stagger');
+    cada('main .capa-acoes .btn--wa, main .area-final .btn--wa, main .google-faixa .btn', function (el) { el.setAttribute('data-ima', ''); });
+
     cada('[data-split]', function (el) { envolverPalavras(el); });
 
     /* Ordem de entrada dos filhos; a âncora antiga não conta. */
@@ -972,7 +994,7 @@
         entrada.target.classList.add('is-visible');
         io.unobserve(entrada.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     cada('[data-revela], [data-stagger], [data-split]', function (el) { io.observe(el); });
 
     /* --- Rolagem: um quadro por vez ------------------------------------- */
